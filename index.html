@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
   <title>The House Apothecary &amp; Evening Bar Ledger</title>
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=EB+Garamond:ital,wght@0,500;0,600;1,400;1,600&display=swap" rel="stylesheet" />
@@ -697,8 +696,8 @@
     .chapter-title-text {
       font-family: 'Cinzel', Georgia, serif;
       font-weight: 700;
-      font-size: clamp(9.5px, 1.35vw, 14.5px);
-      letter-spacing: 0.08em;
+      font-size: clamp(10.5px, 1.32vw, 14.5px);
+      letter-spacing: 0.06em;
       color: var(--crimson);
       text-transform: uppercase;
       white-space: nowrap;
@@ -709,8 +708,8 @@
     .folio-badge-text {
       font-family: 'Cinzel', Georgia, serif;
       font-weight: 700;
-      font-size: clamp(8.5px, 1.05vw, 11.5px);
-      letter-spacing: 0.14em;
+      font-size: clamp(9px, 1.05vw, 11.5px);
+      letter-spacing: 0.12em;
       color: var(--sepia-ink);
       text-transform: uppercase;
       flex-shrink: 0;
@@ -746,11 +745,27 @@
     }
 
     /* Fluid Responsive Typography Inside Each Cocktail Quadrant */
+    .drink-header-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .drink-header-main {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .drink-title-row {
+      display: block;
+    }
+
     .drink-serial {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-style: italic;
       font-weight: 700;
-      font-size: clamp(18px, 3.6vh, 34px);
+      font-size: clamp(17px, 3.2vh, 30px);
       line-height: 0.96;
       color: var(--crimson);
       letter-spacing: -0.01em;
@@ -759,29 +774,54 @@
     .drink-name {
       font-family: 'Cinzel', Georgia, serif;
       font-weight: 700;
-      font-size: clamp(10.5px, 1.85vh, 17.5px);
-      letter-spacing: 0.05em;
+      font-size: clamp(12px, 2.05vh, 18.5px);
+      letter-spacing: 0.04em;
       color: var(--espresso);
-      margin-top: clamp(2px, 0.4vh, 6px);
+      margin: clamp(2px, 0.35vh, 5px) 0 0 0;
       line-height: 1.15;
     }
 
     .drink-pedigree {
+      display: block;
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-style: italic;
-      font-size: clamp(9.5px, 1.45vh, 14px);
+      font-size: clamp(11px, 1.6vh, 15px);
       color: #6d4b31;
-      padding-bottom: clamp(2px, 0.4vh, 5px);
-      margin-bottom: clamp(2px, 0.5vh, 7px);
+      padding-bottom: clamp(2px, 0.45vh, 5px);
+      margin: clamp(2px, 0.4vh, 5px) 0 clamp(3px, 0.55vh, 8px) 0;
       border-bottom: 1px dotted #b8a37e;
-      line-height: 1.15;
+      line-height: 1.24;
+    }
+
+    .drink-spirit-tag {
+      display: inline-block;
+      font-family: 'Cinzel', Georgia, serif;
+      font-style: normal;
+      font-weight: 700;
+      font-size: clamp(10px, 1.32vh, 12px);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      background: rgba(118, 31, 28, 0.08);
+      border: 1px solid rgba(118, 31, 28, 0.28);
+      border-radius: 3px;
+      padding: 0 5px;
+      margin-right: 6px;
+      line-height: 1.3;
+      vertical-align: baseline;
+    }
+
+    .drink-body-block {
+      position: relative;
+      z-index: 10;
     }
 
     .drink-section-label {
+      display: block;
       font-family: 'Cinzel', Georgia, serif;
       font-weight: 700;
-      font-size: clamp(7.5px, 1.05vh, 10.5px);
-      letter-spacing: 0.12em;
+      font-size: clamp(9px, 1.2vh, 11px);
+      letter-spacing: 0.11em;
       color: var(--crimson);
       text-transform: uppercase;
       margin-bottom: 1px;
@@ -791,26 +831,95 @@
     .drink-profile-text {
       font-family: 'EB Garamond', Georgia, serif;
       font-style: italic;
-      font-size: clamp(10.5px, 1.75vh, 16.5px);
-      line-height: 1.24;
+      font-size: clamp(12px, 1.95vh, 17.5px);
+      line-height: 1.26;
       color: var(--espresso);
-      margin: 0 0 clamp(3px, 0.6vh, 8px) 0;
+      margin: 0 0 clamp(4px, 0.7vh, 9px) 0;
     }
 
     .drink-ingredients-text {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-weight: 600;
-      font-size: clamp(10px, 1.65vh, 15.5px);
-      line-height: 1.22;
+      font-size: clamp(11.5px, 1.8vh, 16.5px);
+      line-height: 1.24;
       color: #3c2716;
       margin: 0;
-      padding-right: clamp(54px, 11vh, 112px);
+      padding-right: clamp(50px, 10vh, 104px);
+    }
+
+    /* Apothecary House Note Card (Used on 1-drink closing pages of Ch. II & Ch. IV) */
+    .apothecary-note-slot {
+      position: relative;
+      overflow: hidden;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(5px, 0.9vh, 12px) clamp(4px, 0.8vw, 10px);
+    }
+
+    .apothecary-note-frame {
+      border: 1px solid rgba(118, 31, 28, 0.35);
+      outline: 1px solid rgba(181, 141, 61, 0.45);
+      outline-offset: -4px;
+      border-radius: 5px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(181, 141, 61, 0.12), transparent 65%),
+        linear-gradient(180deg, rgba(255, 251, 242, 0.72) 0%, rgba(236, 222, 194, 0.52) 100%);
+      padding: clamp(7px, 1.4vh, 16px) clamp(9px, 1.4vw, 18px);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: clamp(3px, 0.7vh, 8px);
+      height: 100%;
+    }
+
+    .apothecary-note-eyebrow {
+      font-family: 'Cinzel', Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(8.5px, 1.15vh, 11px);
+      letter-spacing: 0.16em;
+      color: var(--brass);
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .apothecary-note-title {
+      font-family: 'Cinzel', Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(11.5px, 1.85vh, 16.5px);
+      letter-spacing: 0.08em;
+      color: var(--crimson);
+      text-transform: uppercase;
+      margin: 0;
+      line-height: 1.15;
+    }
+
+    .apothecary-note-body {
+      font-family: 'EB Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(11.5px, 1.75vh, 16px);
+      line-height: 1.28;
+      color: var(--espresso);
+      margin: 0;
+    }
+
+    .apothecary-note-meta {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      font-size: clamp(10.5px, 1.5vh, 14px);
+      line-height: 1.24;
+      color: var(--sepia-ink);
+      border-top: 1px dotted #b8a37e;
+      padding-top: clamp(3px, 0.6vh, 6px);
+      margin: 0;
     }
 
     /* Fine-Line Serving Glass Engraving at Top-Right */
     .glass-engraving-box {
-      width: clamp(26px, 4.8vh, 48px);
-      height: clamp(38px, 6.8vh, 68px);
+      width: clamp(24px, 4.5vh, 46px);
+      height: clamp(34px, 6.4vh, 64px);
       color: var(--crimson);
       opacity: 0.9;
       flex-shrink: 0;
@@ -821,10 +930,10 @@
       position: absolute;
       right: 2px;
       bottom: 2px;
-      width: clamp(64px, 13.5vh, 132px);
-      height: clamp(64px, 13.5vh, 132px);
+      width: clamp(60px, 12.5vh, 124px);
+      height: clamp(60px, 12.5vh, 124px);
       color: var(--sepia-ink);
-      opacity: 0.25;
+      opacity: 0.22;
       transform: rotate(30deg);
       transform-origin: center center;
       pointer-events: none;
@@ -832,17 +941,26 @@
 
     /* Gold Star & Inline Element Micro-Badges */
     .gold-star-foil {
+      display: inline-block;
       background: linear-gradient(135deg, #b58d3d 0%, #f5dc9b 48%, #9c7227 100%);
-      border: 1px solid #9c7227;
+      border: 1px solid #8a621e;
       color: #2c1808;
-      box-shadow: 0 1px 2px rgba(60, 35, 10, 0.28);
-      padding: 0 4px;
+      box-shadow: 0 1px 2px rgba(60, 35, 10, 0.3);
+      padding: 0 4.5px;
       margin-left: 5px;
       border-radius: 3px;
       font-family: 'Cinzel', Georgia, serif;
-      font-size: clamp(8px, 1.1vh, 11px);
+      font-size: clamp(9.5px, 1.3vh, 12px);
       font-weight: 700;
       vertical-align: middle;
+      line-height: 1.25;
+    }
+
+    .gold-star-foil.legend-star {
+      margin-left: 0;
+      margin-right: 2px;
+      padding: 0 3.5px;
+      font-size: 0.9em;
     }
 
     .element-badge {
@@ -853,7 +971,7 @@
       margin-left: 4px;
       border: none;
       background: transparent;
-      font-size: clamp(8.5px, 1.15vh, 11px);
+      font-size: clamp(9.5px, 1.3vh, 12.5px);
       line-height: 1.25;
       color: var(--sepia-ink);
       vertical-align: middle;
@@ -861,7 +979,6 @@
     .element-badge.foam { color: #6d4b31; }
     .element-badge.smoke { color: #4a3525; }
     .element-badge.heat { color: var(--crimson); }
-    .element-badge.heat { border-color: rgba(118, 31, 28, 0.45); color: var(--crimson); }
 
     /* Page Footer Line & Ex-Libris Bookplate */
     .page-folio-footer {
@@ -871,8 +988,27 @@
       gap: 6px;
       padding-top: clamp(3px, 0.5vh, 6px);
       flex-shrink: 0;
-      font-size: clamp(9px, 1.15vh, 12px);
+      font-size: clamp(10.5px, 1.35vh, 13px);
       color: var(--sepia-ink);
+      line-height: 1.15;
+    }
+
+    .footer-subtitle-text {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .footer-folio-count {
+      font-family: 'Cinzel', Georgia, serif;
+      font-weight: 700;
+      color: var(--crimson);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .ex-libris-plate {
@@ -884,11 +1020,212 @@
       background: linear-gradient(180deg, rgba(255, 251, 240, 0.72) 0%, rgba(235, 221, 193, 0.65) 100%);
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-style: italic;
-      font-size: clamp(8.5px, 1.15vh, 11.5px);
+      font-size: clamp(9.5px, 1.25vh, 12px);
       color: var(--crimson);
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      flex-shrink: 0;
+    }
+
+    /* Self-Contained Cover, Portrait Overlay & iOS Toast Styles */
+    .portrait-eyebrow {
+      color: var(--brass-bright);
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 10px;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .portrait-icon-wrap {
+      margin: 12px 0;
+      color: var(--brass-bright);
+    }
+
+    .portrait-icon-svg {
+      width: 56px;
+      height: 56px;
+      display: block;
+    }
+
+    .portrait-title {
+      font-family: 'Cinzel', Georgia, serif;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      line-height: 1.35;
+      margin: 0 0 8px 0;
+    }
+
+    .portrait-desc {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 16px;
+      color: #e6d5b8;
+      line-height: 1.35;
+      margin: 0 0 20px 0;
+    }
+
+    .portrait-dismiss-btn {
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(223, 186, 107, 0.55);
+      background: transparent;
+      color: var(--brass-bright);
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .portrait-dismiss-btn:hover {
+      background: rgba(223, 186, 107, 0.15);
+    }
+
+    .cover-top {
+      width: 100%;
+    }
+
+    .cover-eyebrow {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(8.5px, 1.4vh, 11.5px);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .cover-rule {
+      width: 144px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(223, 186, 107, 0.78), transparent);
+      margin: 6px auto 0 auto;
+    }
+
+    .cover-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 8px;
+      margin: auto 0;
+    }
+
+    .cover-emblem-svg {
+      width: clamp(52px, 13vh, 124px);
+      height: clamp(52px, 13vh, 124px);
+      color: var(--brass-bright);
+      margin-bottom: clamp(5px, 1.6vh, 18px);
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.85));
+      flex-shrink: 0;
+    }
+
+    .cover-h1 {
+      font-family: 'Cinzel', Georgia, serif;
+      font-weight: 800;
+      font-size: clamp(16px, 3.5vh, 34px);
+      letter-spacing: 0.13em;
+      line-height: 1.15;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .cover-amp {
+      color: rgba(223, 186, 107, 0.88);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(12px, 2.1vh, 20px);
+      letter-spacing: 0.06em;
+      margin: 2px 0;
+    }
+
+    .cover-h2 {
+      font-family: 'Cinzel', Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(13px, 2.6vh, 25px);
+      letter-spacing: 0.16em;
+      line-height: 1.15;
+      text-transform: uppercase;
+    }
+
+    .cover-divider {
+      width: 176px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(223, 186, 107, 0.82), transparent);
+      margin: clamp(5px, 1.5vh, 16px) auto;
+    }
+
+    .cover-subtitle {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(12px, 2.05vh, 18.5px);
+      color: rgba(232, 214, 179, 0.95);
+      line-height: 1.3;
+      max-width: 380px;
+      margin: 0;
+    }
+
+    .cover-house-note {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(10.5px, 1.6vh, 15px);
+      color: rgba(223, 186, 107, 0.92);
+      line-height: 1.3;
+      margin: clamp(3px, 0.7vh, 6px) 0 0 0;
+    }
+
+    .cover-bottom {
+      width: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .cover-folios {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(10px, 1.55vh, 14px);
+      color: rgba(223, 186, 107, 0.88);
+      letter-spacing: 0.05em;
+    }
+
+    .cover-wax-svg {
+      width: 55%;
+      height: 55%;
+      color: #380608;
+    }
+
+    .cover-open-cta {
+      font-family: 'Cinzel', Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(10px, 1.55vh, 14px);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .toast-copy {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 15px;
+      color: var(--espresso);
+      line-height: 1.35;
+      margin: 0;
+    }
+
+    .toast-heading {
+      font-family: 'Cinzel', Georgia, serif;
+      font-style: normal;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--crimson);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 2px;
     }
 
     /* Discreet Paper-Rustle Sound Toggle Pill on Bottom Frame */
@@ -914,16 +1251,32 @@
     }
 
     /* =======================================================================
-       PHONE-LANDSCAPE COMPACT CALIBRATION (SHORT HORIZONTAL VIEWPORTS <= 540px)
+       PHONE-LANDSCAPE READABILITY CALIBRATION (SHORT HORIZONTAL VIEWPORTS <= 540px)
+       Generous, comfortable reading sizes with compact structural chrome
        ======================================================================= */
     @media (max-height: 540px) and (orientation: landscape) {
       #viewportStage {
-        padding: 4px 8px;
+        padding: 2px 5px;
+      }
+
+      #fullscreenBtn {
+        top: 3px;
+        right: 5px;
+        font-size: 8.5px;
+        padding: 2px 6px;
+        opacity: 0.88;
+      }
+
+      #resetZoomBtn {
+        top: 3px;
+        left: 5px;
+        font-size: 8.5px;
+        padding: 2px 7px;
       }
 
       .leather-binding {
-        padding: 5px 7px;
-        border-radius: 12px;
+        padding: 4px 5px;
+        border-radius: 10px;
       }
 
       .leather-binding::before {
@@ -931,24 +1284,24 @@
       }
 
       .paper-block-deck {
-        padding: 0 4px 2px 4px;
+        padding: 0 3px 2px 3px;
       }
 
       .book-leaf {
-        padding: 6px 8px 4px 8px;
+        padding: 4px 7px 3px 7px;
       }
 
       .left-leaf {
-        padding-right: 12px;
+        padding-right: 11px;
       }
 
       .right-leaf {
-        padding-left: 12px;
+        padding-left: 11px;
       }
 
       .page-border-box {
         border-width: 2px;
-        padding: 4px 8px 3px 8px;
+        padding: 3px 7px 2px 7px;
       }
 
       .page-running-header {
@@ -957,17 +1310,23 @@
         border-bottom-width: 1.5px;
       }
 
+      .right-leaf .page-running-header {
+        padding-right: 54px;
+      }
+
       .chapter-title-text {
-        font-size: 9.5px;
-        letter-spacing: 0.05em;
+        font-size: clamp(10.5px, 2.75vh, 12.5px);
+        letter-spacing: 0.04em;
       }
 
       .folio-badge-text {
-        font-size: 8px;
+        font-size: clamp(9px, 2.35vh, 10.5px);
+        letter-spacing: 0.08em;
       }
 
       .cocktail-slot {
         padding: 2px 1px;
+        justify-content: flex-start;
       }
 
       .cocktail-slot:first-child {
@@ -980,66 +1339,133 @@
         padding-bottom: 1px;
       }
 
+      .drink-header-row {
+        gap: 6px;
+      }
+
+      /* Inline serial + title saves ~20px vertical space so body fonts can be much larger */
+      .drink-title-row {
+        display: flex;
+        align-items: baseline;
+        gap: 5px;
+      }
+
       .drink-serial {
-        font-size: 16.5px;
-        line-height: 0.95;
+        font-size: clamp(13px, 3.5vh, 15.5px);
+        line-height: 1.05;
+        flex-shrink: 0;
       }
 
       .drink-name {
-        font-size: 10.5px;
-        margin-top: 1px;
-        line-height: 1.1;
+        font-size: clamp(12.5px, 3.35vh, 15px);
+        margin-top: 0;
+        line-height: 1.12;
+        letter-spacing: 0.025em;
       }
 
       .drink-pedigree {
-        font-size: 9px;
-        padding-bottom: 1px;
-        margin-bottom: 2px;
+        font-size: clamp(10.8px, 2.85vh, 12.5px);
+        padding-bottom: 2px;
+        margin: 2px 0 3px 0;
+        line-height: 1.2;
       }
 
+      .drink-spirit-tag {
+        font-size: clamp(9.5px, 2.55vh, 11.2px);
+        padding: 0 4.5px;
+        margin-right: 5px;
+        line-height: 1.25;
+      }
+
+      /* Run-in inline section labels preserve apothecary structure while maximizing readable body size */
       .drink-section-label {
-        font-size: 7.5px;
+        display: inline;
+        font-size: clamp(9px, 2.35vh, 10.2px);
+        letter-spacing: 0.06em;
+        margin-right: 4px;
         margin-bottom: 0;
       }
 
+      .drink-section-label::after {
+        content: ":";
+      }
+
       .drink-profile-text {
-        font-size: 10px;
-        line-height: 1.15;
-        margin-bottom: 2px;
+        font-size: clamp(12.5px, 3.35vh, 14.8px);
+        line-height: 1.2;
+        margin-bottom: 3px;
       }
 
       .drink-ingredients-text {
-        font-size: 9.5px;
-        line-height: 1.14;
-        padding-right: 48px;
+        font-size: clamp(11.2px, 3vh, 13.2px);
+        line-height: 1.18;
+        padding-right: 34px;
       }
 
       .glass-engraving-box {
-        width: 22px;
-        height: 32px;
+        width: clamp(20px, 5.2vh, 26px);
+        height: clamp(28px, 7.2vh, 36px);
       }
 
       .botanical-etching {
-        width: 56px;
-        height: 56px;
+        width: 44px;
+        height: 44px;
         right: 1px;
         bottom: 1px;
-        opacity: 0.24;
+        opacity: 0.16;
+      }
+
+      .gold-star-foil {
+        font-size: clamp(9.5px, 2.55vh, 11.2px);
+        padding: 0 4px;
+        margin-left: 4px;
+      }
+
+      .element-badge {
+        font-size: clamp(10px, 2.65vh, 11.8px);
+        margin-left: 3px;
+      }
+
+      .apothecary-note-slot {
+        padding: 3px 1px;
+      }
+
+      .apothecary-note-frame {
+        padding: 5px 8px;
+        gap: 3px;
+      }
+
+      .apothecary-note-eyebrow {
+        font-size: 8.5px;
+      }
+
+      .apothecary-note-title {
+        font-size: clamp(11.5px, 3vh, 13.5px);
+      }
+
+      .apothecary-note-body {
+        font-size: clamp(11.8px, 3.1vh, 13.8px);
+        line-height: 1.22;
+      }
+
+      .apothecary-note-meta {
+        font-size: clamp(10.2px, 2.7vh, 11.8px);
+        padding-top: 3px;
       }
 
       .page-folio-footer {
         padding-top: 2px;
-        font-size: 8.5px;
+        font-size: clamp(9.8px, 2.6vh, 11.5px);
       }
 
       .ex-libris-plate {
-        font-size: 8px;
-        padding: 0 4px;
+        font-size: clamp(9.2px, 2.4vh, 10.8px);
+        padding: 0 5px;
       }
 
       #soundToggleBtn {
         bottom: 1px;
-        font-size: 7px;
+        font-size: 7.5px;
         padding: 0 6px;
       }
     }
@@ -1171,13 +1597,13 @@
   <div id="portraitOverlay" role="dialog" aria-modal="true" aria-labelledby="portraitPromptTitle">
     <div class="portrait-card">
       <div class="portrait-card-inner">
-        <div class="text-[#dfba6b] font-cinzel text-[10px] tracking-[0.26em] uppercase mb-3">
+        <div class="portrait-eyebrow">
           ✦ &nbsp; Private House Ledger &nbsp; ✦
         </div>
 
         <!-- Animated Rotating Phone Icon -->
-        <div class="my-3 text-[#dfba6b]">
-          <svg class="w-14 h-14 rotate-phone-anim" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <div class="portrait-icon-wrap">
+          <svg class="portrait-icon-svg rotate-phone-anim" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="14" y="6" width="20" height="36" rx="3.5" />
             <line x1="21" y1="10" x2="27" y2="10" />
             <circle cx="24" cy="37" r="1.4" fill="currentColor" />
@@ -1186,18 +1612,18 @@
           </svg>
         </div>
 
-        <h2 id="portraitPromptTitle" class="gold-foil-text font-cinzel font-bold text-lg tracking-[0.1em] uppercase leading-snug mb-2">
+        <h2 id="portraitPromptTitle" class="gold-foil-text portrait-title">
           Rotate Your Phone Horizontally to Open the Ledger
         </h2>
 
-        <p class="font-cormorant italic text-base text-[#e6d5b8] leading-snug mb-5">
+        <p class="portrait-desc">
           Designed as an open two-page horizontal book for effortless browsing at the bar.
         </p>
 
         <button
           id="dismissPortraitBtn"
           type="button"
-          class="px-4 py-1.5 rounded-full border border-[#dfba6b]/55 text-[#dfba6b] hover:bg-[#dfba6b]/15 font-cinzel text-[11px] tracking-[0.16em] uppercase cursor-pointer transition"
+          class="portrait-dismiss-btn"
         >
           View Anyway
         </button>
@@ -1238,15 +1664,15 @@
       <span class="cover-brass-br" aria-hidden="true"></span>
 
       <div class="cover-gold-frame">
-        <div class="w-full">
-          <div class="gold-foil-text font-cinzel text-[clamp(8.5px,1.5vh,13px)] tracking-[0.24em] uppercase">
-            ✦ &nbsp; Strictly Botanical &middot; House Edition &nbsp; ✦
+        <div class="cover-top">
+          <div class="gold-foil-text cover-eyebrow">
+            ✦ &nbsp; Private House Edition &nbsp; ✦
           </div>
-          <div class="w-36 h-[1px] bg-gradient-to-r from-transparent via-[#dfba6b]/75 to-transparent mx-auto mt-1.5"></div>
+          <div class="cover-rule"></div>
         </div>
 
-        <div class="flex flex-col items-center px-2 my-auto">
-          <svg class="w-[clamp(58px,14vh,132px)] h-[clamp(58px,14vh,132px)] text-[#dfba6b] mb-[clamp(6px,2vh,22px)] drop-shadow-[0_4px_10px_rgba(0,0,0,0.85)]" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <div class="cover-center">
+          <svg class="cover-emblem-svg" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="60" cy="60" r="52" stroke-opacity="0.65" />
             <circle cx="60" cy="60" r="47" stroke-dasharray="2.5 2.5" stroke-opacity="0.85" />
             <path d="M36 92 C22 78 20 52 34 32" stroke-width="1.3" />
@@ -1264,30 +1690,33 @@
             <path d="M60 24 L62 30 L68 32 L62 34 L60 40 L58 34 L52 32 L58 30 Z" fill="currentColor" stroke="none" />
           </svg>
 
-          <h1 class="gold-foil-text font-cinzel font-extrabold text-[clamp(16px,3.6vh,34px)] tracking-[0.13em] leading-tight uppercase">
+          <h1 class="gold-foil-text cover-h1">
             The House Apothecary
           </h1>
-          <div class="text-[#dfba6b]/85 font-cormorant italic text-[clamp(12px,2.2vh,20px)] tracking-wider my-0.5">
+          <div class="cover-amp">
             &amp;
           </div>
-          <div class="gold-foil-text font-cinzel font-bold text-[clamp(13px,2.7vh,25px)] tracking-[0.16em] leading-tight uppercase">
+          <div class="gold-foil-text cover-h2">
             Evening Bar Ledger
           </div>
 
-          <div class="w-44 h-[1px] bg-gradient-to-r from-transparent via-[#dfba6b]/80 to-transparent my-[clamp(6px,1.8vh,18px)]"></div>
+          <div class="cover-divider"></div>
 
-          <p class="font-cormorant italic text-[clamp(11px,2vh,18px)] text-[#e8d6b3]/90 leading-snug max-w-sm">
-            A Private Compendium of XX Classic Twists &amp; Botanical House Libations
+          <p class="cover-subtitle">
+            A Private Compendium of XXX Classic Twists &amp; Botanical House Libations
+          </p>
+          <p class="cover-house-note">
+            ⭐ = House Gold Star Specialties.
           </p>
         </div>
 
-        <div class="w-full flex items-end justify-between gap-2 relative z-10">
-          <span class="font-cormorant italic text-[clamp(9.5px,1.5vh,14px)] text-[#dfba6b]/80 tracking-wider">
-            Folios I &ndash; V &middot; XIII Nov MMXXVI
+        <div class="cover-bottom">
+          <span class="cover-folios">
+            Chapters I &ndash; V &middot; Folios I &ndash; VIII
           </span>
 
           <div class="wax-seal-emblem" title="Private Apothecary Wax Seal" aria-hidden="true">
-            <svg class="w-[55%] h-[55%] text-[#380608]" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <svg class="cover-wax-svg" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
               <path d="M10 12 H26 C25.5 19 21.5 21.5 18 21.5 C14.5 21.5 10.5 19 10 12 Z"/>
               <line x1="18" y1="21.5" x2="18" y2="29"/>
               <path d="M13 29.5 Q18 28 23 29.5"/>
@@ -1295,7 +1724,7 @@
             </svg>
           </div>
 
-          <span class="gold-foil-text font-cinzel font-bold text-[clamp(9.5px,1.5vh,14px)] tracking-[0.14em] uppercase flex items-center gap-1">
+          <span class="gold-foil-text cover-open-cta">
             <span>Open Ledger</span>
             <span>&rarr;</span>
           </span>
@@ -1343,8 +1772,8 @@
 
   <!-- Vintage Parchment Toast for iOS Safari Full-Screen Instructions -->
   <div id="iosFullscreenToast" role="status" aria-live="polite">
-    <p class="font-cormorant italic text-sm sm:text-base text-[#21150e] leading-snug m-0">
-      <strong class="font-cinzel not-italic text-[11px] tracking-wider text-[#761f1c] uppercase block mb-0.5">iPhone Full-Screen Tip</strong>
+    <p class="toast-copy">
+      <strong class="toast-heading">iPhone Full-Screen Tip</strong>
       On iPhone: Tap <strong>Share (&uarr;)</strong> &rarr; <strong>&lsquo;Add to Home Screen&rsquo;</strong> for true full-screen mode.
     </p>
     <button id="closeToastBtn" type="button" aria-label="Dismiss tip">&times;</button>
@@ -1388,277 +1817,556 @@
       rye: `<svg class="botanical-etching" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="9" y1="25" x2="23" y2="9"/><ellipse cx="14" cy="16" rx="1.6" ry="3" transform="rotate(-25 14 16)"/><ellipse cx="18" cy="12" rx="1.6" ry="3" transform="rotate(-25 18 12)"/><ellipse cx="17" cy="19" rx="1.6" ry="3" transform="rotate(65 17 19)"/><ellipse cx="21" cy="15" rx="1.6" ry="3" transform="rotate(65 21 15)"/></svg>`,
       cherry: `<svg class="botanical-etching" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="22" r="4"/><circle cx="21" cy="23" r="4"/><path d="M11 18 C13 13 16 9 18 6 C19 10 20 15 21 19"/><path d="M18 6 C21 5 24 7 25 9 C22 10 19 9 18 6 Z"/></svg>`,
       anise: `<svg class="botanical-etching" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="2"/><path d="M16 6 L18 13 L25 11 L20 16 L25 22 L18 19 L16 26 L14 19 L7 22 L12 16 L7 11 L14 13 Z"/></svg>`,
-      habanero: `<svg class="botanical-etching" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 13 C9 16 10 22 14 25 C15 26 17 26 18 25 C22 22 23 16 21 13 C18 11 14 11 11 13 Z"/><path d="M14 13 C14 18 15 22 16 25"/><path d="M18 13 C18 18 17 22 16 25"/><path d="M16 11 C16 8 18 6 20 6"/></svg>`
+      habanero: `<svg class="botanical-etching" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 13 C9 16 10 22 14 25 C15 26 17 26 18 25 C22 22 23 16 21 13 C18 11 14 11 11 13 Z"/><path d="M14 13 C14 18 15 22 16 25"/><path d="M18 13 C18 18 17 22 16 25"/><path d="M16 11 C16 8 18 6 20 6"/></svg>`,
+      peach: `<svg class="botanical-etching" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 11 C11 10 7 14 7 19 C7 24 11 27 16 28 C21 27 25 24 25 19 C25 14 21 10 16 11 Z"/><path d="M16 11 C14 15 14 22 16 28"/><path d="M16 11 L16 6 M16 7 C19 5 23 5 24 8 C21 9 18 8 16 7 Z"/></svg>`,
+      apple: `<svg class="botanical-etching" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 11 C12 9 7 12 7 18 C7 24 11 28 14 27 C15.2 26.6 16.8 26.6 18 27 C21 28 25 24 25 18 C25 12 20 9 16 11 Z"/><path d="M16 11 C16 8 17 6 19 5"/><path d="M16 8 C13 6 10 6 9 8 C11 9.5 14 9 16 8 Z"/></svg>`,
+      mint: `<svg class="botanical-etching" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 25 C12 20 18 14 24 7"/><path d="M11 22 C8 17 9 11 15 9 C16 15 14 19 11 22 Z"/><path d="M16 17 C19 12 23 11 26 14 C23 19 19 20 16 17 Z"/><path d="M14 21 C18 22 22 23 23 26 C19 26 15 24 14 21 Z"/></svg>`
     };
 
     // =========================================================================
-    // 2. FIVE DOUBLE-PAGE SPREADS (20 COCKTAILS IN COLUMN-FIRST ORDER)
+    // 2. EIGHT DOUBLE-PAGE SPREADS (30 COCKTAILS ACROSS 5 CHAPTERS)
     // =========================================================================
     const SPREADS = [
       {
         roman: "I",
-        chapter: "Chapter I • Crisp, Floral & Effervescent",
-        subtitle: "Light, refreshing & sparkling libations",
-        leftDrinks: [
-          {
-            num: "01",
-            name: "Passion & Peach Lemon Fizz",
-            goldStar: true,
-            badges: [],
-            pedigree: "House Gold Star Original • Tall Collins Glass",
-            glass: "collins",
-            botanical: "passion",
-            profile: "Airy, sparkling tropical passion fruit rounded out by soft orchard peach and delicate elderflower perfume with zero harsh acid bite.",
-            ingredients: "Tanqueray No. TEN Gin • Fresh Passion Fruit • Peach Liqueur • St. Germain Elderflower • Fresh Lemon • Cold Soda Water"
-          },
-          {
-            num: "02",
-            name: "Lychee Blossom Fizz",
-            goldStar: false,
-            badges: [],
-            pedigree: "House Approved Original • Tall Collins Glass",
-            glass: "collins",
-            botanical: "lychee",
-            profile: "Delicate Asian lychee and French elderflower blossoms over a crisp citrus-gin backbone, lengthened with cold bubbles.",
-            ingredients: "Tanqueray No. TEN Gin • Bols Lychee Liqueur • St. Germain Elderflower • Fresh Lemon • Cold Soda Water"
-          }
-        ],
-        rightDrinks: [
-          {
-            num: "03",
-            name: "Orchard & Strawberry Spritz",
-            goldStar: false,
-            badges: [],
-            pedigree: "House Approved Original • Large Stemmed Wine Glass",
-            glass: "wine",
-            botanical: "strawberry",
-            profile: "Crisp Granny Smith green apple snap and sweet wild mountain strawberries lifted by fragrant elderflower and sparkling soda.",
-            ingredients: "Tanqueray No. TEN Gin • Fragola di Bosco Wild Strawberry • Luxardo Sour Apple • St. Germain Elderflower • Fresh Lemon • Soda Water"
-          },
-          {
-            num: "04",
-            name: "The Green Garden Fizz",
-            goldStar: false,
-            badges: [],
-            pedigree: "House Approved Original • Tall Collins Glass",
-            glass: "collins",
-            botanical: "cucumber",
-            profile: "Ultra-refreshing cooling muddled cucumber, bright lime snap, and light elderflower blossoms over silky cristalino agave.",
-            ingredients: "Maestro Dobel Diamante Tequila • Fresh Cucumber • St. Germain Elderflower • Cointreau • Fresh Lime • Cold Soda Water"
-          }
-        ]
+        leftPage: {
+          pageNum: 1,
+          chapter: "I. Crisp, Floral & Effervescent",
+          subtitle: "Light, bubbly, and refreshing highballs & spritzes.",
+          exLibris: true,
+          slots: [
+            {
+              type: "drink",
+              num: "01",
+              name: "Passion & Peach Lemon Fizz",
+              spirit: "Gin or Tequila",
+              goldStar: true,
+              badges: [],
+              pedigree: "House Gold Star Specialty • Collins or Wine Glass",
+              glass: "collins",
+              botanical: "passion",
+              profile: "Fresh tropical passion fruit, soft orchard peach, elderflower blossom, and sparkling soda.",
+              ingredients: "Tanqueray No. TEN (or Maestro Dobel) · Fresh Passion Fruit · Peach Liqueur · St. Germain · Lemon · Cane Syrup · Cold Soda Water"
+            },
+            {
+              type: "drink",
+              num: "02",
+              name: "Lychee Blossom Fizz",
+              spirit: "Gin",
+              goldStar: false,
+              badges: [],
+              pedigree: "Crisp Citrus Highball • Tall Collins Glass",
+              glass: "collins",
+              botanical: "lychee",
+              profile: "Delicate Asian lychee and French elderflower over crisp citrus gin, lengthened with cold soda.",
+              ingredients: "Tanqueray No. TEN · Bols Lychee · St. Germain · Lemon · Cold Soda Water · Lemon Peel"
+            }
+          ]
+        },
+        rightPage: {
+          pageNum: 2,
+          chapter: "I. Crisp, Floral & Effervescent",
+          subtitle: "Light, bubbly, and refreshing highballs & spritzes.",
+          slots: [
+            {
+              type: "drink",
+              num: "03",
+              name: "Orchard & Strawberry Spritz",
+              spirit: "Gin",
+              goldStar: false,
+              badges: [],
+              pedigree: "Sparkling Orchard Spritz • Large Wine Glass",
+              glass: "wine",
+              botanical: "strawberry",
+              profile: "Tart green apple and sweet wild mountain strawberries lifted by elderflower and bubbles.",
+              ingredients: "Tanqueray No. TEN · Fragola di Bosco · Luxardo Sour Apple · St. Germain · Lemon · Cold Soda Water"
+            },
+            {
+              type: "drink",
+              num: "04",
+              name: "The Green Garden Fizz",
+              spirit: "Tequila",
+              goldStar: false,
+              badges: [],
+              pedigree: "Botanical Agave Highball • Collins or Wine Glass",
+              glass: "collins",
+              botanical: "cucumber",
+              profile: "Cooling fresh cucumber, bright lime snap, and elderflower over silky cristalino agave and soda.",
+              ingredients: "Maestro Dobel Diamante · Muddled Cucumber · St. Germain · Cointreau · Lime · Cane Syrup · Cold Soda Water"
+            }
+          ]
+        }
       },
       {
         roman: "II",
-        chapter: "Chapter II • Velvety Foam Sours & Classic Twists",
-        subtitle: "Shaken citrus sours with a lush botanical foam crown",
-        leftDrinks: [
-          {
-            num: "05",
-            name: "The Clover Blossom Club",
-            goldStar: false,
-            badges: ["foam"],
-            pedigree: "Classic Clover Club Twist • Slender Champagne Coupe",
-            glass: "coupe_foam",
-            botanical: "elderflower",
-            profile: "A pastel-pink, silky wild strawberry and elderflower gin sour crowned with a dense, velvety botanical foam head.",
-            ingredients: "Tanqueray No. TEN Gin • Fragola di Bosco Wild Strawberry • St. Germain Elderflower • Fresh Lemon • Botanical Root Foam"
-          },
-          {
-            num: "06",
-            name: "Velvet Amaretto & Rye Sour",
-            goldStar: false,
-            badges: ["foam"],
-            pedigree: "Classic Amaretto Sour Twist • Heavy Rocks Glass",
-            glass: "rocks_foam",
-            botanical: "almond",
-            profile: "Roasted almond sweetness balanced by spicy high-rye whiskey, bright lemon, and a frothy cap dotted with aromatic bitters.",
-            ingredients: "Bulleit 95 Rye • Amaretto Liqueur • Fresh Lemon • Angostura Bitters • Botanical Root Foam"
-          }
-        ],
-        rightDrinks: [
-          {
-            num: "07",
-            name: "Mediterranean Blossom",
-            goldStar: false,
-            badges: ["foam"],
-            pedigree: "House Approved Original • Slender Champagne Coupe",
-            glass: "coupe_foam",
-            botanical: "tomato",
-            profile: "Sweet sun-ripened tomato liqueur and elderflower blossoms balanced by crisp London Dry gin, gentle lemon, and silky foam.",
-            ingredients: "Tanqueray No. TEN Gin • La Tomato Liqueur • St. Germain Elderflower • Fresh Lemon • Botanical Root Foam"
-          },
-          {
-            num: "08",
-            name: "Rye & Solera New York Sour",
-            goldStar: false,
-            badges: ["foam"],
-            pedigree: "Classic Whiskey Sour Twist • Heavy Rocks Glass",
-            glass: "rocks_float",
-            botanical: "grapes",
-            profile: "Tart lemon and spicy high-rye whiskey crowned with a velvety foam layer and a striking crimson float of dry red wine.",
-            ingredients: "Bulleit 95 Rye • Fresh Lemon • Cane Syrup • Dry Red Wine Float • Botanical Root Foam"
-          }
-        ]
+        leftPage: {
+          pageNum: 3,
+          chapter: "I. Crisp, Floral & Effervescent",
+          subtitle: "Light, bubbly, and refreshing highballs & spritzes.",
+          slots: [
+            {
+              type: "drink",
+              num: "05",
+              name: "Pomodoro & Peach Cooler",
+              spirit: "Tequila or Gin",
+              goldStar: false,
+              badges: [],
+              pedigree: "Garden Botanical Cooler • Tall Collins Glass",
+              glass: "collins",
+              botanical: "peach",
+              profile: "Juicy white peach and sun-ripened tomato botanicals with gentle lemon and sparkling soda.",
+              ingredients: "Maestro Dobel Diamante (or Tanqueray No. TEN) · La Tomato · Peach Liqueur · Lemon · Cold Soda Water"
+            },
+            {
+              type: "drink",
+              num: "06",
+              name: "Tuscan Santoni & Tonic",
+              spirit: "Gin",
+              goldStar: false,
+              badges: [],
+              pedigree: "Italian Aperitivo Spritz • Large Wine Glass",
+              glass: "wine",
+              botanical: "juniper",
+              profile: "Botanical gin paired with Italian rhubarb amaro, fresh lemon peel, and crisp tonic water.",
+              ingredients: "Le Tribute Gin (or Tanqueray No. TEN) · Amaro Santoni · Lemon · Schweppes Tonic Water · Expressed Lemon Peel"
+            }
+          ]
+        },
+        rightPage: {
+          pageNum: 4,
+          chapter: "II. Velvety Foam Sours",
+          subtitle: "Shaken citrus sours crowned with a silky, meringue-like botanical foam.",
+          slots: [
+            {
+              type: "drink",
+              num: "07",
+              name: "Velvet Passion Cloud",
+              spirit: "Gin or Tequila",
+              goldStar: true,
+              badges: ["foam"],
+              pedigree: "House Gold Star Specialty • Wide Coupe",
+              glass: "coupe_foam",
+              botanical: "passion",
+              profile: "Lush fresh passion fruit, French elderflower, and ripe apricot under a cloud of velvet foam (optional spicy habanero dots).",
+              ingredients: "Tanqueray No. TEN (or Maestro Dobel) · Fresh Passion Fruit · St. Germain · Luxardo Apricot · Lemon · Gofer’s Alternative Foamer"
+            },
+            {
+              type: "drink",
+              num: "08",
+              name: "The Clover Blossom Club",
+              spirit: "Gin",
+              goldStar: false,
+              badges: ["foam"],
+              pedigree: "Classic Clover Club Twist • Wide or Slender Coupe",
+              glass: "coupe_foam",
+              botanical: "elderflower",
+              profile: "A pastel-pink wild strawberry and elderflower sour with bright lemon and silky foam.",
+              ingredients: "Tanqueray No. TEN · Fragola di Bosco · St. Germain · Lemon · Cane Syrup · Gofer’s Alternative Foamer"
+            }
+          ]
+        }
       },
       {
         roman: "III",
-        chapter: "Chapter III • Bright Agave, Tropical & Spiced Sours",
-        subtitle: "Vibrant daisies, ginger highballs & tiki builds",
-        leftDrinks: [
-          {
-            num: "09",
-            name: "The Passion Fruit Margarita Daisy",
-            goldStar: true,
-            badges: [],
-            pedigree: "House Gold Star Original • Stepped Margarita Coupette",
-            glass: "margarita",
-            botanical: "lime",
-            profile: "Crisp, bone-dry tropical tartness; fresh passion fruit acidity and elderflower blossom carrying oak-kissed reposado tequila.",
-            ingredients: "Maestro Dobel Diamante Tequila • Fresh Passion Fruit • Cointreau • St. Germain Elderflower • Fresh Lime"
-          },
-          {
-            num: "10",
-            name: "The Valencia Passion Daisy",
-            goldStar: true,
-            badges: [],
-            pedigree: "House Gold Star Original • Wide-Bowl Champagne Coupe",
-            glass: "coupe_wide",
-            botanical: "orange",
-            profile: "Sun-ripened freshly squeezed Valencia orange and tropical passion fruit paired with silky agave and delicate elderflower.",
-            ingredients: "Maestro Dobel Diamante Tequila • Fresh Passion Fruit • Fresh Orange Juice • Cointreau • St. Germain • Fresh Lemon"
-          }
-        ],
-        rightDrinks: [
-          {
-            num: "11",
-            name: "High-Proof Agave Ginger Sour",
-            goldStar: false,
-            badges: [],
-            pedigree: "Classic Mexican Mule Twist • Hammered Copper Mug",
-            glass: "copper_mug",
-            botanical: "ginger",
-            profile: "Crisp reposado tequila, clean orange liqueur, and sharp lime lengthened by the fiery effervescence of spicy ginger beer.",
-            ingredients: "Maestro Dobel Diamante Tequila • Cointreau • Fresh Lime • Spicy Ginger Beer"
-          },
-          {
-            num: "12",
-            name: "The Ceylon Island Swizzle",
-            goldStar: false,
-            badges: [],
-            pedigree: "House Original • Polynesian / Moai Tiki Mug",
-            glass: "tiki_mug",
-            botanical: "coconut",
-            profile: "Aged coconut palm sap arrack, toasted almond orgeat, and alpine herbs over crushed ice with a savory cracked-pepper crown.",
-            ingredients: "Old Reserve Arrack • Green Chartreuse • Almond Orgeat • Fresh Lime • Celery Bitters • 4-Seasons Pepper"
-          }
-        ]
+        leftPage: {
+          pageNum: 5,
+          chapter: "II. Velvety Foam Sours",
+          subtitle: "Shaken citrus sours crowned with a silky, meringue-like botanical foam.",
+          slots: [
+            {
+              type: "drink",
+              num: "09",
+              name: "Velvet Amaretto & Rye Sour",
+              spirit: "Rye Whiskey",
+              goldStar: false,
+              badges: ["foam"],
+              pedigree: "Classic Amaretto Sour Twist • DOF Rocks or Coupe",
+              glass: "rocks_foam",
+              botanical: "almond",
+              profile: "Toasted almond sweetness balanced by spicy rye whiskey, fresh lemon, and aromatic bitters.",
+              ingredients: "Bulleit 95 Rye · Amaretto Liqueur · Lemon · Cane Syrup · Angostura Bitters · Orange Peel · Gofer’s Alternative Foamer"
+            },
+            {
+              type: "drink",
+              num: "10",
+              name: "Mediterranean Blossom",
+              spirit: "Gin",
+              goldStar: false,
+              badges: ["foam"],
+              pedigree: "Foamed Botanical Sour • Slender Coupe",
+              glass: "coupe_foam",
+              botanical: "tomato",
+              profile: "Sun-ripened tomato liqueur, elderflower blossoms, and gentle lemon under a frothy velvet cap.",
+              ingredients: "Tanqueray No. TEN · La Tomato · St. Germain · Lemon · Cane Syrup · Gofer’s Alternative Foamer"
+            }
+          ]
+        },
+        rightPage: {
+          pageNum: 6,
+          chapter: "II. Velvety Foam Sours",
+          subtitle: "Shaken citrus sours crowned with a silky, meringue-like botanical foam.",
+          slots: [
+            {
+              type: "drink",
+              num: "11",
+              name: "Rye & Solera New York Sour",
+              spirit: "Rye Whiskey",
+              goldStar: false,
+              badges: ["foam"],
+              pedigree: "Classic New York Sour • Heavy DOF Rocks",
+              glass: "rocks_float",
+              botanical: "grapes",
+              profile: "Spicy rye and tart lemon topped with velvet foam and a dramatic crimson float of dry red wine.",
+              ingredients: "Bulleit 95 Rye · Lemon · Cane Syrup · Gofer’s Alternative Foamer · Dry Red Wine Float"
+            },
+            {
+              type: "note",
+              eyebrow: "✦ Apothecary House Note ✦",
+              title: "Velvety Botanical Foam Craft",
+              body: "Our Velvety Foam Sours are hard-shaken with Gofer’s Alternative botanical foamer and double-strained for a silky, meringue-like crown and lush aromatic texture.",
+              meta: "⭐ House Gold Star Specialties (#1, #7, #12, #13)  •  ☁ Botanical Foam  •  ♨ Smoke  •  🔥 Chili Heat"
+            }
+          ]
+        }
       },
       {
         roman: "IV",
-        chapter: "Chapter IV • Negroni & Bittersweet Aperitivo Twists",
-        subtitle: "Stirred aromatic riffs from crisp botanical to dark alpine",
-        leftDrinks: [
-          {
-            num: "13",
-            name: "Santoni Bianco Negroni",
-            goldStar: false,
-            badges: [],
-            pedigree: "White Negroni Twist • Heavy Rocks Glass",
-            glass: "rocks",
-            botanical: "juniper",
-            profile: "Crisp, floral, and refreshingly bittersweet—pairing citrus-forward gin with Italian rhubarb amaro and white vermouth.",
-            ingredients: "Tanqueray No. TEN Gin • Vermouth Bianco • Amaro Santoni • Celery Bitters"
-          },
-          {
-            num: "14",
-            name: "Cristalino Rosita",
-            goldStar: false,
-            badges: [],
-            pedigree: "Agave Negroni Twist • Heavy Rocks Glass",
-            glass: "rocks",
-            botanical: "agave",
-            profile: "Silky diamond-filtered reposado tequila framed by a split of sweet and white vermouth with a gentle Campari bitter bite.",
-            ingredients: "Maestro Dobel Diamante Tequila • Vermouth Bianco • Cocchi Vermouth di Torino • Campari • Orange Bitters"
-          }
-        ],
-        rightDrinks: [
-          {
-            num: "15",
-            name: "Bulleit & Braulio Black Boulevardier",
-            goldStar: false,
-            badges: [],
-            pedigree: "Boulevardier & Black Manhattan Twist • Heavy Rocks Glass",
-            glass: "rocks",
-            botanical: "pine",
-            profile: "Spicy high-rye whiskey paired with resinous mountain pine amaro and rich Turin sweet vermouth over a large ice rock.",
-            ingredients: "Bulleit 95 Rye • Braulio Amaro Alpino • Cocchi Vermouth di Torino • Orange Bitters"
-          },
-          {
-            num: "16",
-            name: "Lazy Inferno",
-            goldStar: false,
-            badges: ["heat"],
-            pedigree: "Smoky Chili Mezcal Negroni Twist • Heavy Rocks Glass",
-            glass: "rocks",
-            botanical: "chili",
-            profile: "Artisanal espadín smoke, bitter gentian, and sweet red vermouth warmed by roasted poblano chili and lingering habanero heat.",
-            ingredients: "Verde Mezcal • Campari • Cocchi Vermouth di Torino • Ancho Reyes Chili Liqueur • Habanero Extract"
-          }
-        ]
+        leftPage: {
+          pageNum: 7,
+          chapter: "III. Bright Agave, Ginger & Tropical Sours",
+          subtitle: "Zesty daisies, fresh-ginger crushers, fiery mules, and island tiki.",
+          slots: [
+            {
+              type: "drink",
+              num: "12",
+              name: "The Passion Fruit Margarita Daisy",
+              spirit: "Tequila",
+              goldStar: true,
+              badges: [],
+              pedigree: "House Gold Star Specialty • Stepped Margarita",
+              glass: "margarita",
+              botanical: "lime",
+              profile: "Bone-dry, zero-syrup tropical tartness with fresh passion fruit, elderflower, and orange liqueur.",
+              ingredients: "Maestro Dobel Diamante · Fresh Passion Fruit · Cointreau · St. Germain · Lime"
+            },
+            {
+              type: "drink",
+              num: "13",
+              name: "The Valencia Passion Daisy",
+              spirit: "Tequila",
+              goldStar: true,
+              badges: [],
+              pedigree: "House Gold Star Specialty • Wide Coupe or Margarita",
+              glass: "coupe_wide",
+              botanical: "orange",
+              profile: "Freshly squeezed Valencia orange and tropical passion fruit over silky reposado tequila and elderflower.",
+              ingredients: "Maestro Dobel Diamante · Fresh Passion Fruit · Fresh Valencia Orange Juice · St. Germain · Cointreau · Lemon"
+            }
+          ]
+        },
+        rightPage: {
+          pageNum: 8,
+          chapter: "III. Bright Agave, Ginger & Tropical Sours",
+          subtitle: "Zesty daisies, fresh-ginger crushers, fiery mules, and island tiki.",
+          slots: [
+            {
+              type: "drink",
+              num: "14",
+              name: "The Green Orchard Margarita Daisy",
+              spirit: "Tequila",
+              goldStar: false,
+              badges: [],
+              pedigree: "Crisp Orchard Daisy • Stepped Margarita",
+              glass: "margarita",
+              botanical: "apple",
+              profile: "Crisp Granny Smith apple, bright lime, elderflower, and cristalino tequila.",
+              ingredients: "Maestro Dobel Diamante · Luxardo Sour Apple · St. Germain · Cointreau · Lime · Cane Syrup"
+            },
+            {
+              type: "drink",
+              num: "15",
+              name: "Fresh Ginger & Mint Agave Gimlet",
+              spirit: "Tequila or Gin",
+              goldStar: false,
+              badges: [],
+              pedigree: "Muddled Fresh Ginger Crusher • Slender Coupe",
+              glass: "coupe_wide",
+              botanical: "mint",
+              profile: "Muddled fresh ginger root, cool garden mint, sharp lime, and smooth agave.",
+              ingredients: "Maestro Dobel Diamante (or Tanqueray No. TEN) · Fresh Ginger · Fresh Mint · Lime · Blue Agave Syrup"
+            }
+          ]
+        }
       },
       {
         roman: "V",
-        chapter: "Chapter V • Bold, Smoky & Spicy Heavyweights",
-        subtitle: "Peat smoke, wood-fired aromatics, alpine roots & capsaicin",
-        leftDrinks: [
-          {
-            num: "17",
-            name: "The Trinidad Smoke Old Fashioned",
-            goldStar: false,
-            badges: ["heat"],
-            pedigree: "Classic Old Fashioned Twist • Heavy Rocks Glass",
-            glass: "rocks",
-            botanical: "rye",
-            profile: "High-rye pepper layered with clove, allspice, and bitter bark, backlit by Islay peat smoke and a spicy habanero finish.",
-            ingredients: "Bulleit 95 Rye • Amaro di Angostura • Lagavulin 16 Scotch • Maple Syrup • Orange Bitters • Habanero Extract"
-          },
-          {
-            num: "18",
-            name: "The Cherry Bark Old Fashioned",
-            goldStar: false,
-            badges: ["smoke", "heat"],
-            pedigree: "Brandy Old Fashioned Twist • Cherry Wood Smoked Rocks Glass",
-            glass: "rocks_smoked",
-            botanical: "cherry",
-            profile: "Velvety Spanish Solera brandy, baking spices, and artichoke bitterness served under an aromatic cloud of cherry wood smoke.",
-            ingredients: "Torres 10 Gran Reserva Brandy • Amaro di Angostura • Cynar • Habanero Extract • Cherry Wood Smoke"
-          }
-        ],
-        rightDrinks: [
-          {
-            num: "19",
-            name: "The Peated Rye Sazerac",
-            goldStar: false,
-            badges: [],
-            pedigree: "1850s New Orleans Sazerac Twist • Heavy Rocks Glass",
-            glass: "rocks",
-            botanical: "anise",
-            profile: "Fiery rye whiskey anchored by medicinal Islay peat smoke, creole bitters, and an aromatic black ouzo glass rinse.",
-            ingredients: "Bulleit 95 Rye • Lagavulin 16 Scotch • Brettos Ouzo Black Rinse • Peychaud’s & Angostura Bitters"
-          },
-          {
-            num: "20",
-            name: "Inferno Oaxaqueño",
-            goldStar: false,
-            badges: ["heat"],
-            pedigree: "House Original Smoky-Bitter Daisy • Heavy Rocks Glass",
-            glass: "rocks",
-            botanical: "habanero",
-            profile: "Campfire mezcal smoke and assertive Campari bitterness balanced by alpine Chartreuse, tart lime, and habanero heat.",
-            ingredients: "Verde Mezcal • Campari • Green Chartreuse • Fresh Lime • Habanero Extract"
-          }
-        ]
+        leftPage: {
+          pageNum: 9,
+          chapter: "III. Bright Agave, Ginger & Tropical Sours",
+          subtitle: "Zesty daisies, fresh-ginger crushers, fiery mules, and island tiki.",
+          slots: [
+            {
+              type: "drink",
+              num: "16",
+              name: "Naked & Famous",
+              spirit: "Mezcal",
+              goldStar: false,
+              badges: ["smoke"],
+              pedigree: "Equal-Parts Modern Classic • Slender Coupe",
+              glass: "coupe_wide",
+              botanical: "agave",
+              profile: "Smoky artisanal mezcal, honeyed Yellow Chartreuse, bittersweet Aperol, and fresh lime in equal harmony.",
+              ingredients: "Verde Mezcal · Yellow Chartreuse · Aperol · Fresh Lime"
+            },
+            {
+              type: "drink",
+              num: "17",
+              name: "High-Proof Agave Ginger Sour",
+              spirit: "Tequila",
+              goldStar: false,
+              badges: [],
+              pedigree: "Fiery Mexican Mule • Copper Mule Mug",
+              glass: "copper_mug",
+              botanical: "ginger",
+              profile: "Bold reposado tequila, orange liqueur, and sharp lime topped with fiery spicy ginger beer.",
+              ingredients: "Maestro Dobel Diamante · Cointreau · Lime · Cane Syrup · Thomas Henry Spicy Ginger Beer"
+            }
+          ]
+        },
+        rightPage: {
+          pageNum: 10,
+          chapter: "III. Bright Agave, Ginger & Tropical Sours",
+          subtitle: "Zesty daisies, fresh-ginger crushers, fiery mules, and island tiki.",
+          slots: [
+            {
+              type: "drink",
+              num: "18",
+              name: "The Wild Berry & Ginger Mule",
+              spirit: "Gin or Tequila",
+              goldStar: false,
+              badges: [],
+              pedigree: "Alpine Berry Mule • Copper Mule Mug",
+              glass: "copper_mug",
+              botanical: "strawberry",
+              profile: "Wild alpine strawberries, elderflower, and fresh lime lengthened with spicy ginger beer.",
+              ingredients: "Tanqueray No. TEN (or Maestro Dobel) · Fragola di Bosco · St. Germain · Lime · Thomas Henry Spicy Ginger Beer"
+            },
+            {
+              type: "drink",
+              num: "19",
+              name: "The Ceylon Island Swizzle",
+              spirit: "Sri Lankan Arrack",
+              goldStar: false,
+              badges: [],
+              pedigree: "Island Tiki Swizzle • Polynesian Tiki Mug",
+              glass: "tiki_mug",
+              botanical: "coconut",
+              profile: "Aged coconut-flower arrack, toasted almond orgeat, alpine herbs, lime, and cracked pepper over ice.",
+              ingredients: "Old Reserve Arrack · Green Chartreuse · Monin Almond Orgeat · Lime · Celery Bitters · 4-Seasons Pepper"
+            }
+          ]
+        }
+      },
+      {
+        roman: "VI",
+        leftPage: {
+          pageNum: 11,
+          chapter: "IV. Negroni & Bittersweet Aperitivo Twists",
+          subtitle: "Stirred, balanced, and bittersweet—served over a single large crystal cube.",
+          slots: [
+            {
+              type: "drink",
+              num: "20",
+              name: "Santoni Bianco Negroni",
+              spirit: "Gin",
+              goldStar: false,
+              badges: [],
+              pedigree: "White Negroni Twist • Heavy DOF Rocks",
+              glass: "rocks",
+              botanical: "juniper",
+              profile: "Crisp, floral white Negroni with citrus gin, sweet white vermouth, rhubarb amaro, and celery spice.",
+              ingredients: "Tanqueray No. TEN · Vermouth Bianco · Amaro Santoni · Celery Bitters · Grapefruit or Lemon Peel"
+            },
+            {
+              type: "drink",
+              num: "21",
+              name: "Cristalino Rosita",
+              spirit: "Tequila",
+              goldStar: false,
+              badges: [],
+              pedigree: "Agave Negroni Twist • Heavy DOF Rocks",
+              glass: "rocks",
+              botanical: "agave",
+              profile: "Silky reposado tequila framed by a split of white and red vermouth with a gentle Campari bite.",
+              ingredients: "Maestro Dobel Diamante · Vermouth Bianco · Cocchi Vermouth di Torino · Campari · Orange Bitters · Orange Peel"
+            }
+          ]
+        },
+        rightPage: {
+          pageNum: 12,
+          chapter: "IV. Negroni & Bittersweet Aperitivo Twists",
+          subtitle: "Stirred, balanced, and bittersweet—served over a single large crystal cube.",
+          slots: [
+            {
+              type: "drink",
+              num: "22",
+              name: "Kingston Negroni",
+              spirit: "Aged Rum",
+              goldStar: false,
+              badges: [],
+              pedigree: "Rum Negroni (Bumbu XO Spec) • Heavy DOF Rocks",
+              glass: "rocks",
+              botanical: "orange",
+              profile: "Rich oak-and-toffee Panamanian rum stirred with Campari, Turin sweet vermouth, and orange bitters.",
+              ingredients: "Bumbu XO · Campari · Cocchi Vermouth di Torino · Orange Bitters · Orange Peel"
+            },
+            {
+              type: "drink",
+              num: "23",
+              name: "Bulleit & Braulio Black Boulevardier",
+              spirit: "Rye Whiskey",
+              goldStar: false,
+              badges: [],
+              pedigree: "Alpine Black Boulevardier • Heavy DOF Rocks",
+              glass: "rocks",
+              botanical: "pine",
+              profile: "High-rye spice paired with resinous alpine pine amaro and rich sweet vermouth.",
+              ingredients: "Bulleit 95 Rye · Braulio Amaro Alpino · Cocchi Vermouth di Torino · Orange Bitters · Orange Peel"
+            }
+          ]
+        }
+      },
+      {
+        roman: "VII",
+        leftPage: {
+          pageNum: 13,
+          chapter: "IV. Negroni & Bittersweet Aperitivo Twists",
+          subtitle: "Stirred, balanced, and bittersweet—served over a single large crystal cube.",
+          slots: [
+            {
+              type: "drink",
+              num: "24",
+              name: "Lazy Inferno",
+              spirit: "Mezcal",
+              goldStar: false,
+              badges: ["smoke", "heat"],
+              pedigree: "Smoky Chili Mezcal Negroni • Heavy DOF Rocks",
+              glass: "rocks",
+              botanical: "chili",
+              profile: "Smoky espadín mezcal, Campari, and sweet vermouth warmed by roasted poblano chili and a touch of habanero.",
+              ingredients: "Verde Mezcal · Campari · Cocchi Vermouth di Torino · Ancho Reyes Original · Habanero Extract · Orange Peel"
+            },
+            {
+              type: "note",
+              eyebrow: "✦ Evening Ledger Compendium ✦",
+              title: "The Crystal Cube & Chapter Index",
+              body: "Each Aperitivo twist is stirred direct-in-glass for 25–30 seconds over a single large crystal ice cube for velvety dilution and aromatic balance.",
+              meta: "I. Crisp & Floral (1–6) · II. Velvety Foam Sours (7–11) · III. Agave, Ginger & Tropical (12–19) · IV. Negroni Twists (20–24) · V. Smoky Heavyweights (25–30)"
+            }
+          ]
+        },
+        rightPage: {
+          pageNum: 14,
+          chapter: "V. Bold, Smoky & Spicy Heavyweights",
+          subtitle: "Spirit-forward slow sippers featuring Islay peat, wood smoke, alpine herbs, and chili heat.",
+          slots: [
+            {
+              type: "drink",
+              num: "25",
+              name: "The Trinidad Smoke Old Fashioned",
+              spirit: "Rye Whiskey",
+              goldStar: false,
+              badges: ["smoke", "heat"],
+              pedigree: "Peated Spice Old Fashioned • Heavy DOF Rocks",
+              glass: "rocks",
+              botanical: "rye",
+              profile: "Peppery rye, clove-and-allspice amaro, maple, Islay peat smoke, and a habanero finish.",
+              ingredients: "Bulleit 95 Rye · Amaro di Angostura · Lagavulin 16 · Maple Syrup · Orange Bitters · Habanero · Orange Peel"
+            },
+            {
+              type: "drink",
+              num: "26",
+              name: "The Cherry Bark Old Fashioned",
+              spirit: "Spanish Brandy",
+              goldStar: false,
+              badges: ["smoke", "heat"],
+              pedigree: "Cherry-Wood Smoked • Heavy DOF Rocks",
+              glass: "rocks_smoked",
+              botanical: "cherry",
+              profile: "Velvety Solera brandy, baking-spice amaro, and artichoke bitterness served in a cherry-wood smoked glass.",
+              ingredients: "Torres 10 Gran Reserva · Amaro di Angostura · Cynar · Cane Syrup · Orange Bitters · Habanero · Cherry Wood Smoke"
+            }
+          ]
+        }
+      },
+      {
+        roman: "VIII",
+        leftPage: {
+          pageNum: 15,
+          chapter: "V. Bold, Smoky & Spicy Heavyweights",
+          subtitle: "Spirit-forward slow sippers featuring Islay peat, wood smoke, alpine herbs, and chili heat.",
+          slots: [
+            {
+              type: "drink",
+              num: "27",
+              name: "The Peated Rye Sazerac",
+              spirit: "Rye Whiskey",
+              goldStar: false,
+              badges: ["smoke"],
+              pedigree: "Black Ouzo Rinse Sazerac • Heavy DOF Rocks",
+              glass: "rocks",
+              botanical: "anise",
+              profile: "Fiery rye whiskey anchored by medicinal Islay peat, creole bitters, and an aromatic black ouzo rinse.",
+              ingredients: "Bulleit 95 Rye · Lagavulin 16 · Brettos Ouzo Black Rinse · Peychaud’s & Angostura Bitters · Lemon Peel"
+            },
+            {
+              type: "drink",
+              num: "28",
+              name: "The Umami Alpine Sazerac",
+              spirit: "Rye Whiskey",
+              goldStar: false,
+              badges: ["heat"],
+              pedigree: "Savory Alpine Sazerac • Heavy DOF Rocks",
+              glass: "rocks",
+              botanical: "tomato",
+              profile: "Bone-dry and savory: rye whiskey, Japanese tomato liqueur, alpine pine amaro, celery bitters, umami, and habanero.",
+              ingredients: "Bulleit 95 Rye · La Tomato · Braulio · Celery Bitters · Soy Umami · Habanero · Lemon Peel"
+            }
+          ]
+        },
+        rightPage: {
+          pageNum: 16,
+          chapter: "V. Bold, Smoky & Spicy Heavyweights",
+          subtitle: "Spirit-forward slow sippers featuring Islay peat, wood smoke, alpine herbs, and chili heat.",
+          slots: [
+            {
+              type: "drink",
+              num: "29",
+              name: "The Alpine Obsidian",
+              spirit: "Rye Whiskey — High-Proof Nightcap",
+              goldStar: false,
+              badges: ["smoke", "heat"],
+              pedigree: "Lagavulin 16 Peat Float • Heavy DOF Rocks",
+              glass: "rocks_float",
+              botanical: "pine",
+              profile: "Pungent Green Chartreuse, piney Braulio, charred ancho chili, maple, habanero heat, and a Lagavulin 16 peat float.",
+              ingredients: "Bulleit 95 Rye · Green Chartreuse · Braulio · Ancho Reyes · Maple Syrup · Habanero · Lagavulin 16 Float · 4-Seasons Pepper"
+            },
+            {
+              type: "drink",
+              num: "30",
+              name: "Inferno Oaxaqueño",
+              spirit: "Mezcal",
+              goldStar: false,
+              badges: ["smoke", "heat"],
+              pedigree: "Shaken Smoky-Bitter Heavyweight • Heavy DOF Rocks",
+              glass: "rocks",
+              botanical: "habanero",
+              profile: "Campfire mezcal and bitter Campari balanced by alpine Chartreuse, tart lime, and habanero fire.",
+              ingredients: "Verde Mezcal · Campari · Green Chartreuse · Lime · Cane Syrup · Habanero"
+            }
+          ]
+        }
       }
     ];
 
@@ -1755,13 +2463,13 @@
     function buildBadgesHTML(drink) {
       let html = "";
       if (drink.goldStar) {
-        html += `<span class="gold-star-foil" title="House Gold Star Specialty">★</span>`;
+        html += `<span class="gold-star-foil" title="House Gold Star Specialty" aria-label="House Gold Star Specialty">★</span>`;
       }
       if (Array.isArray(drink.badges)) {
         drink.badges.forEach((b) => {
-          if (b === "foam") html += `<span class="element-badge foam" title="Botanical Root Foam">☁</span>`;
-          if (b === "smoke") html += `<span class="element-badge smoke" title="Cherry Wood Smoke">♨</span>`;
-          if (b === "heat") html += `<span class="element-badge heat" title="Habanero Heat">🔥</span>`;
+          if (b === "foam") html += `<span class="element-badge foam" title="Velvety Botanical Foam">☁</span>`;
+          if (b === "smoke") html += `<span class="element-badge smoke" title="Peat / Wood Smoke">♨</span>`;
+          if (b === "heat") html += `<span class="element-badge heat" title="Chili / Habanero Heat">🔥</span>`;
         });
       }
       return html;
@@ -1770,22 +2478,21 @@
     function buildCocktailSlotHTML(drink) {
       return `
         <article class="cocktail-slot">
-          <div>
-            <div class="flex items-start justify-between gap-2">
-              <div class="min-w-0 flex-1">
-                <div class="drink-serial">No. ${drink.num}</div>
-                <h2 class="drink-name">${drink.name}${buildBadgesHTML(drink)}</h2>
-                <p class="drink-pedigree">${drink.pedigree}</p>
+          <div class="drink-slot-content">
+            <div class="drink-header-row">
+              <div class="drink-header-main">
+                <div class="drink-title-row">
+                  <div class="drink-serial">No. ${drink.num}</div>
+                  <h2 class="drink-name">${drink.name}${buildBadgesHTML(drink)}</h2>
+                </div>
+                <p class="drink-pedigree"><span class="drink-spirit-tag">${drink.spirit}</span>${drink.pedigree}</p>
               </div>
               ${GLASS_SVGS[drink.glass] || ""}
             </div>
 
-            <div class="relative z-10">
-              <div class="drink-section-label">Flavor Profile</div>
-              <p class="drink-profile-text">${drink.profile}</p>
-
-              <div class="drink-section-label">Main Ingredients</div>
-              <p class="drink-ingredients-text">${drink.ingredients}</p>
+            <div class="drink-body-block">
+              <p class="drink-profile-text"><span class="drink-section-label">Flavor Profile</span>${drink.profile}</p>
+              <p class="drink-ingredients-text"><span class="drink-section-label">Main Ingredients</span>${drink.ingredients}</p>
             </div>
           </div>
           ${BOTANICAL_SVGS[drink.botanical] || ""}
@@ -1793,29 +2500,48 @@
       `;
     }
 
+    function buildNoteSlotHTML(note) {
+      return `
+        <aside class="apothecary-note-slot">
+          <div class="apothecary-note-frame">
+            <div class="apothecary-note-eyebrow">${note.eyebrow}</div>
+            <h3 class="apothecary-note-title">${note.title}</h3>
+            <p class="apothecary-note-body">${note.body}</p>
+            <p class="apothecary-note-meta">${note.meta}</p>
+          </div>
+        </aside>
+      `;
+    }
+
+    function buildSlotHTML(slot) {
+      return slot.type === "note" ? buildNoteSlotHTML(slot) : buildCocktailSlotHTML(slot);
+    }
+
     function buildPageHTML(spreadIndex, side) {
       const spread = SPREADS[spreadIndex];
-      const drinks = side === "left" ? spread.leftDrinks : spread.rightDrinks;
+      const page = side === "left" ? spread.leftPage : spread.rightPage;
 
       const footerLeft = side === "left"
-        ? (spreadIndex === 0
-            ? `<span class="ex-libris-plate">Ex Libris &mdash; Private Home Bar &bull; XIII Nov MMXXVI</span>`
-            : `<span>Cocktails at Home &mdash; Private Compendium</span>`)
-        : `<span>☁ Foam &nbsp;&bull;&nbsp; ♨ Smoke &nbsp;&bull;&nbsp; 🔥 Heat</span>`;
+        ? (page.exLibris
+            ? `<span class="ex-libris-plate">Ex Libris &mdash; Private Home Bar</span>`
+            : `<span class="footer-subtitle-text">${page.subtitle}</span>`)
+        : `<span class="footer-subtitle-text"><span class="gold-star-foil legend-star">★</span>Gold Star &bull; ☁ Foam &bull; ♨ Smoke &bull; 🔥 Heat</span>`;
 
       const footerRight = side === "left"
-        ? `<span>${spread.subtitle}</span>`
-        : `<span class="font-cinzel font-bold text-[#761f1c]">Folio ${spread.roman} of V</span>`;
+        ? (page.exLibris
+            ? `<span class="footer-subtitle-text">${page.subtitle}</span>`
+            : ``)
+        : `<span class="footer-folio-count">Folio ${spread.roman} of VIII</span>`;
 
       return `
         <div class="page-border-box">
           <header class="page-running-header">
-            <span class="chapter-title-text">${spread.chapter}</span>
-            <span class="folio-badge-text">Folio ${spread.roman}</span>
+            <span class="chapter-title-text">${page.chapter}</span>
+            <span class="folio-badge-text">p. ${page.pageNum}</span>
           </header>
 
           <div class="page-cocktails-stack">
-            ${drinks.map(buildCocktailSlotHTML).join("")}
+            ${page.slots.map(buildSlotHTML).join("")}
           </div>
 
           <footer class="page-folio-footer">
@@ -2030,10 +2756,9 @@
     });
 
     function updateSilkRibbonPosition(spreadIndex) {
-      const offsets = [-6, -3, 0, 4, 7];
-      const angles = [-2, -1, 0, 1, 2];
-      const x = offsets[spreadIndex] || 0;
-      const deg = angles[spreadIndex] || 0;
+      const ratio = SPREADS.length > 1 ? spreadIndex / (SPREADS.length - 1) : 0.5;
+      const x = (-7 + ratio * 14).toFixed(2);
+      const deg = (-2.2 + ratio * 4.4).toFixed(2);
       silkRibbon.style.transform = `translateX(${x}px) rotate(${deg}deg)`;
     }
 

@@ -1,0 +1,3054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
+  <title>The House Apothecary &amp; Evening Bar Ledger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=EB+Garamond:ital,wght@0,500;0,600;1,400;1,600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --parchment: #f6eedb;
+      --parchment-warm: #efe3c8;
+      --parchment-shadow: #dfd0b2;
+      --crimson: #761f1c;
+      --sepia-ink: #5a3921;
+      --espresso: #21150e;
+      --brass: #b58d3d;
+      --brass-bright: #dfba6b;
+      --leather-oxblood: #23130f;
+      --leather-deep: #170c09;
+      --wood-bg: #120a07;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      max-height: 100dvh;
+      overflow: hidden;
+      background-color: var(--wood-bg);
+    }
+
+    /* Mahogany Bar Table Surface with Warm Candlelit Glow & Safe-Area Insets */
+    body {
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      padding-left: env(safe-area-inset-left, 0px);
+      padding-right: env(safe-area-inset-right, 0px);
+      background-image:
+        radial-gradient(ellipse at 50% 48%, rgba(214, 152, 72, 0.16) 0%, rgba(118, 31, 28, 0.20) 36%, rgba(12, 6, 4, 0.96) 76%),
+        radial-gradient(circle at 22% 24%, rgba(223, 186, 107, 0.09) 0%, transparent 42%),
+        radial-gradient(circle at 78% 76%, rgba(181, 141, 61, 0.08) 0%, transparent 42%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.012) 0px,
+          rgba(255, 255, 255, 0.012) 1px,
+          transparent 1px,
+          transparent 24px
+        );
+      font-family: 'EB Garamond', 'Cormorant Garamond', Georgia, serif;
+      color: var(--espresso);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      touch-action: none;
+    }
+
+    /* Ambient Candlelit Table Vignette */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background:
+        radial-gradient(ellipse at 50% 50%, rgba(245, 188, 104, 0.09) 0%, transparent 56%),
+        radial-gradient(circle at 50% 50%, transparent 52%, rgba(5, 2, 1, 0.78) 100%);
+      animation: candleFlicker 6.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes candleFlicker {
+      0% { opacity: 0.86; }
+      50% { opacity: 1; }
+      100% { opacity: 0.92; }
+    }
+
+    .font-cinzel { font-family: 'Cinzel', Georgia, serif; }
+    .font-cormorant { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .font-garamond { font-family: 'EB Garamond', Georgia, serif; }
+
+    /* =======================================================================
+       FLUID HORIZONTAL BOOK VIEWPORT STAGE & ZOOM WRAPPER
+       ======================================================================= */
+    #viewportStage {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(4px, 1vh, 12px) clamp(6px, 1vw, 14px);
+      position: relative;
+      z-index: 2;
+      perspective: 2600px;
+      touch-action: none;
+      overflow: hidden;
+    }
+
+    #bookZoomWrapper {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-origin: center center;
+      will-change: transform;
+      touch-action: none;
+    }
+
+    #bookZoomWrapper.zoom-smooth {
+      transition: transform 0.28s cubic-bezier(0.22, 0.85, 0.28, 1);
+    }
+
+    /* Portrait Orientation Prompt Overlay (Only visible in portrait on phones) */
+    #portraitOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(12, 6, 4, 0.94);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    @media (orientation: portrait) and (max-width: 767px) {
+      #portraitOverlay:not(.dismissed) {
+        display: flex;
+      }
+    }
+
+    .portrait-card {
+      width: 100%;
+      max-width: 340px;
+      border-radius: 16px;
+      padding: 10px;
+      background: linear-gradient(145deg, #2b1711 0%, #170c09 100%);
+      border: 2px solid rgba(223, 186, 107, 0.65);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9);
+      text-align: center;
+    }
+
+    .portrait-card-inner {
+      border: 2px double var(--brass);
+      border-radius: 10px;
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .rotate-phone-anim {
+      animation: rotatePhoneHint 2.6s ease-in-out infinite;
+    }
+
+    @keyframes rotatePhoneHint {
+      0%, 20% { transform: rotate(0deg); }
+      55%, 80% { transform: rotate(-90deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    /* =======================================================================
+       VINTAGE BRASS FULL-SCREEN BUTTON, ZOOM RESET PILL & IOS TOAST
+       ======================================================================= */
+    #fullscreenBtn {
+      position: fixed;
+      top: max(8px, calc(env(safe-area-inset-top, 0px) + 6px));
+      right: max(10px, calc(env(safe-area-inset-right, 0px) + 8px));
+      z-index: 80;
+      background: linear-gradient(180deg, #351d14 0%, #1b0d09 100%);
+      border: 1.5px solid rgba(223, 186, 107, 0.68);
+      color: var(--brass-bright);
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(9px, 1.2vh, 11.5px);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow:
+        0 4px 14px rgba(0, 0, 0, 0.82),
+        inset 0 1px 1px rgba(255, 232, 180, 0.24);
+      transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    #fullscreenBtn:hover {
+      border-color: #f5dc9b;
+      transform: translateY(-1px);
+    }
+
+    #fullscreenBtn:active {
+      transform: scale(0.96);
+    }
+
+    #resetZoomBtn {
+      position: fixed;
+      top: max(8px, calc(env(safe-area-inset-top, 0px) + 6px));
+      left: max(10px, calc(env(safe-area-inset-left, 0px) + 8px));
+      z-index: 80;
+      background: linear-gradient(180deg, #6e1e23 0%, #3d0f12 100%);
+      border: 1.5px solid rgba(223, 186, 107, 0.78);
+      color: #f7eedc;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(9px, 1.2vh, 11.5px);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      gap: 5px;
+      box-shadow:
+        0 4px 14px rgba(0, 0, 0, 0.85),
+        inset 0 1px 1px rgba(255, 224, 166, 0.28);
+      transition: opacity 0.2s ease, transform 0.18s ease;
+    }
+
+    #resetZoomBtn.visible {
+      display: inline-flex;
+    }
+
+    #resetZoomBtn:active {
+      transform: scale(0.96);
+    }
+
+    /* Vintage Parchment Toast for iOS Safari Full-Screen Tip */
+    #iosFullscreenToast {
+      position: fixed;
+      bottom: max(14px, calc(env(safe-area-inset-bottom, 0px) + 12px));
+      left: 50%;
+      transform: translateX(-50%) translateY(130%);
+      z-index: 95;
+      width: min(92vw, 460px);
+      background:
+        radial-gradient(circle at 0% 0%, rgba(181, 141, 61, 0.16), transparent 45%),
+        linear-gradient(180deg, #f7efe0 0%, #eadbc0 100%);
+      border: 2px solid var(--crimson);
+      box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.88),
+        inset 0 0 0 2px rgba(181, 141, 61, 0.45);
+      border-radius: 10px;
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--espresso);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.34s cubic-bezier(0.22, 0.85, 0.28, 1), opacity 0.28s ease;
+    }
+
+    #iosFullscreenToast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #closeToastBtn {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(118, 31, 28, 0.4);
+      background: rgba(118, 31, 28, 0.08);
+      color: var(--crimson);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* =======================================================================
+       CLOSED HARDCOVER FRONT COVER (INITIAL OPENING STATE)
+       ======================================================================= */
+    #closedBookCover {
+      height: 100%;
+      width: min(72vw, 560px);
+      max-height: 96%;
+      border-radius: 8px 20px 20px 8px;
+      position: relative;
+      cursor: pointer;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      background:
+        radial-gradient(circle at 60% 35%, rgba(181, 141, 61, 0.14) 0%, transparent 58%),
+        radial-gradient(circle at 20% 80%, rgba(118, 31, 28, 0.18) 0%, transparent 55%),
+        linear-gradient(135deg, var(--leather-oxblood) 0%, #1d100c 52%, var(--leather-deep) 100%);
+      border: 2px solid rgba(181, 141, 61, 0.68);
+      box-shadow:
+        14px 24px 55px rgba(0, 0, 0, 0.92),
+        5px 8px 18px rgba(0, 0, 0, 0.8),
+        inset 0 1px 2px rgba(255, 228, 172, 0.25),
+        inset -6px 0 14px rgba(0, 0, 0, 0.65);
+      transition: transform 0.32s ease, box-shadow 0.32s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(10px, 2.6vh, 26px) clamp(12px, 2.4vw, 30px) clamp(10px, 2.6vh, 26px) clamp(28px, 4.2vw, 54px);
+      z-index: 50;
+    }
+
+    #closedBookCover:hover {
+      transform: translateY(-2px) rotateY(-4deg);
+    }
+
+    /* Stacked Gilded Paper Edges Peeking Out on Right Edge of Closed Book */
+    #closedBookCover::after {
+      content: "";
+      position: absolute;
+      top: 10px;
+      bottom: 10px;
+      right: -9px;
+      width: 9px;
+      border-radius: 0 5px 5px 0;
+      background: repeating-linear-gradient(
+        90deg,
+        #cbb68a 0px,
+        #efe2c4 1.5px,
+        #b09767 3px
+      );
+      box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.75);
+      pointer-events: none;
+    }
+
+    .cover-spine-hinge {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: clamp(20px, 2.8vw, 34px);
+      border-radius: 8px 0 0 8px;
+      background: linear-gradient(90deg, #120806 0%, #2d1812 32%, #180c09 78%, #0d0604 100%);
+      border-right: 1px solid rgba(181, 141, 61, 0.35);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      padding: clamp(18px, 4vh, 44px) 0;
+      pointer-events: none;
+    }
+
+    .spine-rib {
+      width: 100%;
+      height: clamp(6px, 1.2vh, 11px);
+      background: linear-gradient(180deg, rgba(223, 186, 107, 0.32) 0%, rgba(46, 25, 19, 0.95) 45%, rgba(10, 5, 4, 0.95) 100%);
+      border-top: 1px solid rgba(223, 186, 107, 0.45);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.85);
+    }
+
+    .cover-brass-tr, .cover-brass-br {
+      position: absolute;
+      right: 2px;
+      width: clamp(24px, 3.6vh, 42px);
+      height: clamp(24px, 3.6vh, 42px);
+      border-color: var(--brass-bright);
+      pointer-events: none;
+      z-index: 20;
+    }
+    .cover-brass-tr { top: 2px; border-top: 4px solid; border-right: 4px solid; border-top-right-radius: 18px; }
+    .cover-brass-br { bottom: 2px; border-bottom: 4px solid; border-right: 4px solid; border-bottom-right-radius: 18px; }
+
+    .cover-gold-frame {
+      width: 100%;
+      height: 100%;
+      border: 3px double var(--brass);
+      border-radius: 10px;
+      padding: clamp(10px, 2.4vh, 26px) clamp(12px, 2vw, 28px);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      overflow: hidden;
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(223, 186, 107, 0.22);
+    }
+
+    .cover-gold-frame::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: linear-gradient(
+        118deg,
+        transparent 38%,
+        rgba(255, 238, 190, 0.05) 46%,
+        rgba(255, 244, 210, 0.14) 50%,
+        rgba(255, 238, 190, 0.05) 54%,
+        transparent 62%
+      );
+      animation: goldFoilSweep 7.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes goldFoilSweep {
+      0%, 15% { transform: translateX(-42%); }
+      50% { transform: translateX(42%); }
+      85%, 100% { transform: translateX(-42%); }
+    }
+
+    .gold-foil-text {
+      background: linear-gradient(125deg, #c69a45 0%, #f5dc9b 36%, #d4a852 54%, #fae5ad 78%, #b88b38 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.85));
+      animation: foilTextGleam 8s linear infinite;
+    }
+
+    @keyframes foilTextGleam {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    .wax-seal-emblem {
+      width: clamp(36px, 6.2vh, 64px);
+      height: clamp(36px, 6.2vh, 64px);
+      border-radius: 50%;
+      background: radial-gradient(circle at 34% 30%, #9c262b 0%, #6d1519 52%, #430a0d 92%, #2c0608 100%);
+      box-shadow:
+        0 5px 12px rgba(0, 0, 0, 0.78),
+        inset 0 2px 4px rgba(255, 165, 165, 0.32),
+        inset 0 -3px 6px rgba(20, 2, 4, 0.85);
+      border: 2px solid rgba(155, 44, 48, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .wax-seal-emblem::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      border: 1px solid rgba(45, 5, 7, 0.75);
+    }
+
+    .cover-opening-anim {
+      animation: swingCoverOpen 0.76s cubic-bezier(0.32, 0.06, 0.2, 1) forwards !important;
+      pointer-events: none;
+    }
+
+    .cover-closing-anim {
+      animation: swingCoverClose 0.72s cubic-bezier(0.24, 0.82, 0.26, 1) forwards !important;
+      pointer-events: none;
+    }
+
+    @keyframes swingCoverOpen {
+      0% { transform: rotateY(0deg) scale(1); opacity: 1; }
+      55% { transform: rotateY(-95deg) scale(1.02); opacity: 0.92; }
+      100% { transform: rotateY(-175deg) scale(1); opacity: 0; }
+    }
+
+    @keyframes swingCoverClose {
+      0% { transform: rotateY(-170deg) scale(1); opacity: 0; }
+      45% { transform: rotateY(-85deg) scale(1.02); opacity: 0.95; }
+      100% { transform: rotateY(0deg) scale(1); opacity: 1; }
+    }
+
+    /* =======================================================================
+       OPEN TWO-PAGE LEDGER BOOK (FULL-WIDTH 100% FIT-TO-SCREEN)
+       ======================================================================= */
+    .leather-binding {
+      width: 100%;
+      height: 100%;
+      border-radius: clamp(10px, 1.8vh, 18px);
+      padding: clamp(6px, 1.2vh, 14px) clamp(8px, 1vw, 16px);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(181, 141, 61, 0.25), transparent 65%),
+        radial-gradient(circle at 50% 100%, rgba(0, 0, 0, 0.55), transparent 70%),
+        linear-gradient(145deg, #3b2114 0%, #24130b 52%, #170b06 100%);
+      border: 2px solid rgba(181, 141, 61, 0.65);
+      box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.92),
+        0 10px 26px rgba(0, 0, 0, 0.78),
+        inset 0 1px 2px rgba(255, 226, 170, 0.28),
+        inset 0 0 0 4px rgba(20, 10, 5, 0.55);
+      position: relative;
+    }
+
+    .leather-binding.book-hidden {
+      display: none;
+    }
+
+    .leather-binding.book-entering {
+      animation: openBookReveal 0.58s cubic-bezier(0.22, 0.85, 0.28, 1) forwards;
+    }
+
+    @keyframes openBookReveal {
+      0% { opacity: 0; transform: scale(0.95); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .leather-binding::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: 12px;
+      border: 1px dashed rgba(223, 186, 107, 0.3);
+      pointer-events: none;
+    }
+
+    /* Antique Brass Corner Protectors */
+    .brass-corner {
+      position: absolute;
+      width: clamp(18px, 3vh, 32px);
+      height: clamp(18px, 3vh, 32px);
+      border-color: var(--brass-bright);
+      pointer-events: none;
+      z-index: 40;
+    }
+    .brass-tl { top: 2px; left: 2px; border-top: 3px solid; border-left: 3px solid; border-top-left-radius: 14px; }
+    .brass-tr { top: 2px; right: 2px; border-top: 3px solid; border-right: 3px solid; border-top-right-radius: 14px; }
+    .brass-bl { bottom: 2px; left: 2px; border-bottom: 3px solid; border-left: 3px solid; border-bottom-left-radius: 14px; }
+    .brass-br { bottom: 2px; right: 2px; border-bottom: 3px solid; border-right: 3px solid; border-bottom-right-radius: 14px; }
+
+    /* Stacked Paper Block Thickness Ridges */
+    .paper-block-deck {
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      position: relative;
+      background: repeating-linear-gradient(90deg, #cbb996 0px, #e8dcc2 1.5px, #bfa982 3px);
+      padding: 0 clamp(5px, 0.7vw, 10px) 3px clamp(5px, 0.7vw, 10px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6), inset 0 0 8px rgba(60, 38, 18, 0.45);
+    }
+
+    /* Open Two-Page Book Interior Stage */
+    .open-book-stage {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      perspective: 2600px;
+      transform-style: preserve-3d;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-radius: 8px;
+      overflow: hidden;
+      background-color: var(--parchment);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Left & Right Parchment Leaf Surfaces */
+    .book-leaf {
+      height: 100%;
+      min-height: 0;
+      position: relative;
+      padding: clamp(8px, 1.6vh, 18px) clamp(10px, 1.5vw, 24px) clamp(6px, 1.2vh, 14px) clamp(10px, 1.5vw, 24px);
+      background-color: var(--parchment);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(181, 141, 61, 0.14) 0%, transparent 38%),
+        radial-gradient(circle at 88% 90%, rgba(118, 31, 28, 0.09) 0%, transparent 40%),
+        linear-gradient(180deg, rgba(255, 252, 245, 0.55) 0%, rgba(235, 223, 198, 0.48) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    /* Cotton-Rag Paper Grain Overlay */
+    .book-leaf::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.32;
+      pointer-events: none;
+      z-index: 5;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='rag'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.38  0 0 0 0 0.25  0 0 0 0 0.13  0 0 0 0.12 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23rag)'/%3E%3C/svg%3E");
+    }
+
+    .left-leaf {
+      padding-right: clamp(14px, 2vw, 30px);
+      box-shadow: inset -14px 0 24px -10px rgba(45, 26, 12, 0.24);
+    }
+
+    .right-leaf {
+      padding-left: clamp(14px, 2vw, 30px);
+      box-shadow: inset 14px 0 24px -10px rgba(45, 26, 12, 0.24);
+    }
+
+    /* Concave Central Spine Gutter & Binding Stitches */
+    .spine-gutter {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: clamp(32px, 4.5vw, 66px);
+      transform: translateX(-50%);
+      background: linear-gradient(
+        90deg,
+        rgba(33, 21, 14, 0) 0%,
+        rgba(33, 21, 14, 0.06) 24%,
+        rgba(33, 21, 14, 0.18) 42%,
+        rgba(22, 13, 8, 0.38) 49.2%,
+        rgba(255, 251, 242, 0.52) 50%,
+        rgba(22, 13, 8, 0.36) 50.8%,
+        rgba(33, 21, 14, 0.16) 58%,
+        rgba(33, 21, 14, 0.05) 76%,
+        rgba(33, 21, 14, 0) 100%
+      );
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    .spine-gutter::after {
+      content: "";
+      position: absolute;
+      top: 14%;
+      bottom: 14%;
+      left: 50%;
+      width: 1px;
+      transform: translateX(-50%);
+      background: repeating-linear-gradient(
+        180deg,
+        rgba(118, 31, 28, 0.45) 0px,
+        rgba(118, 31, 28, 0.45) 6px,
+        transparent 6px,
+        transparent 52px
+      );
+    }
+
+    /* Shifting Burgundy & Gold Silk Ribbon Bookmark */
+    .silk-ribbon-bookmark {
+      position: absolute;
+      top: -6px;
+      bottom: -18px;
+      left: 50%;
+      width: clamp(12px, 1.5vw, 20px);
+      margin-left: calc(clamp(12px, 1.5vw, 20px) / -2);
+      z-index: 32;
+      pointer-events: none;
+      transition: transform 0.65s cubic-bezier(0.28, 0.84, 0.32, 1);
+      transform-origin: top center;
+    }
+
+    .silk-ribbon-body {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        #dfba6b 0%,
+        #dfba6b 9%,
+        #5c1317 10%,
+        #8a1f25 48%,
+        #4e0f13 90%,
+        #dfba6b 91%,
+        #dfba6b 100%
+      );
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 10px), 0 100%);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Double-Ruled Crimson Ornamental Border Inside Each Page */
+    .page-border-box {
+      flex: 1 1 0;
+      min-height: 0;
+      border: 3px double var(--crimson);
+      border-radius: 5px;
+      padding: clamp(6px, 1.1vh, 12px) clamp(8px, 1.2vw, 18px) clamp(5px, 0.9vh, 10px) clamp(8px, 1.2vw, 18px);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Top Page Running Header */
+    .page-running-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      border-bottom: 2px solid var(--crimson);
+      padding-bottom: clamp(3px, 0.5vh, 6px);
+      margin-bottom: clamp(3px, 0.5vh, 6px);
+      flex-shrink: 0;
+    }
+
+    .chapter-title-text {
+      font-family: 'Cinzel', Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(10.5px, 1.32vw, 14.5px);
+      letter-spacing: 0.06em;
+      color: var(--crimson);
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .folio-badge-text {
+      font-family: 'Cinzel', Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(9px, 1.05vw, 11.5px);
+      letter-spacing: 0.12em;
+      color: var(--sepia-ink);
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    /* Two Cocktails Stacked Vertically on Each Page */
+    .page-cocktails-stack {
+      flex: 1 1 0;
+      min-height: 0;
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+    }
+
+    .cocktail-slot {
+      position: relative;
+      overflow: hidden;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(3px, 0.7vh, 8px) 2px;
+    }
+
+    .cocktail-slot:first-child {
+      border-bottom: 1px solid #cbb996;
+      padding-top: 2px;
+      padding-bottom: clamp(4px, 0.8vh, 10px);
+    }
+
+    .cocktail-slot:last-child {
+      padding-top: clamp(4px, 0.8vh, 10px);
+      padding-bottom: 2px;
+    }
+
+    /* Fluid Responsive Typography Inside Each Cocktail Quadrant */
+    .drink-header-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .drink-header-main {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .drink-title-row {
+      display: block;
+    }
+
+    .drink-serial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: clamp(17px, 3.2vh, 30px);
+      line-height: 0.96;
+      color: var(--crimson);
+      letter-spacing: -0.01em;
+    }
+
+    .drink-name {
+      font-family: 'Cinzel', Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(12px, 2.05vh, 18.5px);
+      letter-spacing: 0.04em;
+      color: var(--espresso);
+      margin: clamp(2px, 0.35vh, 5px) 0 0 0;
+      line-height: 1.15;
+    }
+
+    .drink-pedigree {
+      display: block;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(11px, 1.6vh, 15px);
+      color: #6d4b31;
+      padding-bottom: clamp(2px, 0.45vh, 5px);
+      margin: clamp(2px, 0.4vh, 5px) 0 clamp(3px, 0.55vh, 8px) 0;
+      border-bottom: 1px dotted #b8a37e;
+      line-height: 1.24;
+    }
+
+    .drink-spirit-tag {
+      display: inline-block;
+      font-family: 'Cinzel', Georgia, serif;
+      font-style: normal;
+      font-weight: 700;
+      font-size: clamp(10px, 1.32vh, 12px);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      background: rgba(118, 31, 28, 0.08);
+      border: 1px solid rgba(118, 31, 28, 0.28);
+      border-radius: 3px;
+      padding: 0 5px;
+      margin-right: 6px;
+      line-height: 1.3;
+      vertical-align: baseline;
+    }
+
+    .drink-body-block {
+      position: relative;
+      z-index: 10;
+    }
+
+    .drink-section-label {
+      display: block;
+      font-family: 'Cinzel', Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(9px, 1.2vh, 11px);
+      letter-spacing: 0.11em;
+      color: var(--crimson);
+      text-transform: uppercase;
+      margin-bottom: 1px;
+      line-height: 1.1;
+    }
+
+    .drink-profile-text {
+      font-family: 'EB Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(12px, 1.95vh, 17.5px);
+      line-height: 1.26;
+      color: var(--espresso);
+      margin: 0 0 clamp(4px, 0.7vh, 9px) 0;
+    }
+
+    .drink-ingredients-text {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      font-size: clamp(11.5px, 1.8vh, 16.5px);
+      line-height: 1.24;
+      color: #3c2716;
+      margin: 0;
+      padding-right: clamp(50px, 10vh, 104px);
+    }
+
+    /* Apothecary House Note Card (Used on 1-drink closing pages of Ch. II & Ch. IV) */
+    .apothecary-note-slot {
+      position: relative;
+      overflow: hidden;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(5px, 0.9vh, 12px) clamp(4px, 0.8vw, 10px);
+    }
+
+    .apothecary-note-frame {
+      border: 1px solid rgba(118, 31, 28, 0.35);
+      outline: 1px solid rgba(181, 141, 61, 0.45);
+      outline-offset: -4px;
+      border-radius: 5px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(181, 141, 61, 0.12), transparent 65%),
+        linear-gradient(180deg, rgba(255, 251, 242, 0.72) 0%, rgba(236, 222, 194, 0.52) 100%);
+      padding: clamp(7px, 1.4vh, 16px) clamp(9px, 1.4vw, 18px);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: clamp(3px, 0.7vh, 8px);
+      height: 100%;
+    }
+
+    .apothecary-note-eyebrow {
+      font-family: 'Cinzel', Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(8.5px, 1.15vh, 11px);
+      letter-spacing: 0.16em;
+      color: var(--brass);
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .apothecary-note-title {
+      font-family: 'Cinzel', Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(11.5px, 1.85vh, 16.5px);
+      letter-spacing: 0.08em;
+      color: var(--crimson);
+      text-transform: uppercase;
+      margin: 0;
+      line-height: 1.15;
+    }
+
+    .apothecary-note-body {
+      font-family: 'EB Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(11.5px, 1.75vh, 16px);
+      line-height: 1.28;
+      color: var(--espresso);
+      margin: 0;
+    }
+
+    .apothecary-note-meta {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      font-size: clamp(10.5px, 1.5vh, 14px);
+      line-height: 1.24;
+      color: var(--sepia-ink);
+      border-top: 1px dotted #b8a37e;
+      padding-top: clamp(3px, 0.6vh, 6px);
+      margin: 0;
+    }
+
+    /* Fine-Line Serving Glass Engraving at Top-Right */
+    .glass-engraving-box {
+      width: clamp(24px, 4.5vh, 46px);
+      height: clamp(34px, 6.4vh, 64px);
+      color: var(--crimson);
+      opacity: 0.9;
+      flex-shrink: 0;
+    }
+
+    /* Large Botanical Etching in Bottom-Right Corner (Tilted 30deg Clockwise) */
+    .botanical-etching {
+      position: absolute;
+      right: 2px;
+      bottom: 2px;
+      width: clamp(60px, 12.5vh, 124px);
+      height: clamp(60px, 12.5vh, 124px);
+      color: var(--sepia-ink);
+      opacity: 0.22;
+      transform: rotate(30deg);
+      transform-origin: center center;
+      pointer-events: none;
+    }
+
+    /* Gold Star & Inline Element Micro-Badges */
+    .gold-star-foil {
+      display: inline-block;
+      background: linear-gradient(135deg, #b58d3d 0%, #f5dc9b 48%, #9c7227 100%);
+      border: 1px solid #8a621e;
+      color: #2c1808;
+      box-shadow: 0 1px 2px rgba(60, 35, 10, 0.3);
+      padding: 0 4.5px;
+      margin-left: 5px;
+      border-radius: 3px;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(9.5px, 1.3vh, 12px);
+      font-weight: 700;
+      vertical-align: middle;
+      line-height: 1.25;
+    }
+
+    .gold-star-foil.legend-star {
+      margin-left: 0;
+      margin-right: 2px;
+      padding: 0 3.5px;
+      font-size: 0.9em;
+    }
+
+    .element-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      margin-left: 4px;
+      border: none;
+      background: transparent;
+      font-size: clamp(9.5px, 1.3vh, 12.5px);
+      line-height: 1.25;
+      color: var(--sepia-ink);
+      vertical-align: middle;
+    }
+    .element-badge.foam { color: #6d4b31; }
+    .element-badge.smoke { color: #4a3525; }
+    .element-badge.heat { color: var(--crimson); }
+
+    /* Page Footer Line & Ex-Libris Bookplate */
+    .page-folio-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: clamp(3px, 0.5vh, 6px);
+      flex-shrink: 0;
+      font-size: clamp(10.5px, 1.35vh, 13px);
+      color: var(--sepia-ink);
+      line-height: 1.15;
+    }
+
+    .footer-subtitle-text {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .footer-folio-count {
+      font-family: 'Cinzel', Georgia, serif;
+      font-weight: 700;
+      color: var(--crimson);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .ex-libris-plate {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      border: 1px solid rgba(118, 31, 28, 0.45);
+      border-radius: 3px;
+      background: linear-gradient(180deg, rgba(255, 251, 240, 0.72) 0%, rgba(235, 221, 193, 0.65) 100%);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(9.5px, 1.25vh, 12px);
+      color: var(--crimson);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Self-Contained Cover, Portrait Overlay & iOS Toast Styles */
+    .portrait-eyebrow {
+      color: var(--brass-bright);
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 10px;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .portrait-icon-wrap {
+      margin: 12px 0;
+      color: var(--brass-bright);
+    }
+
+    .portrait-icon-svg {
+      width: 56px;
+      height: 56px;
+      display: block;
+    }
+
+    .portrait-title {
+      font-family: 'Cinzel', Georgia, serif;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      line-height: 1.35;
+      margin: 0 0 8px 0;
+    }
+
+    .portrait-desc {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 16px;
+      color: #e6d5b8;
+      line-height: 1.35;
+      margin: 0 0 20px 0;
+    }
+
+    .portrait-dismiss-btn {
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(223, 186, 107, 0.55);
+      background: transparent;
+      color: var(--brass-bright);
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .portrait-dismiss-btn:hover {
+      background: rgba(223, 186, 107, 0.15);
+    }
+
+    .cover-top {
+      width: 100%;
+    }
+
+    .cover-eyebrow {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(8.5px, 1.4vh, 11.5px);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .cover-rule {
+      width: 144px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(223, 186, 107, 0.78), transparent);
+      margin: 6px auto 0 auto;
+    }
+
+    .cover-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 8px;
+      margin: auto 0;
+    }
+
+    .cover-emblem-svg {
+      width: clamp(52px, 13vh, 124px);
+      height: clamp(52px, 13vh, 124px);
+      color: var(--brass-bright);
+      margin-bottom: clamp(5px, 1.6vh, 18px);
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.85));
+      flex-shrink: 0;
+    }
+
+    .cover-h1 {
+      font-family: 'Cinzel', Georgia, serif;
+      font-weight: 800;
+      font-size: clamp(16px, 3.5vh, 34px);
+      letter-spacing: 0.13em;
+      line-height: 1.15;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .cover-amp {
+      color: rgba(223, 186, 107, 0.88);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(12px, 2.1vh, 20px);
+      letter-spacing: 0.06em;
+      margin: 2px 0;
+    }
+
+    .cover-h2 {
+      font-family: 'Cinzel', Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(13px, 2.6vh, 25px);
+      letter-spacing: 0.16em;
+      line-height: 1.15;
+      text-transform: uppercase;
+    }
+
+    .cover-divider {
+      width: 176px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(223, 186, 107, 0.82), transparent);
+      margin: clamp(5px, 1.5vh, 16px) auto;
+    }
+
+    .cover-subtitle {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(12px, 2.05vh, 18.5px);
+      color: rgba(232, 214, 179, 0.95);
+      line-height: 1.3;
+      max-width: 380px;
+      margin: 0;
+    }
+
+    .cover-house-note {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(10.5px, 1.6vh, 15px);
+      color: rgba(223, 186, 107, 0.92);
+      line-height: 1.3;
+      margin: clamp(3px, 0.7vh, 6px) 0 0 0;
+    }
+
+    .cover-bottom {
+      width: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .cover-folios {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(10px, 1.55vh, 14px);
+      color: rgba(223, 186, 107, 0.88);
+      letter-spacing: 0.05em;
+    }
+
+    .cover-wax-svg {
+      width: 55%;
+      height: 55%;
+      color: #380608;
+    }
+
+    .cover-open-cta {
+      font-family: 'Cinzel', Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(10px, 1.55vh, 14px);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .toast-copy {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 15px;
+      color: var(--espresso);
+      line-height: 1.35;
+      margin: 0;
+    }
+
+    .toast-heading {
+      font-family: 'Cinzel', Georgia, serif;
+      font-style: normal;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--crimson);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* Discreet Paper-Rustle Sound Toggle Pill on Bottom Frame */
+    #soundToggleBtn {
+      position: absolute;
+      bottom: clamp(2px, 0.5vh, 6px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 45;
+      background: linear-gradient(180deg, #321b13 0%, #1c0e0a 100%);
+      border: 1px solid rgba(223, 186, 107, 0.55);
+      color: var(--brass-bright);
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(7.5px, 1vh, 9.5px);
+      letter-spacing: 0.12em;
+      padding: 1px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+    }
+
+    /* =======================================================================
+       PHONE-LANDSCAPE READABILITY CALIBRATION (SHORT HORIZONTAL VIEWPORTS <= 540px)
+       Generous, comfortable reading sizes with compact structural chrome
+       ======================================================================= */
+    @media (max-height: 540px) and (orientation: landscape) {
+      #viewportStage {
+        padding: 2px 5px;
+      }
+
+      #fullscreenBtn {
+        top: 3px;
+        right: 5px;
+        font-size: 8.5px;
+        padding: 2px 6px;
+        opacity: 0.88;
+      }
+
+      #resetZoomBtn {
+        top: 3px;
+        left: 5px;
+        font-size: 8.5px;
+        padding: 2px 7px;
+      }
+
+      .leather-binding {
+        padding: 4px 5px;
+        border-radius: 10px;
+      }
+
+      .leather-binding::before {
+        inset: 2px;
+      }
+
+      .paper-block-deck {
+        padding: 0 3px 2px 3px;
+      }
+
+      .book-leaf {
+        padding: 4px 7px 3px 7px;
+      }
+
+      .left-leaf {
+        padding-right: 11px;
+      }
+
+      .right-leaf {
+        padding-left: 11px;
+      }
+
+      .page-border-box {
+        border-width: 2px;
+        padding: 3px 7px 2px 7px;
+      }
+
+      .page-running-header {
+        padding-bottom: 2px;
+        margin-bottom: 2px;
+        border-bottom-width: 1.5px;
+      }
+
+      .right-leaf .page-running-header {
+        padding-right: 54px;
+      }
+
+      .chapter-title-text {
+        font-size: clamp(10.5px, 2.75vh, 12.5px);
+        letter-spacing: 0.04em;
+      }
+
+      .folio-badge-text {
+        font-size: clamp(9px, 2.35vh, 10.5px);
+        letter-spacing: 0.08em;
+      }
+
+      .cocktail-slot {
+        padding: 2px 1px;
+        justify-content: flex-start;
+      }
+
+      .cocktail-slot:first-child {
+        padding-top: 1px;
+        padding-bottom: 3px;
+      }
+
+      .cocktail-slot:last-child {
+        padding-top: 3px;
+        padding-bottom: 1px;
+      }
+
+      .drink-header-row {
+        gap: 6px;
+      }
+
+      /* Inline serial + title saves ~20px vertical space so body fonts can be much larger */
+      .drink-title-row {
+        display: flex;
+        align-items: baseline;
+        gap: 5px;
+      }
+
+      .drink-serial {
+        font-size: clamp(13px, 3.5vh, 15.5px);
+        line-height: 1.05;
+        flex-shrink: 0;
+      }
+
+      .drink-name {
+        font-size: clamp(12.5px, 3.35vh, 15px);
+        margin-top: 0;
+        line-height: 1.12;
+        letter-spacing: 0.025em;
+      }
+
+      .drink-pedigree {
+        font-size: clamp(10.8px, 2.85vh, 12.5px);
+        padding-bottom: 2px;
+        margin: 2px 0 3px 0;
+        line-height: 1.2;
+      }
+
+      .drink-spirit-tag {
+        font-size: clamp(9.5px, 2.55vh, 11.2px);
+        padding: 0 4.5px;
+        margin-right: 5px;
+        line-height: 1.25;
+      }
+
+      /* Run-in inline section labels preserve apothecary structure while maximizing readable body size */
+      .drink-section-label {
+        display: inline;
+        font-size: clamp(9px, 2.35vh, 10.2px);
+        letter-spacing: 0.06em;
+        margin-right: 4px;
+        margin-bottom: 0;
+      }
+
+      .drink-section-label::after {
+        content: ":";
+      }
+
+      .drink-profile-text {
+        font-size: clamp(12.5px, 3.35vh, 14.8px);
+        line-height: 1.2;
+        margin-bottom: 3px;
+      }
+
+      .drink-ingredients-text {
+        font-size: clamp(11.2px, 3vh, 13.2px);
+        line-height: 1.18;
+        padding-right: 34px;
+      }
+
+      .glass-engraving-box {
+        width: clamp(20px, 5.2vh, 26px);
+        height: clamp(28px, 7.2vh, 36px);
+      }
+
+      .botanical-etching {
+        width: 44px;
+        height: 44px;
+        right: 1px;
+        bottom: 1px;
+        opacity: 0.16;
+      }
+
+      .gold-star-foil {
+        font-size: clamp(9.5px, 2.55vh, 11.2px);
+        padding: 0 4px;
+        margin-left: 4px;
+      }
+
+      .element-badge {
+        font-size: clamp(10px, 2.65vh, 11.8px);
+        margin-left: 3px;
+      }
+
+      .apothecary-note-slot {
+        padding: 3px 1px;
+      }
+
+      .apothecary-note-frame {
+        padding: 5px 8px;
+        gap: 3px;
+      }
+
+      .apothecary-note-eyebrow {
+        font-size: 8.5px;
+      }
+
+      .apothecary-note-title {
+        font-size: clamp(11.5px, 3vh, 13.5px);
+      }
+
+      .apothecary-note-body {
+        font-size: clamp(11.8px, 3.1vh, 13.8px);
+        line-height: 1.22;
+      }
+
+      .apothecary-note-meta {
+        font-size: clamp(10.2px, 2.7vh, 11.8px);
+        padding-top: 3px;
+      }
+
+      .page-folio-footer {
+        padding-top: 2px;
+        font-size: clamp(9.8px, 2.6vh, 11.5px);
+      }
+
+      .ex-libris-plate {
+        font-size: clamp(9.2px, 2.4vh, 10.8px);
+        padding: 0 5px;
+      }
+
+      #soundToggleBtn {
+        bottom: 1px;
+        font-size: 7.5px;
+        padding: 0 6px;
+      }
+    }
+
+    /* =======================================================================
+       REALISTIC 3D FLIPPING PAGE LEAF OVERLAY
+       ======================================================================= */
+    .flipping-leaf {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      transform-style: preserve-3d;
+      z-index: 35;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .flipping-leaf.from-right {
+      left: 50%;
+      transform-origin: left center;
+      animation: turnNextLeaf 0.68s cubic-bezier(0.36, 0.08, 0.22, 1) forwards;
+    }
+
+    .flipping-leaf.from-left {
+      left: 0;
+      transform-origin: right center;
+      animation: turnPrevLeaf 0.68s cubic-bezier(0.36, 0.08, 0.22, 1) forwards;
+    }
+
+    .leaf-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .leaf-face-back {
+      transform: rotateY(180deg);
+    }
+
+    .leaf-shadow-sheen {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    .from-right .leaf-face-front .leaf-shadow-sheen { animation: frontSheenNext 0.68s ease-in-out forwards; }
+    .from-right .leaf-face-back .leaf-shadow-sheen { animation: backSheenNext 0.68s ease-in-out forwards; }
+    .from-left .leaf-face-front .leaf-shadow-sheen { animation: frontSheenPrev 0.68s ease-in-out forwards; }
+    .from-left .leaf-face-back .leaf-shadow-sheen { animation: backSheenPrev 0.68s ease-in-out forwards; }
+
+    @keyframes turnNextLeaf {
+      0% { transform: rotateY(0deg); box-shadow: -4px 0 14px rgba(0, 0, 0, 0.18); }
+      50% { transform: rotateY(-90deg); box-shadow: -20px 0 34px rgba(0, 0, 0, 0.42); }
+      100% { transform: rotateY(-180deg); box-shadow: 4px 0 14px rgba(0, 0, 0, 0.16); }
+    }
+
+    @keyframes turnPrevLeaf {
+      0% { transform: rotateY(0deg); box-shadow: 4px 0 14px rgba(0, 0, 0, 0.18); }
+      50% { transform: rotateY(90deg); box-shadow: 20px 0 34px rgba(0, 0, 0, 0.42); }
+      100% { transform: rotateY(180deg); box-shadow: -4px 0 14px rgba(0, 0, 0, 0.16); }
+    }
+
+    @keyframes frontSheenNext {
+      0% { background: linear-gradient(90deg, rgba(0,0,0,0.04) 0%, rgba(255,255,255,0) 40%); }
+      50% { background: linear-gradient(90deg, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0.08) 70%, rgba(255,255,255,0.12) 100%); }
+      100% { background: rgba(0,0,0,0.35); }
+    }
+
+    @keyframes backSheenNext {
+      0% { background: rgba(0,0,0,0.35); }
+      50% { background: linear-gradient(270deg, rgba(0,0,0,0.26) 0%, rgba(255,252,240,0.15) 65%, rgba(0,0,0,0.05) 100%); }
+      100% { background: linear-gradient(270deg, rgba(0,0,0,0.05) 0%, rgba(255,255,255,0) 45%); }
+    }
+
+    @keyframes frontSheenPrev {
+      0% { background: linear-gradient(270deg, rgba(0,0,0,0.04) 0%, rgba(255,255,255,0) 40%); }
+      50% { background: linear-gradient(270deg, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0.08) 70%, rgba(255,255,255,0.12) 100%); }
+      100% { background: rgba(0,0,0,0.35); }
+    }
+
+    @keyframes backSheenPrev {
+      0% { background: rgba(0,0,0,0.35); }
+      50% { background: linear-gradient(90deg, rgba(0,0,0,0.26) 0%, rgba(255,252,240,0.15) 65%, rgba(0,0,0,0.05) 100%); }
+      100% { background: linear-gradient(90deg, rgba(0,0,0,0.05) 0%, rgba(255,255,255,0) 45%); }
+    }
+
+    /* Interactive Page Click Targets & Corner Curl Cues */
+    .page-click-target {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      z-index: 25;
+      cursor: pointer;
+    }
+    .page-click-target.left-target { left: 0; }
+    .page-click-target.right-target { right: 0; }
+    .page-click-target.disabled { cursor: default; pointer-events: none; }
+
+    .corner-curl-hint {
+      position: absolute;
+      bottom: 0;
+      width: clamp(30px, 5.5vh, 52px);
+      height: clamp(30px, 5.5vh, 52px);
+      z-index: 28;
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+    .corner-curl-hint.right-curl {
+      right: 0;
+      background: linear-gradient(315deg, rgba(133, 96, 48, 0.36) 0%, rgba(185, 152, 102, 0.22) 44%, rgba(255, 252, 244, 0.75) 49%, transparent 53%);
+      border-top-left-radius: 10px;
+    }
+    .corner-curl-hint.left-curl {
+      left: 0;
+      background: linear-gradient(45deg, rgba(133, 96, 48, 0.36) 0%, rgba(185, 152, 102, 0.22) 44%, rgba(255, 252, 244, 0.75) 49%, transparent 53%);
+      border-top-right-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Portrait Orientation Prompt Overlay (Mobile Phones in Portrait) -->
+  <div id="portraitOverlay" role="dialog" aria-modal="true" aria-labelledby="portraitPromptTitle">
+    <div class="portrait-card">
+      <div class="portrait-card-inner">
+        <div class="portrait-eyebrow">
+          ✦ &nbsp; Private House Ledger &nbsp; ✦
+        </div>
+
+        <!-- Animated Rotating Phone Icon -->
+        <div class="portrait-icon-wrap">
+          <svg class="portrait-icon-svg rotate-phone-anim" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="14" y="6" width="20" height="36" rx="3.5" />
+            <line x1="21" y1="10" x2="27" y2="10" />
+            <circle cx="24" cy="37" r="1.4" fill="currentColor" />
+            <path d="M8 22 C8 15 12 10 18 8" stroke-dasharray="2 2" stroke-width="1.3" />
+            <path d="M40 26 C40 33 36 38 30 40" stroke-dasharray="2 2" stroke-width="1.3" />
+          </svg>
+        </div>
+
+        <h2 id="portraitPromptTitle" class="gold-foil-text portrait-title">
+          Rotate Your Phone Horizontally to Open the Ledger
+        </h2>
+
+        <p class="portrait-desc">
+          Designed as an open two-page horizontal book for effortless browsing at the bar.
+        </p>
+
+        <button
+          id="dismissPortraitBtn"
+          type="button"
+          class="portrait-dismiss-btn"
+        >
+          View Anyway
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="viewportStage">
+
+    <!-- Top-Left Zoom Reset Pill (Appears when zoomed in > 1.05x) -->
+    <button id="resetZoomBtn" type="button" aria-label="Reset Zoom to 1x">
+      <span>🔍</span>
+      <span>1&times; Reset Zoom</span>
+    </button>
+
+    <!-- Top-Right Brass Full-Screen Toggle Button -->
+    <button id="fullscreenBtn" type="button" aria-label="Toggle Full Screen Mode">
+      <span id="fullscreenIcon">⛶</span>
+      <span id="fullscreenLabel">Full Screen</span>
+    </button>
+
+    <!-- Zoomable Book Container (Pinch-to-Zoom, Pan & Double-Tap Zoom Target) -->
+    <div id="bookZoomWrapper">
+
+    <!-- =====================================================================
+         CLOSED HARDCOVER FRONT COVER (INITIAL OPENING STATE)
+         ===================================================================== -->
+    <section id="closedBookCover" role="button" tabindex="0" aria-label="Open The House Apothecary & Evening Bar Ledger">
+      <div class="cover-spine-hinge" aria-hidden="true">
+        <div class="spine-rib"></div>
+        <div class="spine-rib"></div>
+        <div class="spine-rib"></div>
+        <div class="spine-rib"></div>
+        <div class="spine-rib"></div>
+      </div>
+
+      <span class="cover-brass-tr" aria-hidden="true"></span>
+      <span class="cover-brass-br" aria-hidden="true"></span>
+
+      <div class="cover-gold-frame">
+        <div class="cover-top">
+          <div class="gold-foil-text cover-eyebrow">
+            ✦ &nbsp; Private House Edition &nbsp; ✦
+          </div>
+          <div class="cover-rule"></div>
+        </div>
+
+        <div class="cover-center">
+          <svg class="cover-emblem-svg" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="60" cy="60" r="52" stroke-opacity="0.65" />
+            <circle cx="60" cy="60" r="47" stroke-dasharray="2.5 2.5" stroke-opacity="0.85" />
+            <path d="M36 92 C22 78 20 52 34 32" stroke-width="1.3" />
+            <path d="M27 74 C21 72 19 66 23 63 C27 65 28 70 27 74 Z" />
+            <path d="M25 58 C18 55 18 48 22 45 C26 48 27 54 25 58 Z" />
+            <path d="M29 43 C24 39 25 32 30 30 C33 34 33 39 29 43 Z" />
+            <path d="M84 92 C98 78 100 52 86 32" stroke-width="1.3" />
+            <path d="M93 74 C99 72 101 66 97 63 C93 65 92 70 93 74 Z" />
+            <path d="M95 58 C102 55 102 48 98 45 C94 48 93 54 95 58 Z" />
+            <path d="M91 43 C96 39 95 32 90 30 C87 34 87 39 91 43 Z" />
+            <path d="M40 42 H80 C79 56 69 62 60 62 C51 62 41 56 40 42 Z" stroke-width="1.7" />
+            <path d="M42 46 Q60 48 78 46" stroke-dasharray="2 2" stroke-width="1.1" />
+            <line x1="60" y1="62" x2="60" y2="85" stroke-width="1.7" />
+            <path d="M44 87 Q60 83 76 87" stroke-width="1.7" />
+            <path d="M60 24 L62 30 L68 32 L62 34 L60 40 L58 34 L52 32 L58 30 Z" fill="currentColor" stroke="none" />
+          </svg>
+
+          <h1 class="gold-foil-text cover-h1">
+            The House Apothecary
+          </h1>
+          <div class="cover-amp">
+            &amp;
+          </div>
+          <div class="gold-foil-text cover-h2">
+            Evening Bar Ledger
+          </div>
+
+          <div class="cover-divider"></div>
+
+          <p class="cover-subtitle">
+            A Private Compendium of XXX Classic Twists &amp; Botanical House Libations
+          </p>
+          <p class="cover-house-note">
+            ⭐ = House Gold Star Specialties.
+          </p>
+        </div>
+
+        <div class="cover-bottom">
+          <span class="cover-folios">
+            Chapters I &ndash; V &middot; Folios I &ndash; VIII
+          </span>
+
+          <div class="wax-seal-emblem" title="Private Apothecary Wax Seal" aria-hidden="true">
+            <svg class="cover-wax-svg" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 12 H26 C25.5 19 21.5 21.5 18 21.5 C14.5 21.5 10.5 19 10 12 Z"/>
+              <line x1="18" y1="21.5" x2="18" y2="29"/>
+              <path d="M13 29.5 Q18 28 23 29.5"/>
+              <path d="M18 6 L19 8.5 L21.5 9.5 L19 10.5 L18 13 L17 10.5 L14.5 9.5 L17 8.5 Z" fill="currentColor"/>
+            </svg>
+          </div>
+
+          <span class="gold-foil-text cover-open-cta">
+            <span>Open Ledger</span>
+            <span>&rarr;</span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         OPEN TWO-PAGE LEDGER BOOK (HIDDEN UNTIL COVER IS OPENED)
+         ===================================================================== -->
+    <main id="openBookBinding" class="leather-binding book-hidden" aria-label="The House Apothecary & Evening Bar Ledger">
+      <span class="brass-corner brass-tl" aria-hidden="true"></span>
+      <span class="brass-corner brass-tr" aria-hidden="true"></span>
+      <span class="brass-corner brass-bl" aria-hidden="true"></span>
+      <span class="brass-corner brass-br" aria-hidden="true"></span>
+
+      <div class="paper-block-deck">
+        <div id="openBookStage" class="open-book-stage">
+          <section id="leftLeaf" class="book-leaf left-leaf" aria-label="Left Page"></section>
+          <section id="rightLeaf" class="book-leaf right-leaf" aria-label="Right Page"></section>
+
+          <div class="spine-gutter" aria-hidden="true"></div>
+
+          <div id="leftClickTarget" class="page-click-target left-target" role="button" tabindex="0" aria-label="Turn to previous page or close cover"></div>
+          <div id="rightClickTarget" class="page-click-target right-target" role="button" tabindex="0" aria-label="Turn to next page"></div>
+
+          <div id="leftCornerCurl" class="corner-curl-hint left-curl" aria-hidden="true"></div>
+          <div id="rightCornerCurl" class="corner-curl-hint right-curl" aria-hidden="true"></div>
+        </div>
+
+        <div id="silkRibbon" class="silk-ribbon-bookmark" aria-hidden="true">
+          <div class="silk-ribbon-body"></div>
+        </div>
+      </div>
+
+      <button id="soundToggleBtn" type="button" aria-label="Toggle Page Rustle Sound">
+        <span id="soundIcon">🔊</span>
+        <span id="soundLabel">Page Rustle: On</span>
+      </button>
+    </main>
+
+    </div><!-- /#bookZoomWrapper -->
+
+  </div>
+
+  <!-- Vintage Parchment Toast for iOS Safari Full-Screen Instructions -->
+  <div id="iosFullscreenToast" role="status" aria-live="polite">
+    <p class="toast-copy">
+      <strong class="toast-heading">iPhone Full-Screen Tip</strong>
+      On iPhone: Tap <strong>Share (&uarr;)</strong> &rarr; <strong>&lsquo;Add to Home Screen&rsquo;</strong> for true full-screen mode.
+    </p>
+    <button id="closeToastBtn" type="button" aria-label="Dismiss tip">&times;</button>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. SERVING GLASS & BOTANICAL INGREDIENT FINE-LINE ENGRAVINGS
+    // =========================================================================
+    const GLASS_SVGS = {
+      collins: `<svg class="glass-engraving-box" viewBox="0 0 36 52" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-label="Tall Collins Glass"><path d="M11 6 H25 L24 46 H12 Z"/><line x1="12" y1="42" x2="24" y2="42"/><path d="M11.5 14 Q18 15.5 24.5 14" stroke-dasharray="1.5 1.5"/><line x1="21" y1="3" x2="17" y2="38" stroke-width="1.1"/><circle cx="16" cy="22" r="1"/><circle cx="20" cy="28" r="1"/><circle cx="17" cy="34" r="0.9"/></svg>`,
+      wine: `<svg class="glass-engraving-box" viewBox="0 0 36 52" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-label="Large Stemmed Wine Glass"><path d="M10 6 H26 C27 18 24 26 18 27 C12 26 9 18 10 6 Z"/><line x1="18" y1="27" x2="18" y2="45"/><path d="M11 46 Q18 44 25 46"/><path d="M10.5 14 Q18 15.5 25.5 14" stroke-dasharray="1.5 1.5"/><circle cx="15" cy="19" r="1"/><circle cx="20" cy="21" r="1"/></svg>`,
+      coupe_foam: `<svg class="glass-engraving-box" viewBox="0 0 36 52" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-label="Slender Champagne Coupe with Foam"><path d="M7 10 H29 C29 20 23 24 18 24 C13 24 7 20 7 10 Z"/><path d="M7.5 10 Q18 6.5 28.5 10" stroke-width="1.1"/><line x1="18" y1="24" x2="18" y2="45"/><path d="M11 46 Q18 44 25 46"/></svg>`,
+      rocks_foam: `<svg class="glass-engraving-box" viewBox="0 0 36 52" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-label="Heavy Rocks Glass with Foam"><path d="M8 14 H28 L27 45 H9 Z"/><line x1="9" y1="39" x2="27" y2="39"/><path d="M8.3 18 Q18 16 27.7 18" stroke-width="1.1"/><rect x="13" y="23" width="10" height="11" rx="1" stroke-width="1"/></svg>`,
+      rocks_float: `<svg class="glass-engraving-box" viewBox="0 0 36 52" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-label="Heavy Rocks Glass with Wine Float"><path d="M8 14 H28 L27 45 H9 Z"/><line x1="9" y1="39" x2="27" y2="39"/><path d="M8.3 18 Q18 16 27.7 18" stroke-width="1.1"/><line x1="8.5" y1="21.5" x2="27.5" y2="21.5" stroke-dasharray="2 1.5"/><rect x="13" y="24" width="10" height="10" rx="1" stroke-width="1"/></svg>`,
+      margarita: `<svg class="glass-engraving-box" viewBox="0 0 36 52" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-label="Stepped Margarita Coupette"><path d="M6 10 H30 L27 17 H23 C23 22 20 24 18 24 C16 24 13 22 13 17 H9 Z"/><line x1="18" y1="24" x2="18" y2="45"/><path d="M11 46 Q18 44 25 46"/><line x1="8" y1="13" x2="28" y2="13" stroke-dasharray="1.5 1.5"/></svg>`,
+      coupe_wide: `<svg class="glass-engraving-box" viewBox="0 0 36 52" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-label="Wide Champagne Coupe"><path d="M6 11 H30 C29 20 23 24 18 24 C13 24 7 20 6 11 Z"/><line x1="18" y1="24" x2="18" y2="45"/><path d="M11 46 Q18 44 25 46"/><line x1="7.5" y1="14" x2="28.5" y2="14" stroke-dasharray="1.5 1.5"/></svg>`,
+      copper_mug: `<svg class="glass-engraving-box" viewBox="0 0 36 52" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-label="Hammered Copper Mule Mug"><path d="M9 14 H24 C26 24 26 35 23 44 H10 C7 35 7 24 9 14 Z"/><path d="M25 18 H29 C31 18 31 36 28 36 H25"/><circle cx="14" cy="23" r="0.8"/><circle cx="19" cy="28" r="0.8"/><circle cx="15" cy="34" r="0.8"/></svg>`,
+      tiki_mug: `<svg class="glass-engraving-box" viewBox="0 0 36 52" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-label="Polynesian Tiki Mug"><path d="M10 12 H26 L25 46 H11 Z"/><path d="M10 12 Q18 7 26 12" stroke-dasharray="1.5 1.5"/><path d="M13 21 L16 23 L13 24"/><path d="M23 21 L20 23 L23 24"/><path d="M14 32 H22 V36 H14 Z"/><line x1="18" y1="32" x2="18" y2="36"/></svg>`,
+      rocks: `<svg class="glass-engraving-box" viewBox="0 0 36 52" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-label="Heavy Rocks Glass"><path d="M8 14 H28 L27 45 H9 Z"/><line x1="9" y1="39" x2="27" y2="39"/><line x1="8.5" y1="20" x2="27.5" y2="20" stroke-dasharray="1.5 1.5"/><rect x="13" y="23" width="10" height="12" rx="1" stroke-width="1.1"/></svg>`,
+      rocks_smoked: `<svg class="glass-engraving-box" viewBox="0 0 36 52" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-label="Smoked Rocks Glass"><path d="M8 16 H28 L27 46 H9 Z"/><line x1="9" y1="40" x2="27" y2="40"/><rect x="13" y="25" width="10" height="11" rx="1" stroke-width="1.1"/><path d="M13 13 C11 10 15 8 13 5" stroke-width="1.1"/><path d="M18 14 C16 11 20 8 18 4" stroke-width="1.1"/><path d="M23 13 C21 10 25 8 23 5" stroke-width="1.1"/></svg>`
+    };
+
+    const BOTANICAL_SVGS = {
+      passion: `<svg class="botanical-etching" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="17" r="11"/><circle cx="16" cy="17" r="8.2" stroke-dasharray="2 1.5"/><circle cx="14" cy="14" r="1"/><circle cx="19" cy="15" r="1"/><circle cx="15" cy="19" r="1"/><circle cx="18.5" cy="20" r="1"/><path d="M16 6 C16 3 19 2 21 3"/></svg>`,
+      lychee: `<svg class="botanical-etching" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 9 C10 9 7 14 7 19 C7 25 11 28 16 28 C21 28 25 25 25 19 C25 14 22 9 16 9 Z"/><path d="M16 9 L16 5 M16 6 C19 4 23 5 24 7 C21 8 18 7 16 6 Z"/><circle cx="13" cy="15" r="0.6"/><circle cx="18" cy="14" r="0.6"/><circle cx="15" cy="19" r="0.6"/><circle cx="20" cy="19" r="0.6"/><circle cx="13" cy="23" r="0.6"/><circle cx="18" cy="24" r="0.6"/></svg>`,
+      strawberry: `<svg class="botanical-etching" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 12 C8 16 10 24 16 28 C22 24 24 16 22 12 C19 10 13 10 10 12 Z"/><path d="M11 11 L13 8 L16 11 L19 8 L21 11"/><line x1="16" y1="8" x2="16" y2="5"/><circle cx="14" cy="16" r="0.6"/><circle cx="18" cy="16" r="0.6"/><circle cx="16" cy="20" r="0.6"/><circle cx="14" cy="23" r="0.6"/><circle cx="18" cy="23" r="0.6"/></svg>`,
+      cucumber: `<svg class="botanical-etching" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="10.5"/><circle cx="16" cy="16" r="8"/><path d="M16 11 L16 13 M16 19 L16 21 M11 16 L13 16 M19 16 L21 16 M12.5 12.5 L14 14 M18 18 L19.5 19.5 M19.5 12.5 L18 14 M14 18 L12.5 19.5"/></svg>`,
+      elderflower: `<svg class="botanical-etching" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="14" r="2"/><circle cx="16" cy="8" r="2.5"/><circle cx="22" cy="12" r="2.5"/><circle cx="20" cy="19" r="2.5"/><circle cx="12" cy="19" r="2.5"/><circle cx="10" cy="12" r="2.5"/><line x1="16" y1="16" x2="16" y2="28"/></svg>`,
+      almond: `<svg class="botanical-etching" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 6 C11 11 9 18 11 23 C12.5 26 19.5 26 21 23 C23 18 21 11 16 6 Z"/><path d="M14 13 C13 16 13.5 20 15 22"/><path d="M18 12 C19 15 18.5 19 17 22"/></svg>`,
+      tomato: `<svg class="botanical-etching" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 11 C10 11 7 15 7 20 C7 25 11 28 16 28 C21 28 25 25 25 20 C25 15 22 11 16 11 Z"/><path d="M16 11 L16 6 M16 11 L12 8 M16 11 L20 8 M16 11 L13 13 M16 11 L19 13"/></svg>`,
+      grapes: `<svg class="botanical-etching" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 5 L16 9 M16 7 C19 6 21 7 22 9"/><circle cx="13" cy="12" r="2.5"/><circle cx="19" cy="12" r="2.5"/><circle cx="11" cy="17" r="2.5"/><circle cx="16" cy="17" r="2.5"/><circle cx="21" cy="17" r="2.5"/><circle cx="13.5" cy="22" r="2.5"/><circle cx="18.5" cy="22" r="2.5"/><circle cx="16" cy="26.5" r="2.5"/></svg>`,
+      lime: `<svg class="botanical-etching" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11 C7 21 15 27 25 25 L16 16 Z"/><path d="M9.5 13.5 C10 19.5 15.5 23.5 21.5 22.5"/><line x1="16" y1="16" x2="10" y2="18"/><line x1="16" y1="16" x2="15" y2="23"/><line x1="16" y1="16" x2="20" y2="21"/></svg>`,
+      orange: `<svg class="botanical-etching" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="10.5"/><circle cx="16" cy="16" r="8.2"/><line x1="16" y1="7.8" x2="16" y2="24.2"/><line x1="7.8" y1="16" x2="24.2" y2="16"/><line x1="10.2" y1="10.2" x2="21.8" y2="21.8"/><line x1="21.8" y1="10.2" x2="10.2" y2="21.8"/></svg>`,
+      ginger: `<svg class="botanical-etching" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20 C6 17 9 15 12 16 C13 12 17 10 20 12 C22 10 26 11 26 14 C26 16 24 17 22 17 C23 20 21 23 18 22 C16 25 11 25 9 22 C8 22 7 21 7 20 Z"/><path d="M12 17 C13 18 14 18 15 17"/><path d="M18 14 C19 15 20 15 21 14"/></svg>`,
+      coconut: `<svg class="botanical-etching" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15" cy="20" r="7.5"/><circle cx="13" cy="18" r="0.8" fill="currentColor"/><circle cx="16" cy="17" r="0.8" fill="currentColor"/><circle cx="15" cy="20.5" r="0.8" fill="currentColor"/><path d="M17 12 C20 8 25 8 27 11 M19 10 L21 7 M22 9 L25 7"/></svg>`,
+      juniper: `<svg class="botanical-etching" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 25 C13 20 18 14 24 7"/><path d="M12 21 L9 17 M15 17 L12 13 M19 13 L16 9 M15 18 L20 19 M19 14 L24 15"/><circle cx="13.5" cy="18.5" r="1.5"/><circle cx="17.5" cy="14.5" r="1.5"/></svg>`,
+      agave: `<svg class="botanical-etching" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="16" cy="22" rx="5" ry="4.5"/><path d="M16 18 L16 6 M14 18 L10 8 M18 18 L22 8 M12 20 L6 13 M20 20 L26 13"/></svg>`,
+      pine: `<svg class="botanical-etching" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="24" x2="24" y2="8"/><path d="M12 19 L9 14 M15 16 L12 11 M19 12 L16 7 M14 19 L19 21 M18 15 L23 17"/><ellipse cx="11" cy="23" rx="2.5" ry="3.5" transform="rotate(-35 11 23)"/></svg>`,
+      chili: `<svg class="botanical-etching" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 9 C24 12 23 20 16 24 C12 26 8 25 7 23 C10 23 14 20 16 15 C17 12 18 10 21 9 Z"/><path d="M21 9 C22 7 24 6 26 7"/></svg>`,
+      rye: `<svg class="botanical-etching" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="9" y1="25" x2="23" y2="9"/><ellipse cx="14" cy="16" rx="1.6" ry="3" transform="rotate(-25 14 16)"/><ellipse cx="18" cy="12" rx="1.6" ry="3" transform="rotate(-25 18 12)"/><ellipse cx="17" cy="19" rx="1.6" ry="3" transform="rotate(65 17 19)"/><ellipse cx="21" cy="15" rx="1.6" ry="3" transform="rotate(65 21 15)"/></svg>`,
+      cherry: `<svg class="botanical-etching" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="22" r="4"/><circle cx="21" cy="23" r="4"/><path d="M11 18 C13 13 16 9 18 6 C19 10 20 15 21 19"/><path d="M18 6 C21 5 24 7 25 9 C22 10 19 9 18 6 Z"/></svg>`,
+      anise: `<svg class="botanical-etching" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="2"/><path d="M16 6 L18 13 L25 11 L20 16 L25 22 L18 19 L16 26 L14 19 L7 22 L12 16 L7 11 L14 13 Z"/></svg>`,
+      habanero: `<svg class="botanical-etching" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 13 C9 16 10 22 14 25 C15 26 17 26 18 25 C22 22 23 16 21 13 C18 11 14 11 11 13 Z"/><path d="M14 13 C14 18 15 22 16 25"/><path d="M18 13 C18 18 17 22 16 25"/><path d="M16 11 C16 8 18 6 20 6"/></svg>`,
+      peach: `<svg class="botanical-etching" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 11 C11 10 7 14 7 19 C7 24 11 27 16 28 C21 27 25 24 25 19 C25 14 21 10 16 11 Z"/><path d="M16 11 C14 15 14 22 16 28"/><path d="M16 11 L16 6 M16 7 C19 5 23 5 24 8 C21 9 18 8 16 7 Z"/></svg>`,
+      apple: `<svg class="botanical-etching" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 11 C12 9 7 12 7 18 C7 24 11 28 14 27 C15.2 26.6 16.8 26.6 18 27 C21 28 25 24 25 18 C25 12 20 9 16 11 Z"/><path d="M16 11 C16 8 17 6 19 5"/><path d="M16 8 C13 6 10 6 9 8 C11 9.5 14 9 16 8 Z"/></svg>`,
+      mint: `<svg class="botanical-etching" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 25 C12 20 18 14 24 7"/><path d="M11 22 C8 17 9 11 15 9 C16 15 14 19 11 22 Z"/><path d="M16 17 C19 12 23 11 26 14 C23 19 19 20 16 17 Z"/><path d="M14 21 C18 22 22 23 23 26 C19 26 15 24 14 21 Z"/></svg>`
+    };
+
+    // =========================================================================
+    // 2. EIGHT DOUBLE-PAGE SPREADS (30 COCKTAILS ACROSS 5 CHAPTERS)
+    // =========================================================================
+    const SPREADS = [
+      {
+        roman: "I",
+        leftPage: {
+          pageNum: 1,
+          chapter: "I. Crisp, Floral & Effervescent",
+          subtitle: "Light, bubbly, and refreshing highballs & spritzes.",
+          exLibris: true,
+          slots: [
+            {
+              type: "drink",
+              num: "01",
+              name: "Passion & Peach Lemon Fizz",
+              spirit: "Gin or Tequila",
+              goldStar: true,
+              badges: [],
+              pedigree: "House Gold Star Specialty • Collins or Wine Glass",
+              glass: "collins",
+              botanical: "passion",
+              profile: "Fresh tropical passion fruit, soft orchard peach, elderflower blossom, and sparkling soda.",
+              ingredients: "Tanqueray No. TEN (or Maestro Dobel) · Fresh Passion Fruit · Peach Liqueur · St. Germain · Lemon · Cane Syrup · Cold Soda Water"
+            },
+            {
+              type: "drink",
+              num: "02",
+              name: "Lychee Blossom Fizz",
+              spirit: "Gin",
+              goldStar: false,
+              badges: [],
+              pedigree: "Crisp Citrus Highball • Tall Collins Glass",
+              glass: "collins",
+              botanical: "lychee",
+              profile: "Delicate Asian lychee and French elderflower over crisp citrus gin, lengthened with cold soda.",
+              ingredients: "Tanqueray No. TEN · Bols Lychee · St. Germain · Lemon · Cold Soda Water · Lemon Peel"
+            }
+          ]
+        },
+        rightPage: {
+          pageNum: 2,
+          chapter: "I. Crisp, Floral & Effervescent",
+          subtitle: "Light, bubbly, and refreshing highballs & spritzes.",
+          slots: [
+            {
+              type: "drink",
+              num: "03",
+              name: "Orchard & Strawberry Spritz",
+              spirit: "Gin",
+              goldStar: false,
+              badges: [],
+              pedigree: "Sparkling Orchard Spritz • Large Wine Glass",
+              glass: "wine",
+              botanical: "strawberry",
+              profile: "Tart green apple and sweet wild mountain strawberries lifted by elderflower and bubbles.",
+              ingredients: "Tanqueray No. TEN · Fragola di Bosco · Luxardo Sour Apple · St. Germain · Lemon · Cold Soda Water"
+            },
+            {
+              type: "drink",
+              num: "04",
+              name: "The Green Garden Fizz",
+              spirit: "Tequila",
+              goldStar: false,
+              badges: [],
+              pedigree: "Botanical Agave Highball • Collins or Wine Glass",
+              glass: "collins",
+              botanical: "cucumber",
+              profile: "Cooling fresh cucumber, bright lime snap, and elderflower over silky cristalino agave and soda.",
+              ingredients: "Maestro Dobel Diamante · Muddled Cucumber · St. Germain · Cointreau · Lime · Cane Syrup · Cold Soda Water"
+            }
+          ]
+        }
+      },
+      {
+        roman: "II",
+        leftPage: {
+          pageNum: 3,
+          chapter: "I. Crisp, Floral & Effervescent",
+          subtitle: "Light, bubbly, and refreshing highballs & spritzes.",
+          slots: [
+            {
+              type: "drink",
+              num: "05",
+              name: "Pomodoro & Peach Cooler",
+              spirit: "Tequila or Gin",
+              goldStar: false,
+              badges: [],
+              pedigree: "Garden Botanical Cooler • Tall Collins Glass",
+              glass: "collins",
+              botanical: "peach",
+              profile: "Juicy white peach and sun-ripened tomato botanicals with gentle lemon and sparkling soda.",
+              ingredients: "Maestro Dobel Diamante (or Tanqueray No. TEN) · La Tomato · Peach Liqueur · Lemon · Cold Soda Water"
+            },
+            {
+              type: "drink",
+              num: "06",
+              name: "Tuscan Santoni & Tonic",
+              spirit: "Gin",
+              goldStar: false,
+              badges: [],
+              pedigree: "Italian Aperitivo Spritz • Large Wine Glass",
+              glass: "wine",
+              botanical: "juniper",
+              profile: "Botanical gin paired with Italian rhubarb amaro, fresh lemon peel, and crisp tonic water.",
+              ingredients: "Le Tribute Gin (or Tanqueray No. TEN) · Amaro Santoni · Lemon · Schweppes Tonic Water · Expressed Lemon Peel"
+            }
+          ]
+        },
+        rightPage: {
+          pageNum: 4,
+          chapter: "II. Velvety Foam Sours",
+          subtitle: "Shaken citrus sours crowned with a silky, meringue-like botanical foam.",
+          slots: [
+            {
+              type: "drink",
+              num: "07",
+              name: "Velvet Passion Cloud",
+              spirit: "Gin or Tequila",
+              goldStar: true,
+              badges: ["foam"],
+              pedigree: "House Gold Star Specialty • Wide Coupe",
+              glass: "coupe_foam",
+              botanical: "passion",
+              profile: "Lush fresh passion fruit, French elderflower, and ripe apricot under a cloud of velvet foam (optional spicy habanero dots).",
+              ingredients: "Tanqueray No. TEN (or Maestro Dobel) · Fresh Passion Fruit · St. Germain · Luxardo Apricot · Lemon · Gofer’s Alternative Foamer"
+            },
+            {
+              type: "drink",
+              num: "08",
+              name: "The Clover Blossom Club",
+              spirit: "Gin",
+              goldStar: false,
+              badges: ["foam"],
+              pedigree: "Classic Clover Club Twist • Wide or Slender Coupe",
+              glass: "coupe_foam",
+              botanical: "elderflower",
+              profile: "A pastel-pink wild strawberry and elderflower sour with bright lemon and silky foam.",
+              ingredients: "Tanqueray No. TEN · Fragola di Bosco · St. Germain · Lemon · Cane Syrup · Gofer’s Alternative Foamer"
+            }
+          ]
+        }
+      },
+      {
+        roman: "III",
+        leftPage: {
+          pageNum: 5,
+          chapter: "II. Velvety Foam Sours",
+          subtitle: "Shaken citrus sours crowned with a silky, meringue-like botanical foam.",
+          slots: [
+            {
+              type: "drink",
+              num: "09",
+              name: "Velvet Amaretto & Rye Sour",
+              spirit: "Rye Whiskey",
+              goldStar: false,
+              badges: ["foam"],
+              pedigree: "Classic Amaretto Sour Twist • DOF Rocks or Coupe",
+              glass: "rocks_foam",
+              botanical: "almond",
+              profile: "Toasted almond sweetness balanced by spicy rye whiskey, fresh lemon, and aromatic bitters.",
+              ingredients: "Bulleit 95 Rye · Amaretto Liqueur · Lemon · Cane Syrup · Angostura Bitters · Orange Peel · Gofer’s Alternative Foamer"
+            },
+            {
+              type: "drink",
+              num: "10",
+              name: "Mediterranean Blossom",
+              spirit: "Gin",
+              goldStar: false,
+              badges: ["foam"],
+              pedigree: "Foamed Botanical Sour • Slender Coupe",
+              glass: "coupe_foam",
+              botanical: "tomato",
+              profile: "Sun-ripened tomato liqueur, elderflower blossoms, and gentle lemon under a frothy velvet cap.",
+              ingredients: "Tanqueray No. TEN · La Tomato · St. Germain · Lemon · Cane Syrup · Gofer’s Alternative Foamer"
+            }
+          ]
+        },
+        rightPage: {
+          pageNum: 6,
+          chapter: "II. Velvety Foam Sours",
+          subtitle: "Shaken citrus sours crowned with a silky, meringue-like botanical foam.",
+          slots: [
+            {
+              type: "drink",
+              num: "11",
+              name: "Rye & Solera New York Sour",
+              spirit: "Rye Whiskey",
+              goldStar: false,
+              badges: ["foam"],
+              pedigree: "Classic New York Sour • Heavy DOF Rocks",
+              glass: "rocks_float",
+              botanical: "grapes",
+              profile: "Spicy rye and tart lemon topped with velvet foam and a dramatic crimson float of dry red wine.",
+              ingredients: "Bulleit 95 Rye · Lemon · Cane Syrup · Gofer’s Alternative Foamer · Dry Red Wine Float"
+            },
+            {
+              type: "note",
+              eyebrow: "✦ Apothecary House Note ✦",
+              title: "Velvety Botanical Foam Craft",
+              body: "Our Velvety Foam Sours are hard-shaken with Gofer’s Alternative botanical foamer and double-strained for a silky, meringue-like crown and lush aromatic texture.",
+              meta: "⭐ House Gold Star Specialties (#1, #7, #12, #13)  •  ☁ Botanical Foam  •  ♨ Smoke  •  🔥 Chili Heat"
+            }
+          ]
+        }
+      },
+      {
+        roman: "IV",
+        leftPage: {
+          pageNum: 7,
+          chapter: "III. Bright Agave, Ginger & Tropical Sours",
+          subtitle: "Zesty daisies, fresh-ginger crushers, fiery mules, and island tiki.",
+          slots: [
+            {
+              type: "drink",
+              num: "12",
+              name: "The Passion Fruit Margarita Daisy",
+              spirit: "Tequila",
+              goldStar: true,
+              badges: [],
+              pedigree: "House Gold Star Specialty • Stepped Margarita",
+              glass: "margarita",
+              botanical: "lime",
+              profile: "Bone-dry, zero-syrup tropical tartness with fresh passion fruit, elderflower, and orange liqueur.",
+              ingredients: "Maestro Dobel Diamante · Fresh Passion Fruit · Cointreau · St. Germain · Lime"
+            },
+            {
+              type: "drink",
+              num: "13",
+              name: "The Valencia Passion Daisy",
+              spirit: "Tequila",
+              goldStar: true,
+              badges: [],
+              pedigree: "House Gold Star Specialty • Wide Coupe or Margarita",
+              glass: "coupe_wide",
+              botanical: "orange",
+              profile: "Freshly squeezed Valencia orange and tropical passion fruit over silky reposado tequila and elderflower.",
+              ingredients: "Maestro Dobel Diamante · Fresh Passion Fruit · Fresh Valencia Orange Juice · St. Germain · Cointreau · Lemon"
+            }
+          ]
+        },
+        rightPage: {
+          pageNum: 8,
+          chapter: "III. Bright Agave, Ginger & Tropical Sours",
+          subtitle: "Zesty daisies, fresh-ginger crushers, fiery mules, and island tiki.",
+          slots: [
+            {
+              type: "drink",
+              num: "14",
+              name: "The Green Orchard Margarita Daisy",
+              spirit: "Tequila",
+              goldStar: false,
+              badges: [],
+              pedigree: "Crisp Orchard Daisy • Stepped Margarita",
+              glass: "margarita",
+              botanical: "apple",
+              profile: "Crisp Granny Smith apple, bright lime, elderflower, and cristalino tequila.",
+              ingredients: "Maestro Dobel Diamante · Luxardo Sour Apple · St. Germain · Cointreau · Lime · Cane Syrup"
+            },
+            {
+              type: "drink",
+              num: "15",
+              name: "Fresh Ginger & Mint Agave Gimlet",
+              spirit: "Tequila or Gin",
+              goldStar: false,
+              badges: [],
+              pedigree: "Muddled Fresh Ginger Crusher • Slender Coupe",
+              glass: "coupe_wide",
+              botanical: "mint",
+              profile: "Muddled fresh ginger root, cool garden mint, sharp lime, and smooth agave.",
+              ingredients: "Maestro Dobel Diamante (or Tanqueray No. TEN) · Fresh Ginger · Fresh Mint · Lime · Blue Agave Syrup"
+            }
+          ]
+        }
+      },
+      {
+        roman: "V",
+        leftPage: {
+          pageNum: 9,
+          chapter: "III. Bright Agave, Ginger & Tropical Sours",
+          subtitle: "Zesty daisies, fresh-ginger crushers, fiery mules, and island tiki.",
+          slots: [
+            {
+              type: "drink",
+              num: "16",
+              name: "Naked & Famous",
+              spirit: "Mezcal",
+              goldStar: false,
+              badges: ["smoke"],
+              pedigree: "Equal-Parts Modern Classic • Slender Coupe",
+              glass: "coupe_wide",
+              botanical: "agave",
+              profile: "Smoky artisanal mezcal, honeyed Yellow Chartreuse, bittersweet Aperol, and fresh lime in equal harmony.",
+              ingredients: "Verde Mezcal · Yellow Chartreuse · Aperol · Fresh Lime"
+            },
+            {
+              type: "drink",
+              num: "17",
+              name: "High-Proof Agave Ginger Sour",
+              spirit: "Tequila",
+              goldStar: false,
+              badges: [],
+              pedigree: "Fiery Mexican Mule • Copper Mule Mug",
+              glass: "copper_mug",
+              botanical: "ginger",
+              profile: "Bold reposado tequila, orange liqueur, and sharp lime topped with fiery spicy ginger beer.",
+              ingredients: "Maestro Dobel Diamante · Cointreau · Lime · Cane Syrup · Thomas Henry Spicy Ginger Beer"
+            }
+          ]
+        },
+        rightPage: {
+          pageNum: 10,
+          chapter: "III. Bright Agave, Ginger & Tropical Sours",
+          subtitle: "Zesty daisies, fresh-ginger crushers, fiery mules, and island tiki.",
+          slots: [
+            {
+              type: "drink",
+              num: "18",
+              name: "The Wild Berry & Ginger Mule",
+              spirit: "Gin or Tequila",
+              goldStar: false,
+              badges: [],
+              pedigree: "Alpine Berry Mule • Copper Mule Mug",
+              glass: "copper_mug",
+              botanical: "strawberry",
+              profile: "Wild alpine strawberries, elderflower, and fresh lime lengthened with spicy ginger beer.",
+              ingredients: "Tanqueray No. TEN (or Maestro Dobel) · Fragola di Bosco · St. Germain · Lime · Thomas Henry Spicy Ginger Beer"
+            },
+            {
+              type: "drink",
+              num: "19",
+              name: "The Ceylon Island Swizzle",
+              spirit: "Sri Lankan Arrack",
+              goldStar: false,
+              badges: [],
+              pedigree: "Island Tiki Swizzle • Polynesian Tiki Mug",
+              glass: "tiki_mug",
+              botanical: "coconut",
+              profile: "Aged coconut-flower arrack, toasted almond orgeat, alpine herbs, lime, and cracked pepper over ice.",
+              ingredients: "Old Reserve Arrack · Green Chartreuse · Monin Almond Orgeat · Lime · Celery Bitters · 4-Seasons Pepper"
+            }
+          ]
+        }
+      },
+      {
+        roman: "VI",
+        leftPage: {
+          pageNum: 11,
+          chapter: "IV. Negroni & Bittersweet Aperitivo Twists",
+          subtitle: "Stirred, balanced, and bittersweet—served over a single large crystal cube.",
+          slots: [
+            {
+              type: "drink",
+              num: "20",
+              name: "Santoni Bianco Negroni",
+              spirit: "Gin",
+              goldStar: false,
+              badges: [],
+              pedigree: "White Negroni Twist • Heavy DOF Rocks",
+              glass: "rocks",
+              botanical: "juniper",
+              profile: "Crisp, floral white Negroni with citrus gin, sweet white vermouth, rhubarb amaro, and celery spice.",
+              ingredients: "Tanqueray No. TEN · Vermouth Bianco · Amaro Santoni · Celery Bitters · Grapefruit or Lemon Peel"
+            },
+            {
+              type: "drink",
+              num: "21",
+              name: "Cristalino Rosita",
+              spirit: "Tequila",
+              goldStar: false,
+              badges: [],
+              pedigree: "Agave Negroni Twist • Heavy DOF Rocks",
+              glass: "rocks",
+              botanical: "agave",
+              profile: "Silky reposado tequila framed by a split of white and red vermouth with a gentle Campari bite.",
+              ingredients: "Maestro Dobel Diamante · Vermouth Bianco · Cocchi Vermouth di Torino · Campari · Orange Bitters · Orange Peel"
+            }
+          ]
+        },
+        rightPage: {
+          pageNum: 12,
+          chapter: "IV. Negroni & Bittersweet Aperitivo Twists",
+          subtitle: "Stirred, balanced, and bittersweet—served over a single large crystal cube.",
+          slots: [
+            {
+              type: "drink",
+              num: "22",
+              name: "Kingston Negroni",
+              spirit: "Aged Rum",
+              goldStar: false,
+              badges: [],
+              pedigree: "Rum Negroni (Bumbu XO Spec) • Heavy DOF Rocks",
+              glass: "rocks",
+              botanical: "orange",
+              profile: "Rich oak-and-toffee Panamanian rum stirred with Campari, Turin sweet vermouth, and orange bitters.",
+              ingredients: "Bumbu XO · Campari · Cocchi Vermouth di Torino · Orange Bitters · Orange Peel"
+            },
+            {
+              type: "drink",
+              num: "23",
+              name: "Bulleit & Braulio Black Boulevardier",
+              spirit: "Rye Whiskey",
+              goldStar: false,
+              badges: [],
+              pedigree: "Alpine Black Boulevardier • Heavy DOF Rocks",
+              glass: "rocks",
+              botanical: "pine",
+              profile: "High-rye spice paired with resinous alpine pine amaro and rich sweet vermouth.",
+              ingredients: "Bulleit 95 Rye · Braulio Amaro Alpino · Cocchi Vermouth di Torino · Orange Bitters · Orange Peel"
+            }
+          ]
+        }
+      },
+      {
+        roman: "VII",
+        leftPage: {
+          pageNum: 13,
+          chapter: "IV. Negroni & Bittersweet Aperitivo Twists",
+          subtitle: "Stirred, balanced, and bittersweet—served over a single large crystal cube.",
+          slots: [
+            {
+              type: "drink",
+              num: "24",
+              name: "Lazy Inferno",
+              spirit: "Mezcal",
+              goldStar: false,
+              badges: ["smoke", "heat"],
+              pedigree: "Smoky Chili Mezcal Negroni • Heavy DOF Rocks",
+              glass: "rocks",
+              botanical: "chili",
+              profile: "Smoky espadín mezcal, Campari, and sweet vermouth warmed by roasted poblano chili and a touch of habanero.",
+              ingredients: "Verde Mezcal · Campari · Cocchi Vermouth di Torino · Ancho Reyes Original · Habanero Extract · Orange Peel"
+            },
+            {
+              type: "note",
+              eyebrow: "✦ Evening Ledger Compendium ✦",
+              title: "The Crystal Cube & Chapter Index",
+              body: "Each Aperitivo twist is stirred direct-in-glass for 25–30 seconds over a single large crystal ice cube for velvety dilution and aromatic balance.",
+              meta: "I. Crisp & Floral (1–6) · II. Velvety Foam Sours (7–11) · III. Agave, Ginger & Tropical (12–19) · IV. Negroni Twists (20–24) · V. Smoky Heavyweights (25–30)"
+            }
+          ]
+        },
+        rightPage: {
+          pageNum: 14,
+          chapter: "V. Bold, Smoky & Spicy Heavyweights",
+          subtitle: "Spirit-forward slow sippers featuring Islay peat, wood smoke, alpine herbs, and chili heat.",
+          slots: [
+            {
+              type: "drink",
+              num: "25",
+              name: "The Trinidad Smoke Old Fashioned",
+              spirit: "Rye Whiskey",
+              goldStar: false,
+              badges: ["smoke", "heat"],
+              pedigree: "Peated Spice Old Fashioned • Heavy DOF Rocks",
+              glass: "rocks",
+              botanical: "rye",
+              profile: "Peppery rye, clove-and-allspice amaro, maple, Islay peat smoke, and a habanero finish.",
+              ingredients: "Bulleit 95 Rye · Amaro di Angostura · Lagavulin 16 · Maple Syrup · Orange Bitters · Habanero · Orange Peel"
+            },
+            {
+              type: "drink",
+              num: "26",
+              name: "The Cherry Bark Old Fashioned",
+              spirit: "Spanish Brandy",
+              goldStar: false,
+              badges: ["smoke", "heat"],
+              pedigree: "Cherry-Wood Smoked • Heavy DOF Rocks",
+              glass: "rocks_smoked",
+              botanical: "cherry",
+              profile: "Velvety Solera brandy, baking-spice amaro, and artichoke bitterness served in a cherry-wood smoked glass.",
+              ingredients: "Torres 10 Gran Reserva · Amaro di Angostura · Cynar · Cane Syrup · Orange Bitters · Habanero · Cherry Wood Smoke"
+            }
+          ]
+        }
+      },
+      {
+        roman: "VIII",
+        leftPage: {
+          pageNum: 15,
+          chapter: "V. Bold, Smoky & Spicy Heavyweights",
+          subtitle: "Spirit-forward slow sippers featuring Islay peat, wood smoke, alpine herbs, and chili heat.",
+          slots: [
+            {
+              type: "drink",
+              num: "27",
+              name: "The Peated Rye Sazerac",
+              spirit: "Rye Whiskey",
+              goldStar: false,
+              badges: ["smoke"],
+              pedigree: "Black Ouzo Rinse Sazerac • Heavy DOF Rocks",
+              glass: "rocks",
+              botanical: "anise",
+              profile: "Fiery rye whiskey anchored by medicinal Islay peat, creole bitters, and an aromatic black ouzo rinse.",
+              ingredients: "Bulleit 95 Rye · Lagavulin 16 · Brettos Ouzo Black Rinse · Peychaud’s & Angostura Bitters · Lemon Peel"
+            },
+            {
+              type: "drink",
+              num: "28",
+              name: "The Umami Alpine Sazerac",
+              spirit: "Rye Whiskey",
+              goldStar: false,
+              badges: ["heat"],
+              pedigree: "Savory Alpine Sazerac • Heavy DOF Rocks",
+              glass: "rocks",
+              botanical: "tomato",
+              profile: "Bone-dry and savory: rye whiskey, Japanese tomato liqueur, alpine pine amaro, celery bitters, umami, and habanero.",
+              ingredients: "Bulleit 95 Rye · La Tomato · Braulio · Celery Bitters · Soy Umami · Habanero · Lemon Peel"
+            }
+          ]
+        },
+        rightPage: {
+          pageNum: 16,
+          chapter: "V. Bold, Smoky & Spicy Heavyweights",
+          subtitle: "Spirit-forward slow sippers featuring Islay peat, wood smoke, alpine herbs, and chili heat.",
+          slots: [
+            {
+              type: "drink",
+              num: "29",
+              name: "The Alpine Obsidian",
+              spirit: "Rye Whiskey — High-Proof Nightcap",
+              goldStar: false,
+              badges: ["smoke", "heat"],
+              pedigree: "Lagavulin 16 Peat Float • Heavy DOF Rocks",
+              glass: "rocks_float",
+              botanical: "pine",
+              profile: "Pungent Green Chartreuse, piney Braulio, charred ancho chili, maple, habanero heat, and a Lagavulin 16 peat float.",
+              ingredients: "Bulleit 95 Rye · Green Chartreuse · Braulio · Ancho Reyes · Maple Syrup · Habanero · Lagavulin 16 Float · 4-Seasons Pepper"
+            },
+            {
+              type: "drink",
+              num: "30",
+              name: "Inferno Oaxaqueño",
+              spirit: "Mezcal",
+              goldStar: false,
+              badges: ["smoke", "heat"],
+              pedigree: "Shaken Smoky-Bitter Heavyweight • Heavy DOF Rocks",
+              glass: "rocks",
+              botanical: "habanero",
+              profile: "Campfire mezcal and bitter Campari balanced by alpine Chartreuse, tart lime, and habanero fire.",
+              ingredients: "Verde Mezcal · Campari · Green Chartreuse · Lime · Cane Syrup · Habanero"
+            }
+          ]
+        }
+      }
+    ];
+
+    // =========================================================================
+    // 3. CORE STATE & DOM REFERENCES
+    // =========================================================================
+    let isCoverOpen = false;
+    let currentSpreadIndex = 0;
+    let isFlipping = false;
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    const portraitOverlay = document.getElementById("portraitOverlay");
+    const dismissPortraitBtn = document.getElementById("dismissPortraitBtn");
+    const closedBookCover = document.getElementById("closedBookCover");
+    const openBookBinding = document.getElementById("openBookBinding");
+    const openBookStage = document.getElementById("openBookStage");
+    const leftLeaf = document.getElementById("leftLeaf");
+    const rightLeaf = document.getElementById("rightLeaf");
+    const leftClickTarget = document.getElementById("leftClickTarget");
+    const rightClickTarget = document.getElementById("rightClickTarget");
+    const leftCornerCurl = document.getElementById("leftCornerCurl");
+    const rightCornerCurl = document.getElementById("rightCornerCurl");
+    const silkRibbon = document.getElementById("silkRibbon");
+    const soundToggleBtn = document.getElementById("soundToggleBtn");
+    const soundIcon = document.getElementById("soundIcon");
+    const soundLabel = document.getElementById("soundLabel");
+
+    // Fullscreen & Zoom Controls
+    const viewportStage = document.getElementById("viewportStage");
+    const bookZoomWrapper = document.getElementById("bookZoomWrapper");
+    const fullscreenBtn = document.getElementById("fullscreenBtn");
+    const fullscreenIcon = document.getElementById("fullscreenIcon");
+    const fullscreenLabel = document.getElementById("fullscreenLabel");
+    const resetZoomBtn = document.getElementById("resetZoomBtn");
+    const iosFullscreenToast = document.getElementById("iosFullscreenToast");
+    const closeToastBtn = document.getElementById("closeToastBtn");
+
+    // =========================================================================
+    // 4. WEB AUDIO SYNTHESIZED PARCHMENT RUSTLE SOUND
+    // =========================================================================
+    function playPaperRustle(isHeavyCover = false) {
+      if (!soundEnabled) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        const duration = isHeavyCover ? 0.34 : 0.24;
+        const sampleRate = audioCtx.sampleRate;
+        const frameCount = Math.floor(sampleRate * duration);
+        const buffer = audioCtx.createBuffer(1, frameCount, sampleRate);
+        const data = buffer.getChannelData(0);
+
+        for (let i = 0; i < frameCount; i++) {
+          const t = i / frameCount;
+          const env = Math.sin(Math.PI * Math.pow(t, 0.72));
+          data[i] = (Math.random() * 2 - 1) * env * (isHeavyCover ? 0.22 : 0.16);
+        }
+
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.setValueAtTime(isHeavyCover ? 680 : 1250, audioCtx.currentTime);
+        filter.frequency.exponentialRampToValueAtTime(isHeavyCover ? 1450 : 2600, audioCtx.currentTime + duration);
+        filter.Q.value = 1.4;
+
+        const gain = audioCtx.createGain();
+        gain.gain.setValueAtTime(0.01, audioCtx.currentTime);
+        gain.gain.linearRampToValueAtTime(0.32, audioCtx.currentTime + duration * 0.3);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+        noise.start();
+      } catch (e) {}
+    }
+
+    soundToggleBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      soundEnabled = !soundEnabled;
+      soundIcon.textContent = soundEnabled ? "🔊" : "🔇";
+      soundLabel.textContent = soundEnabled ? "Page Rustle: On" : "Page Rustle: Off";
+      if (soundEnabled) playPaperRustle(false);
+    });
+
+    // =========================================================================
+    // 5. PAGE & COCKTAIL ENTRY HTML BUILDER
+    // =========================================================================
+    function buildBadgesHTML(drink) {
+      let html = "";
+      if (drink.goldStar) {
+        html += `<span class="gold-star-foil" title="House Gold Star Specialty" aria-label="House Gold Star Specialty">★</span>`;
+      }
+      if (Array.isArray(drink.badges)) {
+        drink.badges.forEach((b) => {
+          if (b === "foam") html += `<span class="element-badge foam" title="Velvety Botanical Foam">☁</span>`;
+          if (b === "smoke") html += `<span class="element-badge smoke" title="Peat / Wood Smoke">♨</span>`;
+          if (b === "heat") html += `<span class="element-badge heat" title="Chili / Habanero Heat">🔥</span>`;
+        });
+      }
+      return html;
+    }
+
+    function buildCocktailSlotHTML(drink) {
+      return `
+        <article class="cocktail-slot">
+          <div class="drink-slot-content">
+            <div class="drink-header-row">
+              <div class="drink-header-main">
+                <div class="drink-title-row">
+                  <div class="drink-serial">No. ${drink.num}</div>
+                  <h2 class="drink-name">${drink.name}${buildBadgesHTML(drink)}</h2>
+                </div>
+                <p class="drink-pedigree"><span class="drink-spirit-tag">${drink.spirit}</span>${drink.pedigree}</p>
+              </div>
+              ${GLASS_SVGS[drink.glass] || ""}
+            </div>
+
+            <div class="drink-body-block">
+              <p class="drink-profile-text"><span class="drink-section-label">Flavor Profile</span>${drink.profile}</p>
+              <p class="drink-ingredients-text"><span class="drink-section-label">Main Ingredients</span>${drink.ingredients}</p>
+            </div>
+          </div>
+          ${BOTANICAL_SVGS[drink.botanical] || ""}
+        </article>
+      `;
+    }
+
+    function buildNoteSlotHTML(note) {
+      return `
+        <aside class="apothecary-note-slot">
+          <div class="apothecary-note-frame">
+            <div class="apothecary-note-eyebrow">${note.eyebrow}</div>
+            <h3 class="apothecary-note-title">${note.title}</h3>
+            <p class="apothecary-note-body">${note.body}</p>
+            <p class="apothecary-note-meta">${note.meta}</p>
+          </div>
+        </aside>
+      `;
+    }
+
+    function buildSlotHTML(slot) {
+      return slot.type === "note" ? buildNoteSlotHTML(slot) : buildCocktailSlotHTML(slot);
+    }
+
+    function buildPageHTML(spreadIndex, side) {
+      const spread = SPREADS[spreadIndex];
+      const page = side === "left" ? spread.leftPage : spread.rightPage;
+
+      const footerLeft = side === "left"
+        ? (page.exLibris
+            ? `<span class="ex-libris-plate">Ex Libris &mdash; Private Home Bar</span>`
+            : `<span class="footer-subtitle-text">${page.subtitle}</span>`)
+        : `<span class="footer-subtitle-text"><span class="gold-star-foil legend-star">★</span>Gold Star &bull; ☁ Foam &bull; ♨ Smoke &bull; 🔥 Heat</span>`;
+
+      const footerRight = side === "left"
+        ? (page.exLibris
+            ? `<span class="footer-subtitle-text">${page.subtitle}</span>`
+            : ``)
+        : `<span class="footer-folio-count">Folio ${spread.roman} of VIII</span>`;
+
+      return `
+        <div class="page-border-box">
+          <header class="page-running-header">
+            <span class="chapter-title-text">${page.chapter}</span>
+            <span class="folio-badge-text">p. ${page.pageNum}</span>
+          </header>
+
+          <div class="page-cocktails-stack">
+            ${page.slots.map(buildSlotHTML).join("")}
+          </div>
+
+          <footer class="page-folio-footer">
+            ${footerLeft}
+            ${footerRight}
+          </footer>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. FULL-SCREEN API & IOS SAFARI TOAST HANDLER
+    // =========================================================================
+    // 6B. FULL-SCREEN API & IOS SAFARI TOAST HANDLER
+    // =========================================================================
+    let toastTimer = null;
+
+    function isFullscreenActive() {
+      return !!(
+        document.fullscreenElement ||
+        document.webkitFullscreenElement ||
+        document.mozFullScreenElement ||
+        document.msFullscreenElement
+      );
+    }
+
+    function supportsNativeFullscreen() {
+      const docEl = document.documentElement;
+      return !!(
+        (document.fullscreenEnabled || document.webkitFullscreenEnabled) &&
+        (docEl.requestFullscreen || docEl.webkitRequestFullscreen)
+      );
+    }
+
+    function showIosFullscreenToast() {
+      iosFullscreenToast.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        iosFullscreenToast.classList.remove("show");
+      }, 6500);
+    }
+
+    closeToastBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      iosFullscreenToast.classList.remove("show");
+      if (toastTimer) clearTimeout(toastTimer);
+    });
+
+    function updateFullscreenButtonUI() {
+      const active = isFullscreenActive();
+      fullscreenIcon.textContent = active ? "✕" : "⛶";
+      fullscreenLabel.textContent = active ? "Exit Full" : "Full Screen";
+    }
+
+    async function requestBookFullscreen(silentIfUnsupported = false) {
+      if (isFullscreenActive()) return;
+      const docEl = document.documentElement;
+      try {
+        if (docEl.requestFullscreen) {
+          await docEl.requestFullscreen({ navigationUI: "hide" });
+        } else if (docEl.webkitRequestFullscreen) {
+          docEl.webkitRequestFullscreen();
+        } else if (!silentIfUnsupported) {
+          showIosFullscreenToast();
+        }
+      } catch (err) {
+        if (!silentIfUnsupported) {
+          showIosFullscreenToast();
+        }
+      }
+      updateFullscreenButtonUI();
+    }
+
+    async function exitBookFullscreen() {
+      try {
+        if (document.exitFullscreen) {
+          await document.exitFullscreen();
+        } else if (document.webkitExitFullscreen) {
+          document.webkitExitFullscreen();
+        }
+      } catch (err) {}
+      updateFullscreenButtonUI();
+    }
+
+    fullscreenBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (isFullscreenActive()) {
+        exitBookFullscreen();
+      } else if (!supportsNativeFullscreen()) {
+        showIosFullscreenToast();
+      } else {
+        requestBookFullscreen(false);
+      }
+    });
+
+    document.addEventListener("fullscreenchange", updateFullscreenButtonUI);
+    document.addEventListener("webkitfullscreenchange", updateFullscreenButtonUI);
+
+    // =========================================================================
+    // 6C. TOUCHSCREEN PINCH-TO-ZOOM, PAN & DOUBLE-TAP ZOOM (1.0x - 2.6x)
+    // =========================================================================
+    const MIN_SCALE = 1.0;
+    const MAX_SCALE = 2.6;
+    const DOUBLE_TAP_SCALE = 1.85;
+
+    let currentScale = 1.0;
+    let translateX = 0;
+    let translateY = 0;
+
+    // Gesture tracking state
+    let isPinching = false;
+    let isPanning = false;
+    let pinchStartDist = 0;
+    let pinchStartScale = 1.0;
+    let pinchStartMidX = 0;
+    let pinchStartMidY = 0;
+    let pinchStartTx = 0;
+    let pinchStartTy = 0;
+
+    let panStartX = 0;
+    let panStartY = 0;
+    let panStartTx = 0;
+    let panStartTy = 0;
+    let hasDraggedBeyondThreshold = false;
+
+    let lastTapTime = 0;
+    let lastTapX = 0;
+    let lastTapY = 0;
+
+    function clampTranslation(tx, ty, scale) {
+      if (scale <= 1.01) {
+        return { x: 0, y: 0 };
+      }
+      const rect = viewportStage.getBoundingClientRect();
+      const maxOffsetX = ((rect.width * scale) - rect.width) * 0.52;
+      const maxOffsetY = ((rect.height * scale) - rect.height) * 0.52;
+      return {
+        x: Math.max(-maxOffsetX, Math.min(maxOffsetX, tx)),
+        y: Math.max(-maxOffsetY, Math.min(maxOffsetY, ty))
+      };
+    }
+
+    function applyZoomTransform(smooth = false) {
+      if (smooth) {
+        bookZoomWrapper.classList.add("zoom-smooth");
+      } else {
+        bookZoomWrapper.classList.remove("zoom-smooth");
+      }
+
+      if (currentScale <= 1.01) {
+        currentScale = 1.0;
+        translateX = 0;
+        translateY = 0;
+        resetZoomBtn.classList.remove("visible");
+      } else {
+        const clamped = clampTranslation(translateX, translateY, currentScale);
+        translateX = clamped.x;
+        translateY = clamped.y;
+        resetZoomBtn.classList.add("visible");
+      }
+
+      bookZoomWrapper.style.transform = `translate3d(${translateX}px, ${translateY}px, 0) scale(${currentScale})`;
+    }
+
+    function resetBookZoom(smooth = true) {
+      currentScale = 1.0;
+      translateX = 0;
+      translateY = 0;
+      applyZoomTransform(smooth);
+    }
+
+    function zoomAroundPoint(targetScale, clientX, clientY, smooth = true) {
+      const clampedScale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, targetScale));
+      if (clampedScale <= 1.02) {
+        resetBookZoom(smooth);
+        return;
+      }
+
+      const rect = viewportStage.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+
+      // Offset of focal point from viewport center
+      const focalX = clientX - centerX;
+      const focalY = clientY - centerY;
+
+      const ratio = clampedScale / currentScale;
+      translateX = focalX - (focalX - translateX) * ratio;
+      translateY = focalY - (focalY - translateY) * ratio;
+      currentScale = clampedScale;
+      applyZoomTransform(smooth);
+    }
+
+    resetZoomBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      resetBookZoom(true);
+    });
+
+    function getTouchDistance(t1, t2) {
+      return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+    }
+
+    function getTouchMidpoint(t1, t2) {
+      return {
+        x: (t1.clientX + t2.clientX) / 2,
+        y: (t1.clientY + t2.clientY) / 2
+      };
+    }
+
+    dismissPortraitBtn.addEventListener("click", () => {
+      portraitOverlay.classList.add("dismissed");
+    });
+
+    function updateSilkRibbonPosition(spreadIndex) {
+      const ratio = SPREADS.length > 1 ? spreadIndex / (SPREADS.length - 1) : 0.5;
+      const x = (-7 + ratio * 14).toFixed(2);
+      const deg = (-2.2 + ratio * 4.4).toFixed(2);
+      silkRibbon.style.transform = `translateX(${x}px) rotate(${deg}deg)`;
+    }
+
+    function updateNavigationCues() {
+      const hasNext = currentSpreadIndex < SPREADS.length - 1;
+      leftClickTarget.classList.remove("disabled");
+      leftCornerCurl.style.opacity = "1";
+
+      rightClickTarget.classList.toggle("disabled", !hasNext);
+      rightCornerCurl.style.opacity = hasNext ? "1" : "0";
+      updateSilkRibbonPosition(currentSpreadIndex);
+    }
+
+    function renderStaticSpread(index) {
+      leftLeaf.innerHTML = buildPageHTML(index, "left");
+      rightLeaf.innerHTML = buildPageHTML(index, "right");
+      updateNavigationCues();
+    }
+
+    function openLedgerCover() {
+      if (isFlipping || isCoverOpen) return;
+      isFlipping = true;
+      playPaperRustle(true);
+
+      // Gently request native fullscreen on mobile devices when opening the ledger
+      const isMobileViewport = window.matchMedia("(max-width: 960px)").matches || ("ontouchstart" in window);
+      if (isMobileViewport && supportsNativeFullscreen() && !isFullscreenActive()) {
+        requestBookFullscreen(true);
+      }
+
+      closedBookCover.classList.add("cover-opening-anim");
+
+      closedBookCover.addEventListener("animationend", () => {
+        closedBookCover.style.display = "none";
+        closedBookCover.classList.remove("cover-opening-anim");
+
+        isCoverOpen = true;
+        currentSpreadIndex = 0;
+        renderStaticSpread(0);
+
+        openBookBinding.classList.remove("book-hidden");
+        openBookBinding.classList.add("book-entering");
+
+        openBookBinding.addEventListener("animationend", () => {
+          openBookBinding.classList.remove("book-entering");
+          isFlipping = false;
+        }, { once: true });
+      }, { once: true });
+    }
+
+    function closeLedgerCover() {
+      if (isFlipping || !isCoverOpen) return;
+      isFlipping = true;
+      playPaperRustle(true);
+
+      openBookBinding.classList.add("book-hidden");
+      isCoverOpen = false;
+
+      closedBookCover.style.display = "flex";
+      closedBookCover.classList.add("cover-closing-anim");
+
+      closedBookCover.addEventListener("animationend", () => {
+        closedBookCover.classList.remove("cover-closing-anim");
+        isFlipping = false;
+      }, { once: true });
+    }
+
+    function turnToSpread(targetIndex) {
+      if (isFlipping || !isCoverOpen || currentScale > 1.05) return;
+
+      if (targetIndex < 0) {
+        closeLedgerCover();
+        return;
+      }
+
+      if (targetIndex >= SPREADS.length || targetIndex === currentSpreadIndex) {
+        return;
+      }
+
+      isFlipping = true;
+      playPaperRustle(false);
+      updateSilkRibbonPosition(targetIndex);
+
+      const isForward = targetIndex > currentSpreadIndex;
+      const oldIndex = currentSpreadIndex;
+
+      const flippingLeaf = document.createElement("div");
+      flippingLeaf.className = `flipping-leaf ${isForward ? "from-right" : "from-left"}`;
+
+      const frontFace = document.createElement("div");
+      frontFace.className = `leaf-face leaf-face-front book-leaf ${isForward ? "right-leaf" : "left-leaf"}`;
+      frontFace.innerHTML = buildPageHTML(oldIndex, isForward ? "right" : "left") + `<div class="leaf-shadow-sheen"></div>`;
+
+      const backFace = document.createElement("div");
+      backFace.className = `leaf-face leaf-face-back book-leaf ${isForward ? "left-leaf" : "right-leaf"}`;
+      backFace.innerHTML = buildPageHTML(targetIndex, isForward ? "left" : "right") + `<div class="leaf-shadow-sheen"></div>`;
+
+      flippingLeaf.appendChild(frontFace);
+      flippingLeaf.appendChild(backFace);
+
+      if (isForward) {
+        rightLeaf.innerHTML = buildPageHTML(targetIndex, "right");
+      } else {
+        leftLeaf.innerHTML = buildPageHTML(targetIndex, "left");
+      }
+
+      openBookStage.appendChild(flippingLeaf);
+
+      flippingLeaf.addEventListener("animationend", () => {
+        currentSpreadIndex = targetIndex;
+        renderStaticSpread(currentSpreadIndex);
+        flippingLeaf.remove();
+        isFlipping = false;
+      }, { once: true });
+    }
+
+    // =========================================================================
+    // 7. INTERACTION LISTENERS (COVER CLICK, PAGE TAPS, KEYBOARD, TOUCH SWIPE)
+    // =========================================================================
+    // 7. INTERACTION LISTENERS (COVER CLICK, PAGE TAPS, KEYBOARD, TOUCH ZOOM/SWIPE)
+    // =========================================================================
+    closedBookCover.addEventListener("click", openLedgerCover);
+    closedBookCover.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " " || e.key === "ArrowRight") {
+        e.preventDefault();
+        openLedgerCover();
+      }
+    });
+
+    leftClickTarget.addEventListener("click", () => {
+      if (currentScale > 1.05 || hasDraggedBeyondThreshold) return;
+      turnToSpread(currentSpreadIndex - 1);
+    });
+
+    rightClickTarget.addEventListener("click", () => {
+      if (currentScale > 1.05 || hasDraggedBeyondThreshold) return;
+      turnToSpread(currentSpreadIndex + 1);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && currentScale > 1.05) {
+        resetBookZoom(true);
+        return;
+      }
+      if (!isCoverOpen) {
+        if (e.key === "ArrowRight" || e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openLedgerCover();
+        }
+        return;
+      }
+      if (e.key === "ArrowRight") turnToSpread(currentSpreadIndex + 1);
+      if (e.key === "ArrowLeft") turnToSpread(currentSpreadIndex - 1);
+    });
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    viewportStage.addEventListener("touchstart", (e) => {
+      // Ignore gestures starting on top floating control pills
+      if (e.target.closest("#fullscreenBtn, #resetZoomBtn, #soundToggleBtn")) return;
+
+      if (e.touches.length === 2) {
+        // Begin Two-Finger Pinch-to-Zoom
+        isPinching = true;
+        isPanning = false;
+        bookZoomWrapper.classList.remove("zoom-smooth");
+
+        pinchStartDist = getTouchDistance(e.touches[0], e.touches[1]);
+        pinchStartScale = currentScale;
+        const mid = getTouchMidpoint(e.touches[0], e.touches[1]);
+        pinchStartMidX = mid.x;
+        pinchStartMidY = mid.y;
+        pinchStartTx = translateX;
+        pinchStartTy = translateY;
+      } else if (e.touches.length === 1 && !isPinching) {
+        const touch = e.touches[0];
+        touchStartX = touch.clientX;
+        touchStartY = touch.clientY;
+        hasDraggedBeyondThreshold = false;
+
+        if (currentScale > 1.05) {
+          isPanning = true;
+          panStartX = touch.clientX;
+          panStartY = touch.clientY;
+          panStartTx = translateX;
+          panStartTy = translateY;
+          bookZoomWrapper.classList.remove("zoom-smooth");
+        }
+      }
+    }, { passive: true });
+
+    viewportStage.addEventListener("touchmove", (e) => {
+      if (isPinching && e.touches.length === 2) {
+        e.preventDefault();
+        const dist = getTouchDistance(e.touches[0], e.touches[1]);
+        const mid = getTouchMidpoint(e.touches[0], e.touches[1]);
+
+        const rawScale = pinchStartScale * (dist / (pinchStartDist || 1));
+        const nextScale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, rawScale));
+
+        const rect = viewportStage.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+
+        const focalX = pinchStartMidX - centerX;
+        const focalY = pinchStartMidY - centerY;
+        const ratio = nextScale / pinchStartScale;
+
+        translateX = focalX - (focalX - pinchStartTx) * ratio + (mid.x - pinchStartMidX);
+        translateY = focalY - (focalY - pinchStartTy) * ratio + (mid.y - pinchStartMidY);
+        currentScale = nextScale;
+        applyZoomTransform(false);
+      } else if (isPanning && e.touches.length === 1 && currentScale > 1.05) {
+        e.preventDefault();
+        const dx = e.touches[0].clientX - panStartX;
+        const dy = e.touches[0].clientY - panStartY;
+        if (Math.hypot(dx, dy) > 6) {
+          hasDraggedBeyondThreshold = true;
+        }
+        translateX = panStartTx + dx;
+        translateY = panStartTy + dy;
+        applyZoomTransform(false);
+      }
+    }, { passive: false });
+
+    viewportStage.addEventListener("touchend", (e) => {
+      if (e.target.closest("#fullscreenBtn, #resetZoomBtn, #soundToggleBtn")) return;
+
+      if (isPinching) {
+        if (e.touches.length < 2) {
+          isPinching = false;
+          if (currentScale <= 1.05) {
+            resetBookZoom(true);
+          } else {
+            applyZoomTransform(true);
+          }
+        }
+        return;
+      }
+
+      if (e.changedTouches.length !== 1) return;
+      const touch = e.changedTouches[0];
+      const dx = touch.clientX - touchStartX;
+      const dy = touch.clientY - touchStartY;
+      const movedDist = Math.hypot(dx, dy);
+
+      if (isPanning) {
+        isPanning = false;
+        applyZoomTransform(true);
+      }
+
+      // Check Double-Tap to Zoom (when open book is displayed and tap didn't drag)
+      if (isCoverOpen && movedDist < 14) {
+        const now = Date.now();
+        const dt = now - lastTapTime;
+        const tapDist = Math.hypot(touch.clientX - lastTapX, touch.clientY - lastTapY);
+
+        if (dt > 0 && dt < 310 && tapDist < 34) {
+          e.preventDefault();
+          lastTapTime = 0;
+          if (currentScale > 1.05) {
+            resetBookZoom(true);
+          } else {
+            zoomAroundPoint(DOUBLE_TAP_SCALE, touch.clientX, touch.clientY, true);
+          }
+          return;
+        }
+        lastTapTime = now;
+        lastTapX = touch.clientX;
+        lastTapY = touch.clientY;
+      }
+
+      // Only allow horizontal swipe page-flipping when NOT zoomed in (scale <= 1.05)
+      if (currentScale <= 1.05 && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+        if (!isCoverOpen) {
+          if (dx < 0) openLedgerCover();
+        } else {
+          if (dx < 0) turnToSpread(currentSpreadIndex + 1);
+          else turnToSpread(currentSpreadIndex - 1);
+        }
+      }
+    }, { passive: false });
+
+    // Re-clamp zoom bounds if device rotates or resizes
+    window.addEventListener("resize", () => {
+      if (currentScale > 1.05) {
+        applyZoomTransform(false);
+      }
+    });
+  </script>
+</body>
+</html>

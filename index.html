@@ -4,6 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
   <title>The House Apothecary &amp; Evening Bar Ledger</title>
+  <meta name="theme-color" content="#170c09" />
+  <meta name="description" content="The House Apothecary &amp; Evening Bar Ledger — A Private Compendium of 30 Classic Twists &amp; Botanical House Libations." />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Bar Ledger" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=EB+Garamond:ital,wght@0,500;0,600;1,400;1,600&display=swap" rel="stylesheet" />
@@ -205,6 +215,82 @@
       transform: scale(0.96);
     }
 
+    #fullscreenBtn.standalone-hidden {
+      display: none;
+    }
+
+    #installAppBtn {
+      position: fixed;
+      top: max(8px, calc(env(safe-area-inset-top, 0px) + 6px));
+      left: max(10px, calc(env(safe-area-inset-left, 0px) + 8px));
+      z-index: 80;
+      background: linear-gradient(180deg, #351d14 0%, #1b0d09 100%);
+      border: 1.5px solid rgba(223, 186, 107, 0.68);
+      color: var(--brass-bright);
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(9px, 1.2vh, 11.5px);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      gap: 5px;
+      box-shadow:
+        0 4px 14px rgba(0, 0, 0, 0.82),
+        inset 0 1px 1px rgba(255, 232, 180, 0.24);
+      transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    #installAppBtn.visible {
+      display: inline-flex;
+      animation: installPillGlow 3.2s ease-in-out infinite;
+    }
+
+    @keyframes installPillGlow {
+      0%, 100% {
+        border-color: rgba(223, 186, 107, 0.72);
+        box-shadow:
+          0 4px 14px rgba(0, 0, 0, 0.82),
+          0 0 0 0 rgba(223, 186, 107, 0.0),
+          inset 0 1px 1px rgba(255, 232, 180, 0.24);
+      }
+      50% {
+        border-color: rgba(245, 220, 155, 0.96);
+        box-shadow:
+          0 4px 16px rgba(0, 0, 0, 0.86),
+          0 0 12px 1px rgba(223, 186, 107, 0.34),
+          inset 0 1px 2px rgba(255, 236, 190, 0.34);
+      }
+    }
+
+    #installAppBtn:hover {
+      border-color: #f5dc9b;
+      transform: translateY(-1px);
+      animation: none;
+    }
+
+    #installAppBtn:active {
+      transform: scale(0.96);
+    }
+
+    .install-label-full { display: inline; }
+    .install-label-mid { display: none; }
+    .install-label-short { display: none; }
+
+    @media (max-width: 959px) and (min-width: 720px) {
+      .install-label-full { display: none; }
+      .install-label-mid { display: inline; }
+      .install-label-short { display: none; }
+    }
+
+    @media (max-width: 719px) {
+      .install-label-full { display: none; }
+      .install-label-mid { display: none; }
+      .install-label-short { display: inline; }
+    }
+
     #resetZoomBtn {
       position: fixed;
       top: max(8px, calc(env(safe-area-inset-top, 0px) + 6px));
@@ -243,7 +329,7 @@
       bottom: max(14px, calc(env(safe-area-inset-bottom, 0px) + 12px));
       left: 50%;
       transform: translateX(-50%) translateY(130%);
-      z-index: 95;
+      z-index: 110;
       width: min(92vw, 460px);
       background:
         radial-gradient(circle at 0% 0%, rgba(181, 141, 61, 0.16), transparent 45%),
@@ -279,6 +365,148 @@
       background: rgba(118, 31, 28, 0.08);
       color: var(--crimson);
       font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* Proactive Vintage Parchment Home-Screen Install Promotion Banner */
+    #installPromoBanner {
+      position: fixed;
+      bottom: max(12px, calc(env(safe-area-inset-bottom, 0px) + 10px));
+      left: 50%;
+      transform: translateX(-50%) translateY(135%);
+      z-index: 115;
+      width: min(94vw, 520px);
+      background:
+        radial-gradient(circle at 0% 0%, rgba(181, 141, 61, 0.18), transparent 48%),
+        linear-gradient(180deg, #f8f1e2 0%, #eadbc0 100%);
+      border: 2px solid var(--crimson);
+      box-shadow:
+        0 16px 40px rgba(0, 0, 0, 0.9),
+        inset 0 0 0 2px rgba(181, 141, 61, 0.5);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--espresso);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.36s cubic-bezier(0.22, 0.85, 0.28, 1), opacity 0.28s ease;
+    }
+
+    #installPromoBanner.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .install-promo-icon {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(181, 141, 61, 0.78);
+      box-shadow: 0 3px 10px rgba(33, 21, 14, 0.42);
+      display: block;
+    }
+
+    .install-promo-copy {
+      flex: 1;
+      min-width: 0;
+      text-align: left;
+    }
+
+    .install-promo-eyebrow {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      line-height: 1.2;
+      margin-bottom: 1px;
+    }
+
+    .install-promo-title {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--espresso);
+      line-height: 1.2;
+      margin-bottom: 2px;
+    }
+
+    .install-promo-body {
+      font-family: 'EB Garamond', 'Cormorant Garamond', Georgia, serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: #3d2616;
+      line-height: 1.28;
+    }
+
+    .install-promo-body strong {
+      font-weight: 700;
+      color: var(--espresso);
+    }
+
+    .inline-share-icon {
+      display: inline-block;
+      width: 13px;
+      height: 13px;
+      vertical-align: -2px;
+      margin: 0 1px;
+      color: var(--crimson);
+    }
+
+    .install-promo-actions {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .install-promo-cta {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(223, 186, 107, 0.85);
+      background: linear-gradient(180deg, #7a211e 0%, #4d1210 100%);
+      color: #f9efdc;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(33, 21, 14, 0.45);
+      transition: transform 0.16s ease, border-color 0.18s ease;
+    }
+
+    .install-promo-cta.visible {
+      display: inline-flex;
+    }
+
+    .install-promo-cta:active {
+      transform: scale(0.96);
+    }
+
+    .install-promo-close {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(118, 31, 28, 0.42);
+      background: rgba(118, 31, 28, 0.08);
+      color: var(--crimson);
+      font-size: 13px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
@@ -1063,7 +1291,7 @@
       font-size: 16px;
       color: #e6d5b8;
       line-height: 1.35;
-      margin: 0 0 20px 0;
+      margin: 0 0 14px 0;
     }
 
     .portrait-dismiss-btn {
@@ -1082,6 +1310,44 @@
 
     .portrait-dismiss-btn:hover {
       background: rgba(223, 186, 107, 0.15);
+    }
+
+    .portrait-install-btn {
+      display: none;
+      padding: 9px 18px;
+      margin: 0;
+      background: linear-gradient(180deg, #7a211e 0%, #4d1210 100%);
+      border: 1.5px solid rgba(223, 186, 107, 0.85);
+      color: #f9efdc;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(255, 224, 166, 0.25);
+    }
+
+    .portrait-install-btn:hover {
+      background: linear-gradient(180deg, #8b2824 0%, #5a1613 100%);
+      border-color: #f5dc9b;
+    }
+
+    .portrait-install-btn.visible {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .portrait-install-sub {
+      display: none;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 12.5px;
+      color: #d8c29d;
+      margin: 6px 0 14px 0;
+      line-height: 1.2;
+    }
+
+    .portrait-install-sub.visible {
+      display: block;
     }
 
     .cover-top {
@@ -1265,6 +1531,40 @@
         font-size: 8.5px;
         padding: 2px 6px;
         opacity: 0.88;
+      }
+
+      #installAppBtn {
+        top: 3px;
+        left: 5px;
+        font-size: 8.5px;
+        padding: 2px 7px;
+        opacity: 0.94;
+      }
+
+      #installPromoBanner {
+        bottom: 6px;
+        padding: 7px 10px;
+        gap: 9px;
+        width: min(92vw, 560px);
+      }
+
+      .install-promo-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+      }
+
+      .install-promo-eyebrow {
+        font-size: 8.5px;
+      }
+
+      .install-promo-title {
+        font-size: 11.5px;
+      }
+
+      .install-promo-body {
+        font-size: 12px;
+        line-height: 1.24;
       }
 
       #resetZoomBtn {
@@ -1621,6 +1921,18 @@
         </p>
 
         <button
+          id="portraitInstallBtn"
+          type="button"
+          class="portrait-dismiss-btn portrait-install-btn"
+        >
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 2.5v7.5M5 7.5L8 10.5L11 7.5M3 13h10" />
+          </svg>
+          <span>Add to Home Screen</span>
+        </button>
+        <span id="portraitInstallSub" class="portrait-install-sub">Full-screen bar mode &amp; works offline</span>
+
+        <button
           id="dismissPortraitBtn"
           type="button"
           class="portrait-dismiss-btn"
@@ -1632,6 +1944,16 @@
   </div>
 
   <div id="viewportStage">
+
+    <!-- Top-Left Vintage Brass Install App Pill (Cover only, hidden once installed) -->
+    <button id="installAppBtn" type="button" aria-label="Add Bar Ledger to Home Screen">
+      <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M8 2.5v7.5M5 7.5L8 10.5L11 7.5M3 13h10" />
+      </svg>
+      <span class="install-label-full">Add to Home Screen</span>
+      <span class="install-label-mid">Add to Home</span>
+      <span class="install-label-short">Install App</span>
+    </button>
 
     <!-- Top-Left Zoom Reset Pill (Appears when zoomed in > 1.05x) -->
     <button id="resetZoomBtn" type="button" aria-label="Reset Zoom to 1x">
@@ -1773,11 +2095,25 @@
   <!-- Vintage Parchment Toast for iOS Safari Full-Screen Instructions -->
   <div id="iosFullscreenToast" role="status" aria-live="polite">
     <p class="toast-copy">
-      <strong class="toast-heading">iPhone Full-Screen Tip</strong>
-      On iPhone: Tap <strong>Share (&uarr;)</strong> &rarr; <strong>&lsquo;Add to Home Screen&rsquo;</strong> for true full-screen mode.
+      <strong class="toast-heading">Install on iPhone</strong>
+      In Safari: Tap <strong>Share (&uarr;)</strong> &rarr; <strong>&lsquo;Add to Home Screen&rsquo;</strong> for full-screen app mode &amp; offline access.
     </p>
     <button id="closeToastBtn" type="button" aria-label="Dismiss tip">&times;</button>
   </div>
+
+  <!-- Proactive Vintage Parchment Home-Screen Install Promotion Banner -->
+  <aside id="installPromoBanner" role="region" aria-label="Add Bar Ledger to Home Screen" aria-hidden="true">
+    <img src="./icons/icon-192.png" class="install-promo-icon" width="44" height="44" alt="" />
+    <div class="install-promo-copy">
+      <div class="install-promo-eyebrow">Add to Home Screen</div>
+      <div class="install-promo-title">Install Bar Ledger App</div>
+      <div id="installPromoBody" class="install-promo-body"></div>
+    </div>
+    <div class="install-promo-actions">
+      <button id="installPromoCta" type="button" class="install-promo-cta">Install</button>
+      <button id="dismissInstallPromoBtn" type="button" class="install-promo-close" aria-label="Dismiss install prompt">&times;</button>
+    </div>
+  </aside>
 
   <script>
     // =========================================================================
@@ -2404,6 +2740,13 @@
     const resetZoomBtn = document.getElementById("resetZoomBtn");
     const iosFullscreenToast = document.getElementById("iosFullscreenToast");
     const closeToastBtn = document.getElementById("closeToastBtn");
+    const installAppBtn = document.getElementById("installAppBtn");
+    const portraitInstallBtn = document.getElementById("portraitInstallBtn");
+    const portraitInstallSub = document.getElementById("portraitInstallSub");
+    const installPromoBanner = document.getElementById("installPromoBanner");
+    const installPromoBody = document.getElementById("installPromoBody");
+    const installPromoCta = document.getElementById("installPromoCta");
+    const dismissInstallPromoBtn = document.getElementById("dismissInstallPromoBtn");
 
     // =========================================================================
     // 4. WEB AUDIO SYNTHESIZED PARCHMENT RUSTLE SOUND
@@ -2577,6 +2920,7 @@
     }
 
     function showIosFullscreenToast() {
+      hideInstallPromo(false);
       iosFullscreenToast.classList.add("show");
       if (toastTimer) clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
@@ -2789,6 +3133,8 @@
         requestBookFullscreen(true);
       }
 
+      installAppBtn.classList.remove("visible");
+      hideInstallPromo(false);
       closedBookCover.classList.add("cover-opening-anim");
 
       closedBookCover.addEventListener("animationend", () => {
@@ -2823,6 +3169,7 @@
       closedBookCover.addEventListener("animationend", () => {
         closedBookCover.classList.remove("cover-closing-anim");
         isFlipping = false;
+        updatePwaUI();
       }, { once: true });
     }
 
@@ -2919,7 +3266,7 @@
 
     viewportStage.addEventListener("touchstart", (e) => {
       // Ignore gestures starting on top floating control pills
-      if (e.target.closest("#fullscreenBtn, #resetZoomBtn, #soundToggleBtn")) return;
+      if (e.target.closest("#fullscreenBtn, #resetZoomBtn, #soundToggleBtn, #installAppBtn, #installPromoBanner")) return;
 
       if (e.touches.length === 2) {
         // Begin Two-Finger Pinch-to-Zoom
@@ -2986,7 +3333,7 @@
     }, { passive: false });
 
     viewportStage.addEventListener("touchend", (e) => {
-      if (e.target.closest("#fullscreenBtn, #resetZoomBtn, #soundToggleBtn")) return;
+      if (e.target.closest("#fullscreenBtn, #resetZoomBtn, #soundToggleBtn, #installAppBtn, #installPromoBanner")) return;
 
       if (isPinching) {
         if (e.touches.length < 2) {
@@ -3049,6 +3396,199 @@
         applyZoomTransform(false);
       }
     });
+
+    // =========================================================================
+    // 8. PROGRESSIVE WEB APP (INSTALL PROMPT, STANDALONE UI & SERVICE WORKER)
+    // =========================================================================
+    let deferredInstallPrompt = null;
+    const APP_INSTALLED_STORAGE_KEY = "barLedgerAppInstalled";
+    let dismissedThisVisit = false;
+    let detectedInstalledViaApi = false;
+    const SHARE_SVG_ICON = `<svg class="inline-share-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10.5V2.2M5.3 4.9L8 2.2l2.7 2.7"/><path d="M3.5 7.5v5.3a1 1 0 001 1h7a1 1 0 001-1V7.5"/></svg>`;
+    const PLUS_BOX_SVG_ICON = `<svg class="inline-share-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.2" y="2.2" width="11.6" height="11.6" rx="2.4"/><path d="M8 5v6M5 8h6"/></svg>`;
+
+    function isStandaloneApp() {
+      return (
+        window.matchMedia("(display-mode: standalone)").matches ||
+        window.matchMedia("(display-mode: fullscreen)").matches ||
+        window.navigator.standalone === true
+      );
+    }
+
+    function isMarkedInstalled() {
+      try {
+        return window.localStorage.getItem(APP_INSTALLED_STORAGE_KEY) === "1";
+      } catch (err) {
+        return false;
+      }
+    }
+
+    function markAppInstalled() {
+      try {
+        window.localStorage.setItem(APP_INSTALLED_STORAGE_KEY, "1");
+      } catch (err) {}
+    }
+
+    function clearAppInstalled() {
+      detectedInstalledViaApi = false;
+      try {
+        window.localStorage.removeItem(APP_INSTALLED_STORAGE_KEY);
+      } catch (err) {}
+    }
+
+    function hasDownloadedApp() {
+      return isStandaloneApp() || detectedInstalledViaApi || isMarkedInstalled();
+    }
+
+    async function checkInstalledRelatedApps() {
+      if (typeof navigator.getInstalledRelatedApps !== "function") return;
+      try {
+        const apps = await navigator.getInstalledRelatedApps();
+        if (Array.isArray(apps) && apps.length > 0) {
+          detectedInstalledViaApi = true;
+          markAppInstalled();
+          updatePwaUI();
+        }
+      } catch (err) {}
+    }
+
+    function isIosDevice() {
+      return (
+        /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
+      );
+    }
+
+    function isIosNonSafari() {
+      return /CriOS|FxiOS|EdgiOS|OPiOS|DuckDuckGo/i.test(navigator.userAgent);
+    }
+
+    function isMobileDevice() {
+      return (
+        isIosDevice() ||
+        /Android|webOS|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
+        (window.matchMedia("(pointer: coarse)").matches && Math.min(window.innerWidth, window.innerHeight) <= 900)
+      );
+    }
+
+    function renderInstallPromoContent() {
+      if (deferredInstallPrompt !== null) {
+        installPromoCta.classList.add("visible");
+        installPromoBody.innerHTML = "One-tap full-screen bar ledger &mdash; works offline anytime.";
+      } else if (isIosDevice()) {
+        installPromoCta.classList.remove("visible");
+        if (!isIosNonSafari()) {
+          installPromoBody.innerHTML = `Tap <strong>Share</strong> ${SHARE_SVG_ICON}, then ${PLUS_BOX_SVG_ICON} <strong>&lsquo;Add to Home Screen&rsquo;</strong> for full-screen &amp; offline mode.`;
+        } else {
+          installPromoBody.innerHTML = `Tap <strong>Share</strong> ${SHARE_SVG_ICON} in the bar, then <strong>&lsquo;Add to Home Screen&rsquo;</strong> (or open in Safari).`;
+        }
+      } else {
+        installPromoCta.classList.remove("visible");
+        installPromoBody.innerHTML = `Open browser menu (<strong>&#8942;</strong>) &rarr; <strong>&lsquo;Add to Home screen&rsquo;</strong> or <strong>&lsquo;Install app&rsquo;</strong> for offline mode.`;
+      }
+    }
+
+    function hideInstallPromo(dismissForVisit = false) {
+      installPromoBanner.classList.remove("show");
+      installPromoBanner.setAttribute("aria-hidden", "true");
+      if (dismissForVisit) {
+        dismissedThisVisit = true;
+      }
+    }
+
+    function showInstallPromo(force = false) {
+      if (hasDownloadedApp()) return;
+      if (!force && (dismissedThisVisit || isCoverOpen)) return;
+      iosFullscreenToast.classList.remove("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      renderInstallPromoContent();
+      installPromoBanner.classList.add("show");
+      installPromoBanner.setAttribute("aria-hidden", "false");
+    }
+
+    function updatePwaUI() {
+      const standalone = isStandaloneApp();
+      if (standalone) {
+        markAppInstalled();
+      }
+      const installed = hasDownloadedApp();
+      fullscreenBtn.classList.toggle("standalone-hidden", standalone && !supportsNativeFullscreen());
+      const canPromoteInstall = !installed && (deferredInstallPrompt !== null || isMobileDevice());
+      installAppBtn.classList.toggle("visible", canPromoteInstall && !isCoverOpen);
+      portraitInstallBtn.classList.toggle("visible", canPromoteInstall);
+      portraitInstallSub.classList.toggle("visible", canPromoteInstall);
+      if (installed) {
+        hideInstallPromo(false);
+      } else if (installPromoBanner.classList.contains("show")) {
+        renderInstallPromoContent();
+      }
+    }
+
+    async function triggerInstallFlow(e) {
+      e.stopPropagation();
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        let choice = null;
+        try {
+          choice = await deferredInstallPrompt.userChoice;
+        } catch (err) {}
+        if (choice && choice.outcome === "accepted") {
+          markAppInstalled();
+          hideInstallPromo(false);
+        } else {
+          hideInstallPromo(true);
+        }
+        deferredInstallPrompt = null;
+        updatePwaUI();
+      } else {
+        showInstallPromo(true);
+      }
+    }
+
+    installAppBtn.addEventListener("click", triggerInstallFlow);
+    portraitInstallBtn.addEventListener("click", triggerInstallFlow);
+    installPromoCta.addEventListener("click", triggerInstallFlow);
+    dismissInstallPromoBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      hideInstallPromo(true);
+    });
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      clearAppInstalled();
+      deferredInstallPrompt = e;
+      updatePwaUI();
+      if (!dismissedThisVisit && !isCoverOpen) {
+        showInstallPromo(false);
+      }
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      markAppInstalled();
+      hideInstallPromo(false);
+      updatePwaUI();
+    });
+
+    const standaloneMedia = window.matchMedia("(display-mode: standalone)");
+    if (standaloneMedia.addEventListener) {
+      standaloneMedia.addEventListener("change", updatePwaUI);
+    } else if (standaloneMedia.addListener) {
+      standaloneMedia.addListener(updatePwaUI);
+    }
+
+    updatePwaUI();
+    checkInstalledRelatedApps();
+
+    if (!hasDownloadedApp() && (deferredInstallPrompt !== null || isMobileDevice())) {
+      setTimeout(() => showInstallPromo(false), 450);
+    }
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>

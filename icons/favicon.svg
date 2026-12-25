@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="The House Apothecary &amp; Evening Bar Ledger">
+  <defs>
+    <!-- Opaque dark mahogany bar backdrop with warm candlelit glow -->
+    <radialGradient id="barBg" cx="50%" cy="46%" r="72%" fx="50%" fy="42%">
+      <stop offset="0%" stop-color="#381a12" />
+      <stop offset="56%" stop-color="#1d0e0a" />
+      <stop offset="100%" stop-color="#0f0705" />
+    </radialGradient>
+    <radialGradient id="vignette" cx="50%" cy="50%" r="72%">
+      <stop offset="65%" stop-color="#000000" stop-opacity="0" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.46" />
+    </radialGradient>
+
+    <!-- Soft amber-crimson backlight behind bowl -->
+    <radialGradient id="bowlGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#d94e2e" stop-opacity="0.44" />
+      <stop offset="48%" stop-color="#8b201e" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#1d0e0a" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="baseReflection" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#d4a64a" stop-opacity="0.26" />
+      <stop offset="60%" stop-color="#8a5a20" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#0f0705" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffeab3" stop-opacity="0.72" />
+      <stop offset="50%" stop-color="#d4a64a" stop-opacity="0.20" />
+      <stop offset="100%" stop-color="#d4a64a" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Champagne-gold crystal outline (userSpaceOnUse so vertical stem renders cleanly) -->
+    <linearGradient id="goldStroke" gradientUnits="userSpaceOnUse" x1="108" y1="112" x2="404" y2="438">
+      <stop offset="0%" stop-color="#faebb8" />
+      <stop offset="46%" stop-color="#d4a64a" />
+      <stop offset="100%" stop-color="#9f7426" />
+    </linearGradient>
+    <linearGradient id="goldPick" gradientUnits="userSpaceOnUse" x1="176" y1="92" x2="270" y2="250">
+      <stop offset="0%" stop-color="#fff0c4" />
+      <stop offset="55%" stop-color="#d9ac50" />
+      <stop offset="100%" stop-color="#a17526" />
+    </linearGradient>
+    <linearGradient id="goldStar" gradientUnits="userSpaceOnUse" x1="130" y1="94" x2="178" y2="142">
+      <stop offset="0%" stop-color="#fff6d6" />
+      <stop offset="50%" stop-color="#e5c16d" />
+      <stop offset="100%" stop-color="#a97d2d" />
+    </linearGradient>
+
+    <!-- Glowing ruby-amber cocktail liquid -->
+    <linearGradient id="cocktailLiquid" gradientUnits="userSpaceOnUse" x1="160" y1="198" x2="344" y2="296">
+      <stop offset="0%" stop-color="#e05532" />
+      <stop offset="48%" stop-color="#a82422" />
+      <stop offset="100%" stop-color="#581012" />
+    </linearGradient>
+    <linearGradient id="liquidSurface" gradientUnits="userSpaceOnUse" x1="158" y1="202" x2="346" y2="202">
+      <stop offset="0%" stop-color="#ffd9a8" stop-opacity="0.95" />
+      <stop offset="32%" stop-color="#f7a372" stop-opacity="0.95" />
+      <stop offset="72%" stop-color="#d95432" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#f0b07a" stop-opacity="0.90" />
+    </linearGradient>
+    <linearGradient id="glassBodyTint" gradientUnits="userSpaceOnUse" x1="112" y1="154" x2="392" y2="298">
+      <stop offset="0%" stop-color="#fff4db" stop-opacity="0.16" />
+      <stop offset="35%" stop-color="#f5d59c" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#0f0705" stop-opacity="0.10" />
+    </linearGradient>
+
+    <!-- Citrus wheel garnish gradients -->
+    <radialGradient id="citrusFlesh" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f7b148" />
+      <stop offset="72%" stop-color="#d97828" />
+      <stop offset="100%" stop-color="#b54d18" />
+    </radialGradient>
+
+    <!-- Glossy garnet cherry -->
+    <radialGradient id="cherryGrad" cx="38%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#ff9985" />
+      <stop offset="28%" stop-color="#c91f28" />
+      <stop offset="76%" stop-color="#7c0e14" />
+      <stop offset="100%" stop-color="#450609" />
+    </radialGradient>
+
+    <!-- Subtle clip for inside of cocktail bowl -->
+    <clipPath id="bowlClip">
+      <path d="M116 156 L246 292 Q252 298 258 292 L388 156 Z" />
+    </clipPath>
+    <!-- Clip citrus wheel to hide lower-left quarter tucked into the rim -->
+    <clipPath id="citrusBackClip">
+      <path d="M315 65 H460 V225 H338 L374 156 Z" />
+    </clipPath>
+  </defs>
+
+  <!-- Opaque full-bleed dark mahogany bar background -->
+  <rect width="512" height="512" fill="url(#barBg)" />
+  <rect width="512" height="512" fill="url(#vignette)" />
+
+  <g id="barGlass" transform="translate(256, 256) scale(1.00) translate(-256, -256)">
+    <!-- Soft warm candlelight glows behind bowl & under base -->
+    <ellipse cx="252" cy="222" rx="164" ry="118" fill="url(#bowlGlow)" />
+    <ellipse cx="252" cy="436" rx="126" ry="26" fill="url(#baseReflection)" />
+
+    <!-- Citrus wheel garnish tucked onto right rim -->
+    <g transform="translate(384, 150)">
+      <!-- Rind -->
+      <circle cx="0" cy="0" r="46" fill="#f4cf74" stroke="#9f7426" stroke-width="2.5" />
+      <!-- Pith -->
+      <circle cx="0" cy="0" r="39.5" fill="#fff0cc" />
+      <!-- Flesh -->
+      <circle cx="0" cy="0" r="35" fill="url(#citrusFlesh)" />
+      <!-- Radial citrus segments -->
+      <g stroke="#fff0cc" stroke-width="3.2" stroke-linecap="round">
+        <line x1="0" y1="-35" x2="0" y2="35" />
+        <line x1="-35" y1="0" x2="35" y2="0" />
+        <line x1="-24.8" y1="-24.8" x2="24.8" y2="24.8" />
+        <line x1="24.8" y1="-24.8" x2="-24.8" y2="24.8" />
+      </g>
+      <circle cx="0" cy="0" r="5" fill="#fff0cc" />
+    </g>
+
+    <!-- Back rim of martini glass (behind liquid & pick) -->
+    <path d="M112 154 A140 16 0 0 1 392 154" fill="none" stroke="url(#goldStroke)" stroke-width="6.5" stroke-opacity="0.72" />
+
+    <!-- Subtle tinted interior glass bowl -->
+    <path d="M112 154 L245 294 Q252 301 259 294 L392 154 Z" fill="url(#glassBodyTint)" />
+
+    <!-- Lower portion of gold pick submerged inside bowl -->
+    <g clip-path="url(#bowlClip)">
+      <line x1="184" y1="90" x2="278" y2="262" stroke="url(#goldPick)" stroke-width="5.5" stroke-linecap="round" opacity="0.58" />
+    </g>
+
+    <!-- Glowing ruby-amber cocktail liquid -->
+    <path d="M158 202 L246 293 Q252 299 258 293 L346 202 Z" fill="url(#cocktailLiquid)" />
+    <!-- Bright liquid surface meniscus -->
+    <ellipse cx="252" cy="202" rx="94" ry="12" fill="url(#liquidSurface)" />
+    <!-- Subtle inner highlight ring on meniscus -->
+    <ellipse cx="252" cy="202" rx="84" ry="7.8" fill="none" stroke="#ffe8c2" stroke-width="1.8" stroke-opacity="0.55" />
+
+    <!-- Subtle effervescent bubbles inside ruby-amber liquid -->
+    <g fill="#ffe2b8" fill-opacity="0.45">
+      <circle cx="228" cy="242" r="3.4" />
+      <circle cx="272" cy="252" r="2.8" />
+      <circle cx="248" cy="268" r="2.2" />
+      <circle cx="288" cy="226" r="2.5" />
+      <circle cx="210" cy="222" r="2.0" />
+    </g>
+
+    <!-- Angled gold cocktail pick above surface & glossy garnet cherry -->
+    <line x1="184" y1="90" x2="245" y2="201" stroke="url(#goldPick)" stroke-width="6.5" stroke-linecap="round" />
+    <circle cx="184" cy="90" r="8.5" fill="url(#goldPick)" stroke="#7a5317" stroke-width="1.6" />
+    <circle cx="181.5" cy="87.5" r="2.6" fill="#fff7dc" />
+
+    <!-- Glossy garnet cocktail cherry resting on the liquid surface -->
+    <circle cx="236" cy="189" r="21" fill="url(#cherryGrad)" stroke="#4c090c" stroke-width="2" />
+    <ellipse cx="229" cy="181" rx="6.5" ry="4" transform="rotate(-32 229 181)" fill="#ffd8cf" fill-opacity="0.82" />
+    <circle cx="244" cy="196" r="2.5" fill="#ffb8a6" fill-opacity="0.45" />
+    <!-- Short pick tip exiting top-left of cherry -->
+    <line x1="205" y1="128" x2="227" y2="169" stroke="url(#goldPick)" stroke-width="6.2" stroke-linecap="round" />
+
+    <!-- Crisp crystal glass outline (cone + stem + wide elliptical base) -->
+    <g fill="none" stroke="url(#goldStroke)" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Tapered V-shaped bowl -->
+      <path d="M112 154 L244 294 Q252 302 260 294 L392 154" stroke-width="11" />
+      <!-- Front lip of rim ellipse -->
+      <path d="M112 154 A140 16 0 0 0 392 154" stroke-width="10.5" />
+      <!-- Slender stem -->
+      <line x1="252" y1="300" x2="252" y2="416" stroke-width="11.5" />
+      <!-- Wide elliptical base -->
+      <ellipse cx="252" cy="422" rx="88" ry="18" fill="#1d0e0a" fill-opacity="0.38" stroke-width="10.5" />
+      <path d="M180 419 Q252 406 324 419" stroke-width="2.5" stroke-opacity="0.45" />
+    </g>
+
+    <!-- Crisp crystal reflection highlights -->
+    <path d="M137 166 L229 264" fill="none" stroke="#fff6db" stroke-width="4.5" stroke-linecap="round" stroke-opacity="0.48" />
+    <line x1="248" y1="312" x2="248" y2="404" stroke="#fff6db" stroke-width="2.8" stroke-linecap="round" stroke-opacity="0.42" />
+    <path d="M128 160 Q188 171 268 169" fill="none" stroke="#fff6db" stroke-width="2.4" stroke-linecap="round" stroke-opacity="0.45" />
+
+    <!-- Delicate 4-point House Gold Star sparkle near upper-left rim -->
+    <circle cx="144" cy="112" r="24" fill="url(#starGlow)" />
+    <path d="M144 88 L149.2 106.8 L168 112 L149.2 117.2 L144 136 L138.8 117.2 L120 112 L138.8 106.8 Z" fill="url(#goldStar)" />
+  </g>
+</svg>

@@ -4,6 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
   <title>The House Apothecary &amp; Evening Bar Ledger</title>
+  <meta name="theme-color" content="#170c09" />
+  <meta name="description" content="The House Apothecary &amp; Evening Bar Ledger — A Private Compendium of 30 Classic Twists &amp; Botanical House Libations." />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Bar Ledger" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=EB+Garamond:ital,wght@0,500;0,600;1,400;1,600&display=swap" rel="stylesheet" />
@@ -205,6 +215,47 @@
       transform: scale(0.96);
     }
 
+    #fullscreenBtn.standalone-hidden {
+      display: none;
+    }
+
+    #installAppBtn {
+      position: fixed;
+      top: max(8px, calc(env(safe-area-inset-top, 0px) + 6px));
+      left: max(10px, calc(env(safe-area-inset-left, 0px) + 8px));
+      z-index: 80;
+      background: linear-gradient(180deg, #351d14 0%, #1b0d09 100%);
+      border: 1.5px solid rgba(223, 186, 107, 0.68);
+      color: var(--brass-bright);
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(9px, 1.2vh, 11.5px);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      gap: 5px;
+      box-shadow:
+        0 4px 14px rgba(0, 0, 0, 0.82),
+        inset 0 1px 1px rgba(255, 232, 180, 0.24);
+      transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    #installAppBtn.visible {
+      display: inline-flex;
+    }
+
+    #installAppBtn:hover {
+      border-color: #f5dc9b;
+      transform: translateY(-1px);
+    }
+
+    #installAppBtn:active {
+      transform: scale(0.96);
+    }
+
     #resetZoomBtn {
       position: fixed;
       top: max(8px, calc(env(safe-area-inset-top, 0px) + 6px));
@@ -243,7 +294,7 @@
       bottom: max(14px, calc(env(safe-area-inset-bottom, 0px) + 12px));
       left: 50%;
       transform: translateX(-50%) translateY(130%);
-      z-index: 95;
+      z-index: 110;
       width: min(92vw, 460px);
       background:
         radial-gradient(circle at 0% 0%, rgba(181, 141, 61, 0.16), transparent 45%),
@@ -1084,6 +1135,19 @@
       background: rgba(223, 186, 107, 0.15);
     }
 
+    .portrait-install-btn {
+      margin-top: 10px;
+      display: none;
+      background: rgba(223, 186, 107, 0.14);
+      border-color: rgba(223, 186, 107, 0.72);
+    }
+
+    .portrait-install-btn.visible {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
     .cover-top {
       width: 100%;
     }
@@ -1265,6 +1329,14 @@
         font-size: 8.5px;
         padding: 2px 6px;
         opacity: 0.88;
+      }
+
+      #installAppBtn {
+        top: 3px;
+        left: 5px;
+        font-size: 8.5px;
+        padding: 2px 7px;
+        opacity: 0.92;
       }
 
       #resetZoomBtn {
@@ -1627,11 +1699,27 @@
         >
           View Anyway
         </button>
+
+        <button
+          id="portraitInstallBtn"
+          type="button"
+          class="portrait-dismiss-btn portrait-install-btn"
+        >
+          <span>Install on Phone</span>
+        </button>
       </div>
     </div>
   </div>
 
   <div id="viewportStage">
+
+    <!-- Top-Left Vintage Brass Install App Pill (Cover only, hidden once installed) -->
+    <button id="installAppBtn" type="button" aria-label="Install Bar Ledger App on Phone">
+      <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M8 2.5v7.5M5 7.5L8 10.5L11 7.5M3 13h10" />
+      </svg>
+      <span>Install App</span>
+    </button>
 
     <!-- Top-Left Zoom Reset Pill (Appears when zoomed in > 1.05x) -->
     <button id="resetZoomBtn" type="button" aria-label="Reset Zoom to 1x">
@@ -1773,8 +1861,8 @@
   <!-- Vintage Parchment Toast for iOS Safari Full-Screen Instructions -->
   <div id="iosFullscreenToast" role="status" aria-live="polite">
     <p class="toast-copy">
-      <strong class="toast-heading">iPhone Full-Screen Tip</strong>
-      On iPhone: Tap <strong>Share (&uarr;)</strong> &rarr; <strong>&lsquo;Add to Home Screen&rsquo;</strong> for true full-screen mode.
+      <strong class="toast-heading">Install on iPhone</strong>
+      In Safari: Tap <strong>Share (&uarr;)</strong> &rarr; <strong>&lsquo;Add to Home Screen&rsquo;</strong> for full-screen app mode &amp; offline access.
     </p>
     <button id="closeToastBtn" type="button" aria-label="Dismiss tip">&times;</button>
   </div>
@@ -2404,6 +2492,8 @@
     const resetZoomBtn = document.getElementById("resetZoomBtn");
     const iosFullscreenToast = document.getElementById("iosFullscreenToast");
     const closeToastBtn = document.getElementById("closeToastBtn");
+    const installAppBtn = document.getElementById("installAppBtn");
+    const portraitInstallBtn = document.getElementById("portraitInstallBtn");
 
     // =========================================================================
     // 4. WEB AUDIO SYNTHESIZED PARCHMENT RUSTLE SOUND
@@ -2789,6 +2879,7 @@
         requestBookFullscreen(true);
       }
 
+      installAppBtn.classList.remove("visible");
       closedBookCover.classList.add("cover-opening-anim");
 
       closedBookCover.addEventListener("animationend", () => {
@@ -2823,6 +2914,7 @@
       closedBookCover.addEventListener("animationend", () => {
         closedBookCover.classList.remove("cover-closing-anim");
         isFlipping = false;
+        updatePwaUI();
       }, { once: true });
     }
 
@@ -2919,7 +3011,7 @@
 
     viewportStage.addEventListener("touchstart", (e) => {
       // Ignore gestures starting on top floating control pills
-      if (e.target.closest("#fullscreenBtn, #resetZoomBtn, #soundToggleBtn")) return;
+      if (e.target.closest("#fullscreenBtn, #resetZoomBtn, #soundToggleBtn, #installAppBtn")) return;
 
       if (e.touches.length === 2) {
         // Begin Two-Finger Pinch-to-Zoom
@@ -2986,7 +3078,7 @@
     }, { passive: false });
 
     viewportStage.addEventListener("touchend", (e) => {
-      if (e.target.closest("#fullscreenBtn, #resetZoomBtn, #soundToggleBtn")) return;
+      if (e.target.closest("#fullscreenBtn, #resetZoomBtn, #soundToggleBtn, #installAppBtn")) return;
 
       if (isPinching) {
         if (e.touches.length < 2) {
@@ -3049,6 +3141,77 @@
         applyZoomTransform(false);
       }
     });
+
+    // =========================================================================
+    // 8. PROGRESSIVE WEB APP (INSTALL PROMPT, STANDALONE UI & SERVICE WORKER)
+    // =========================================================================
+    let deferredInstallPrompt = null;
+
+    function isStandaloneApp() {
+      return (
+        window.matchMedia("(display-mode: standalone)").matches ||
+        window.matchMedia("(display-mode: fullscreen)").matches ||
+        window.navigator.standalone === true
+      );
+    }
+
+    function isIosDevice() {
+      return (
+        /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
+      );
+    }
+
+    function updatePwaUI() {
+      const standalone = isStandaloneApp();
+      fullscreenBtn.classList.toggle("standalone-hidden", standalone && !supportsNativeFullscreen());
+      const canInstall = !standalone && (deferredInstallPrompt !== null || isIosDevice());
+      installAppBtn.classList.toggle("visible", canInstall && !isCoverOpen);
+      portraitInstallBtn.classList.toggle("visible", canInstall);
+    }
+
+    async function triggerInstallFlow(e) {
+      e.stopPropagation();
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        try {
+          await deferredInstallPrompt.userChoice;
+        } catch (err) {}
+        deferredInstallPrompt = null;
+        updatePwaUI();
+      } else if (isIosDevice()) {
+        showIosFullscreenToast();
+      }
+    }
+
+    installAppBtn.addEventListener("click", triggerInstallFlow);
+    portraitInstallBtn.addEventListener("click", triggerInstallFlow);
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      updatePwaUI();
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      updatePwaUI();
+    });
+
+    const standaloneMedia = window.matchMedia("(display-mode: standalone)");
+    if (standaloneMedia.addEventListener) {
+      standaloneMedia.addEventListener("change", updatePwaUI);
+    } else if (standaloneMedia.addListener) {
+      standaloneMedia.addListener(updatePwaUI);
+    }
+
+    updatePwaUI();
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>

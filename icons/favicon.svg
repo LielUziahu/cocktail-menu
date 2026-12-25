@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="The House Apothecary &amp; Evening Bar Ledger">
+  <defs>
+    <radialGradient id="leatherBg" cx="50%" cy="44%" r="72%" fx="50%" fy="40%">
+      <stop offset="0%" stop-color="#351b14" />
+      <stop offset="56%" stop-color="#1d0e0a" />
+      <stop offset="100%" stop-color="#110705" />
+    </radialGradient>
+    <radialGradient id="crimsonGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8b2621" stop-opacity="0.52" />
+      <stop offset="52%" stop-color="#5e1714" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#1d0e0a" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffe7a8" stop-opacity="0.65" />
+      <stop offset="45%" stop-color="#d4a64c" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#d4a64c" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="goldStroke" gradientUnits="userSpaceOnUse" x1="8" y1="8" x2="112" y2="112">
+      <stop offset="0%" stop-color="#f2d68d" />
+      <stop offset="48%" stop-color="#c99d49" />
+      <stop offset="100%" stop-color="#9a7026" />
+    </linearGradient>
+    <linearGradient id="goldStar" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#fff0c2" />
+      <stop offset="50%" stop-color="#dfba6b" />
+      <stop offset="100%" stop-color="#a87c2d" />
+    </linearGradient>
+    <linearGradient id="coupeLiquid" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9e2f29" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#4e1210" stop-opacity="0.72" />
+    </linearGradient>
+    <radialGradient id="vignette" cx="50%" cy="50%" r="70%">
+      <stop offset="68%" stop-color="#000000" stop-opacity="0" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.42" />
+    </radialGradient>
+  </defs>
+
+  <!-- Opaque dark oxblood-mahogany leather backdrop -->
+  <rect width="512" height="512" fill="url(#leatherBg)" />
+  <rect width="512" height="512" fill="url(#vignette)" />
+
+  <!-- Centered circular gold medallion (~82% diameter) -->
+  <g transform="translate(256, 256) scale(4.02) translate(-60, -60)">
+    <!-- Soft ambient crimson & star glows -->
+    <circle cx="60" cy="54" r="34" fill="url(#crimsonGlow)" />
+    <circle cx="60" cy="32" r="14" fill="url(#starGlow)" />
+
+    <!-- Double-ring antique gold medallion -->
+    <circle cx="60" cy="60" r="52" fill="none" stroke="url(#goldStroke)" stroke-width="2.1" stroke-opacity="0.92" />
+    <circle cx="60" cy="60" r="46.5" fill="none" stroke="url(#goldStroke)" stroke-width="1.25" stroke-dasharray="2.6 2.4" stroke-opacity="0.88" />
+
+    <!-- Botanical laurel sprigs (left & right) -->
+    <g fill="none" stroke="url(#goldStroke)" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M36 92 C22 78 20 52 34 32" stroke-width="1.65" />
+      <path d="M27 74 C21 72 19 66 23 63 C27 65 28 70 27 74 Z" stroke-width="1.45" fill="#c99d49" fill-opacity="0.16" />
+      <path d="M25 58 C18 55 18 48 22 45 C26 48 27 54 25 58 Z" stroke-width="1.45" fill="#c99d49" fill-opacity="0.16" />
+      <path d="M29 43 C24 39 25 32 30 30 C33 34 33 39 29 43 Z" stroke-width="1.45" fill="#c99d49" fill-opacity="0.16" />
+
+      <path d="M84 92 C98 78 100 52 86 32" stroke-width="1.65" />
+      <path d="M93 74 C99 72 101 66 97 63 C93 65 92 70 93 74 Z" stroke-width="1.45" fill="#c99d49" fill-opacity="0.16" />
+      <path d="M95 58 C102 55 102 48 98 45 C94 48 93 54 95 58 Z" stroke-width="1.45" fill="#c99d49" fill-opacity="0.16" />
+      <path d="M91 43 C96 39 95 32 90 30 C87 34 87 39 91 43 Z" stroke-width="1.45" fill="#c99d49" fill-opacity="0.16" />
+    </g>
+
+    <!-- Stemmed coupe glass with subtle crimson fill & liquid meniscus -->
+    <path d="M41.5 46 Q60 48.2 78.5 46 C77 56.5 68.5 62 60 62 C51.5 62 43 56.5 41.5 46 Z" fill="url(#coupeLiquid)" />
+    <g fill="none" stroke="url(#goldStroke)" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M40 42 H80 C79 56 69 62 60 62 C51 62 41 56 40 42 Z" stroke-width="2.05" />
+      <path d="M42.5 46 Q60 48.2 77.5 46" stroke-dasharray="2.1 1.9" stroke-width="1.3" stroke-opacity="0.95" />
+      <line x1="60" y1="62" x2="60" y2="85" stroke-width="2.05" />
+      <path d="M44 87 Q60 82.8 76 87" stroke-width="2.05" />
+    </g>
+
+    <!-- Glowing 4-point antique gold star above rim -->
+    <path d="M60 23.5 L62.2 29.8 L68.5 32 L62.2 34.2 L60 40.5 L57.8 34.2 L51.5 32 L57.8 29.8 Z" fill="url(#goldStar)" />
+  </g>
+</svg>

@@ -43,5 +43,12 @@
       "url": "./index_full.html",
       "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
+  ],
+  "prefer_related_applications": false,
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://lieluziahu.github.io/cocktail-menu/manifest.webmanifest"
+    }
   ]
 }

@@ -3401,8 +3401,9 @@
     // 8. PROGRESSIVE WEB APP (INSTALL PROMPT, STANDALONE UI & SERVICE WORKER)
     // =========================================================================
     let deferredInstallPrompt = null;
-    const INSTALL_PROMO_STORAGE_KEY = "barLedgerInstallPromoDismissedAt";
-    const INSTALL_PROMO_COOLDOWN_MS = 3 * 24 * 60 * 60 * 1000;
+    const APP_INSTALLED_STORAGE_KEY = "barLedgerAppInstalled";
+    let dismissedThisVisit = false;
+    let detectedInstalledViaApi = false;
     const SHARE_SVG_ICON = `<svg class="inline-share-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10.5V2.2M5.3 4.9L8 2.2l2.7 2.7"/><path d="M3.5 7.5v5.3a1 1 0 001 1h7a1 1 0 001-1V7.5"/></svg>`;
     const PLUS_BOX_SVG_ICON = `<svg class="inline-share-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.2" y="2.2" width="11.6" height="11.6" rx="2.4"/><path d="M8 5v6M5 8h6"/></svg>`;
 
@@ -3412,6 +3413,43 @@
         window.matchMedia("(display-mode: fullscreen)").matches ||
         window.navigator.standalone === true
       );
+    }
+
+    function isMarkedInstalled() {
+      try {
+        return window.localStorage.getItem(APP_INSTALLED_STORAGE_KEY) === "1";
+      } catch (err) {
+        return false;
+      }
+    }
+
+    function markAppInstalled() {
+      try {
+        window.localStorage.setItem(APP_INSTALLED_STORAGE_KEY, "1");
+      } catch (err) {}
+    }
+
+    function clearAppInstalled() {
+      detectedInstalledViaApi = false;
+      try {
+        window.localStorage.removeItem(APP_INSTALLED_STORAGE_KEY);
+      } catch (err) {}
+    }
+
+    function hasDownloadedApp() {
+      return isStandaloneApp() || detectedInstalledViaApi || isMarkedInstalled();
+    }
+
+    async function checkInstalledRelatedApps() {
+      if (typeof navigator.getInstalledRelatedApps !== "function") return;
+      try {
+        const apps = await navigator.getInstalledRelatedApps();
+        if (Array.isArray(apps) && apps.length > 0) {
+          detectedInstalledViaApi = true;
+          markAppInstalled();
+          updatePwaUI();
+        }
+      } catch (err) {}
     }
 
     function isIosDevice() {
@@ -3433,24 +3471,6 @@
       );
     }
 
-    function isInstallPromoDismissed() {
-      try {
-        const raw = window.localStorage.getItem(INSTALL_PROMO_STORAGE_KEY);
-        if (!raw) return false;
-        const ts = Number(raw);
-        if (!Number.isFinite(ts)) return false;
-        return Date.now() - ts < INSTALL_PROMO_COOLDOWN_MS;
-      } catch (err) {
-        return false;
-      }
-    }
-
-    function markInstallPromoDismissed() {
-      try {
-        window.localStorage.setItem(INSTALL_PROMO_STORAGE_KEY, String(Date.now()));
-      } catch (err) {}
-    }
-
     function renderInstallPromoContent() {
       if (deferredInstallPrompt !== null) {
         installPromoCta.classList.add("visible");
@@ -3468,17 +3488,17 @@
       }
     }
 
-    function hideInstallPromo(persistDismiss = false) {
+    function hideInstallPromo(dismissForVisit = false) {
       installPromoBanner.classList.remove("show");
       installPromoBanner.setAttribute("aria-hidden", "true");
-      if (persistDismiss) {
-        markInstallPromoDismissed();
+      if (dismissForVisit) {
+        dismissedThisVisit = true;
       }
     }
 
     function showInstallPromo(force = false) {
-      if (isStandaloneApp()) return;
-      if (!force && (isInstallPromoDismissed() || isCoverOpen)) return;
+      if (hasDownloadedApp()) return;
+      if (!force && (dismissedThisVisit || isCoverOpen)) return;
       iosFullscreenToast.classList.remove("show");
       if (toastTimer) clearTimeout(toastTimer);
       renderInstallPromoContent();
@@ -3488,12 +3508,16 @@
 
     function updatePwaUI() {
       const standalone = isStandaloneApp();
+      if (standalone) {
+        markAppInstalled();
+      }
+      const installed = hasDownloadedApp();
       fullscreenBtn.classList.toggle("standalone-hidden", standalone && !supportsNativeFullscreen());
-      const canPromoteInstall = !standalone && (deferredInstallPrompt !== null || isMobileDevice());
+      const canPromoteInstall = !installed && (deferredInstallPrompt !== null || isMobileDevice());
       installAppBtn.classList.toggle("visible", canPromoteInstall && !isCoverOpen);
       portraitInstallBtn.classList.toggle("visible", canPromoteInstall);
       portraitInstallSub.classList.toggle("visible", canPromoteInstall);
-      if (standalone) {
+      if (installed) {
         hideInstallPromo(false);
       } else if (installPromoBanner.classList.contains("show")) {
         renderInstallPromoContent();
@@ -3504,11 +3528,17 @@
       e.stopPropagation();
       if (deferredInstallPrompt) {
         deferredInstallPrompt.prompt();
+        let choice = null;
         try {
-          await deferredInstallPrompt.userChoice;
+          choice = await deferredInstallPrompt.userChoice;
         } catch (err) {}
+        if (choice && choice.outcome === "accepted") {
+          markAppInstalled();
+          hideInstallPromo(false);
+        } else {
+          hideInstallPromo(true);
+        }
         deferredInstallPrompt = null;
-        hideInstallPromo(false);
         updatePwaUI();
       } else {
         showInstallPromo(true);
@@ -3525,15 +3555,17 @@
 
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
+      clearAppInstalled();
       deferredInstallPrompt = e;
       updatePwaUI();
-      if (!isInstallPromoDismissed() && !isCoverOpen) {
+      if (!dismissedThisVisit && !isCoverOpen) {
         showInstallPromo(false);
       }
     });
 
     window.addEventListener("appinstalled", () => {
       deferredInstallPrompt = null;
+      markAppInstalled();
       hideInstallPromo(false);
       updatePwaUI();
     });
@@ -3546,9 +3578,10 @@
     }
 
     updatePwaUI();
+    checkInstalledRelatedApps();
 
-    if (!isStandaloneApp() && !isInstallPromoDismissed() && (deferredInstallPrompt !== null || isMobileDevice())) {
-      setTimeout(() => showInstallPromo(false), 900);
+    if (!hasDownloadedApp() && (deferredInstallPrompt !== null || isMobileDevice())) {
+      setTimeout(() => showInstallPromo(false), 450);
     }
 
     if ("serviceWorker" in navigator) {
